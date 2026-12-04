@@ -9,6 +9,7 @@ type KanjiRadicalDisplayProps = {
   showOverlay: boolean;
   /** Show the red pulses and emoji pills for free; English meanings still wait for X-Ray. */
   visualOnlyPreview?: boolean;
+  direction?: "zh2ja" | "ja2zh" | "en";
   className?: string;
 };
 
@@ -34,6 +35,7 @@ export function KanjiRadicalDisplay({
   radical,
   showOverlay,
   visualOnlyPreview = false,
+  direction,
   className = "",
 }: KanjiRadicalDisplayProps) {
   const showPulsesAndEmojis = showOverlay || visualOnlyPreview;
@@ -105,6 +107,10 @@ export function KanjiRadicalDisplay({
         >
           {parts.map((part, i) => {
             const isActive = i === activeIdx;
+            const label =
+              direction === "ja2zh"
+                ? (part.zhMeaning ?? part.meaning)
+                : (part.jaMeaning ?? part.meaning);
             return (
               <div
                 key={`${part.glyph}-${i}`}
@@ -117,7 +123,7 @@ export function KanjiRadicalDisplay({
               >
                 <span>{part.icon}</span>
                 <span>{part.glyph}</span>
-                {showEnglishText && <span className="opacity-90">({part.meaning})</span>}
+                {showEnglishText && <span className="opacity-90">({label})</span>}
               </div>
             );
           })}

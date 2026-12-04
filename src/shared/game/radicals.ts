@@ -12,46 +12,48 @@ type RadicalDef = {
   icon: string;
   name: string;
   meaning: string;
+  jaMeaning?: string;
+  zhMeaning?: string;
   chars: string;
 };
 
 // Kangxi radicals for single-radical / whole-highlight characters across all 308 words.
 const KANGXI_DEFS: RadicalDef[] = [
-  { glyph: "水", alt: "氵", icon: "💧", name: "Water", meaning: "water / liquid", chars: "水氷永汽油泥注浮温泳決治法消演漢浪漬泉流洗活測深湖池波酒満漁浴漆涅" },
+  { glyph: "水", alt: "氵", icon: "💧", name: "Water", meaning: "water / liquid", jaMeaning: "water / steam", zhMeaning: "water / liquid", chars: "水氷永汽油泥注浮温泳決治法消演漢浪漬泉流洗活測深湖池波酒満漁浴漆涅" },
   { glyph: "手", alt: "扌", icon: "✋", name: "Hand", meaning: "hand / action", chars: "手挙拝掌持打押投招操挨拶折披担抜払提接指捨拾掃描技" },
   { glyph: "人", alt: "亻", icon: "🧍", name: "Person", meaning: "person / human", chars: "人入今企余全僧侍俳優伝仮件任価保係供便倒停備傷健億仏佃付伎侶" },
   { glyph: "儿", icon: "🧒", name: "Person / Legs", meaning: "person / legs", chars: "児元先光免党" },
-  { glyph: "大", icon: "📏", name: "Big / Person", meaning: "big / person", chars: "大夫太天央失奇契奥" },
-  { glyph: "女", icon: "👩", name: "Woman", meaning: "woman / family", chars: "女婆婚嫁姑姓委妥始妙妻" },
+  { glyph: "大", icon: "📏", name: "Big / Person", meaning: "big / person", jaMeaning: "big / safe", zhMeaning: "big / man", chars: "大夫太天央失奇契奥" },
+  { glyph: "女", icon: "👩", name: "Woman", meaning: "woman / family", jaMeaning: "woman / elder", zhMeaning: "woman / wife", chars: "女婆婚嫁姑姓委妥始妙妻" },
   { glyph: "父", icon: "👨", name: "Father", meaning: "father / elder", chars: "父母爺" },
   { glyph: "子", icon: "👶", name: "Child", meaning: "child / offspring", chars: "子字学季存孝孤" },
-  { glyph: "言", alt: "讠", icon: "💬", name: "Speech", meaning: "speech / words", chars: "言読調試請警謝謹記訪設訳証評認誤論講計討許訓詞詩誌" },
+  { glyph: "言", alt: "讠", icon: "💬", name: "Speech", meaning: "speech / words", jaMeaning: "words / speech", zhMeaning: "words / speak", chars: "言読調試請警謝謹記訪設訳証評認誤論講計討許訓詞詩誌" },
   { glyph: "口", icon: "👄", name: "Mouth", meaning: "mouth / voice", chars: "口味喧嘩喫茶唱問品員商器営厳告" },
   { glyph: "心", alt: "忄", icon: "❤️", name: "Heart / Mind", meaning: "heart / emotion", chars: "心急忠応態憲忙快怪慣懐慌慎性怖悔悟" },
-  { glyph: "木", icon: "🌳", name: "Wood / Tree", meaning: "wood / tree", chars: "木本末未果楽業機株様格権橋桜梅棚棒材村林森札机標模杯極" },
+  { glyph: "木", icon: "🌳", name: "Wood / Tree", meaning: "wood / tree", jaMeaning: "tree / stock share", zhMeaning: "tree / stump", chars: "木本末未果楽業機株様格権橋桜梅棚棒材村林森札机標模杯極" },
   { glyph: "艹", icon: "🌿", name: "Plant / Grass", meaning: "plant / herb", chars: "落葉菜芸苦若英菓葬華蒸蓄薪菩薩" },
-  { glyph: "食", alt: "飠", icon: "🍜", name: "Food", meaning: "food / meal", chars: "食餐餅養餓飼飽飾" },
+  { glyph: "食", alt: "飠", icon: "🍜", name: "Food", meaning: "food / meal", jaMeaning: "food / meal", zhMeaning: "food / flatbread", chars: "食餐餅養餓飼飽飾" },
   { glyph: "金", alt: "钅", icon: "🪙", name: "Metal / Gold", meaning: "metal / coin", chars: "金釜針鉛釣鐘鏡鍵鎮録" },
-  { glyph: "火", alt: "灬", icon: "🔥", name: "Fire", meaning: "fire / heat", chars: "火煙灯畑炒炉照無焦然点煎" },
-  { glyph: "車", icon: "🚗", name: "Vehicle", meaning: "vehicle / wheel", chars: "車輪輸輩軍" },
-  { glyph: "走", icon: "🏃", name: "Run / Move", meaning: "run / movement", chars: "走起超越趣" },
+  { glyph: "火", alt: "灬", icon: "🔥", name: "Fire", meaning: "fire / heat", jaMeaning: "fire / smoke", zhMeaning: "fire / heat", chars: "火煙灯畑炒炉照無焦然点煎" },
+  { glyph: "車", icon: "🚗", name: "Vehicle", meaning: "vehicle / wheel", jaMeaning: "train / vehicle", zhMeaning: "car / vehicle", chars: "車輪輸輩軍" },
+  { glyph: "走", icon: "🏃", name: "Run / Move", meaning: "run / walk", jaMeaning: "run", zhMeaning: "walk / go", chars: "走起超越趣" },
   { glyph: "辶", icon: "🛤️", name: "Path / Walk", meaning: "path / movement", chars: "進遠近送返迷追退速遅過違達遺連" },
   { glyph: "疒", icon: "🏥", name: "Sickness", meaning: "illness / care", chars: "疲症療" },
-  { glyph: "目", icon: "👁️", name: "Eye / Sight", meaning: "eye / sight", chars: "目見看相省眠着眼" },
+  { glyph: "目", icon: "👁️", name: "Eye / Sight", meaning: "eye / sight", jaMeaning: "eye / demeanor", zhMeaning: "eye / face", chars: "目見看相省眠着眼" },
   { glyph: "日", icon: "☀️", name: "Sun / Time", meaning: "sun / time", chars: "日暗晴暑暖早晩昨映景" },
   { glyph: "月", icon: "🌙", name: "Moon / Body", meaning: "moon / body", chars: "月朝期服肌肉脂脳" },
   { glyph: "糸", icon: "🧵", name: "Thread", meaning: "thread / tie", chars: "絵素細経綿緑線練続組総絡紅統" },
-  { glyph: "門", icon: "🚪", name: "Gate / Door", meaning: "gate / door", chars: "門閉閣閻" },
-  { glyph: "宀", icon: "🏠", name: "Roof / Home", meaning: "roof / house", chars: "家室宿案定客実害容密富寒宇宙寄" },
-  { glyph: "广", icon: "🏛️", name: "Building", meaning: "shelter / hall", chars: "床府座庫広庁度" },
+  { glyph: "門", icon: "🚪", name: "Gate / Door", meaning: "gate / door", jaMeaning: "gate / entrance", zhMeaning: "gate / pass", chars: "門閉閣閻" },
+  { glyph: "宀", icon: "🏠", name: "Roof / Home", meaning: "roof / house", jaMeaning: "house / landlord", zhMeaning: "house / everyone", chars: "家室宿案定客実害容密富寒宇宙寄" },
+  { glyph: "广", icon: "🏛️", name: "Building", meaning: "shelter / hall", jaMeaning: "floor / hall", zhMeaning: "bed / hall", chars: "床府座庫広庁度" },
   { glyph: "囗", icon: "⬜", name: "Enclosure", meaning: "enclosure / boundary", chars: "国" },
   { glyph: "土", icon: "🌍", name: "Earth", meaning: "earth / ground", chars: "土場境墓増報執" },
   { glyph: "山", icon: "⛰️", name: "Mountain", meaning: "mountain / peak", chars: "山島岩岸峰" },
-  { glyph: "雨", icon: "🌧️", name: "Weather / Sky", meaning: "rain / weather", chars: "雨雪雲電雷霧震" },
+  { glyph: "雨", icon: "🌧️", name: "Weather / Sky", meaning: "rain / weather", jaMeaning: "rain / electric", zhMeaning: "rain / weather", chars: "雨雪雲電雷霧震" },
   { glyph: "風", icon: "🌬️", name: "Wind", meaning: "wind / air", chars: "風" },
   { glyph: "貝", icon: "💰", name: "Wealth / Value", meaning: "value / trade", chars: "財貨買売貸費賞質貴貯敗" },
   { glyph: "刀", alt: "刂", icon: "⚔️", name: "Blade / Cut", meaning: "blade / cut", chars: "切分判別制刷刻刺" },
-  { glyph: "力", icon: "💪", name: "Power / Effort", meaning: "strength / effort", chars: "力功加助努勉動務勝勢" },
+  { glyph: "力", icon: "💪", name: "Power / Effort", meaning: "strength / effort", jaMeaning: "effort / study", zhMeaning: "effort / force", chars: "力功加助努勉動務勝勢" },
   { glyph: "弓", icon: "🏹", name: "Bow", meaning: "bow / lineage", chars: "弟引強弱張弾弦" },
   { glyph: "竹", icon: "🎋", name: "Bamboo", meaning: "bamboo / craft", chars: "竹笑第筆算答管箱節簡簾" },
   { glyph: "米", icon: "🌾", name: "Grain / Rice", meaning: "grain / rice", chars: "米料精粉粗粮糖" },
@@ -59,7 +61,7 @@ const KANGXI_DEFS: RadicalDef[] = [
   { glyph: "示", alt: "礻", icon: "⛩️", name: "Sacred / Ritual", meaning: "altar / ritual", chars: "祝祭禁礼福" },
   { glyph: "魚", icon: "🐟", name: "Fish", meaning: "fish / aquatic", chars: "魚鯉鮮" },
   { glyph: "鳥", icon: "🐦", name: "Bird", meaning: "bird / avian", chars: "鳥鳴鶴烏" },
-  { glyph: "鬼", icon: "👹", name: "Spirit / Demon", meaning: "spirit / demon", chars: "鬼魔魂" },
+  { glyph: "鬼", icon: "👹", name: "Spirit / Demon", meaning: "spirit / demon", jaMeaning: "demon / hindrance", zhMeaning: "demon / spirit", chars: "鬼魔魂" },
   { glyph: "巾", icon: "🧣", name: "Cloth", meaning: "cloth / curtain", chars: "市布帳幕" },
   { glyph: "石", icon: "🪨", name: "Stone", meaning: "stone / mineral", chars: "石砂磁研" },
   { glyph: "田", icon: "🌾", name: "Field", meaning: "field / land", chars: "田町男界留番畳" },
@@ -97,7 +99,7 @@ const KANGXI_DEFS: RadicalDef[] = [
   { glyph: "角", icon: "📐", name: "Angle / Horn", meaning: "corner / horn", chars: "角解" },
   { glyph: "豆", icon: "🫘", name: "Bean", meaning: "bean / vessel", chars: "豆頭豊" },
   { glyph: "酉", icon: "🍶", name: "Ferment / Wine", meaning: "ferment / alcohol", chars: "酒配酔醤" },
-  { glyph: "頁", icon: "👤", name: "Head / Page", meaning: "head / page", chars: "頭題顔願預須領" },
+  { glyph: "頁", icon: "👤", name: "Head / Page", meaning: "head / page", jaMeaning: "head / mind", zhMeaning: "head / start", chars: "頭題顔願預須領" },
   { glyph: "首", icon: "👤", name: "Neck / Chief", meaning: "head / chief", chars: "首" },
   { glyph: "麻", icon: "🌿", name: "Hemp", meaning: "hemp / numb", chars: "麻" },
   { glyph: "邑", alt: "阝", icon: "🏘️", name: "City / Mound", meaning: "town / place", chars: "都部邪陽障陶" },
@@ -210,18 +212,18 @@ type PartTemplate = Omit<RadicalPart, "charIndex">;
 const MULTI_PART_CHARS: Record<string, PartTemplate[]> = {
   // Bean paste / Yokan (羊羹)
   羹: [
-    { glyph: "羔", icon: "🍮", name: "Steamed Paste", meaning: "sweet / jelly", position: "top" },
-    { glyph: "灬", icon: "🍲", name: "Simmer / Broth", meaning: "thick broth / paste", position: "bottom" },
+    { glyph: "羔", icon: "🍮", name: "Steamed Paste", meaning: "sweet / jelly", jaMeaning: "sweet bean jelly", zhMeaning: "thick broth", position: "top" },
+    { glyph: "灬", icon: "🍲", name: "Simmer / Broth", meaning: "simmered / broth", position: "bottom" },
   ],
   // Shrine / Torii (鳥居)
   居: [
-    { glyph: "尸", icon: "⛩️", name: "Shelter / Frame", meaning: "gate / shelter", position: "top" },
+    { glyph: "尸", icon: "⛩️", name: "Shelter / Frame", meaning: "gate / shelter", jaMeaning: "shrine gate / dwell", zhMeaning: "perch / reside", position: "top" },
     { glyph: "古", icon: "🏛️", name: "Old / Dwell", meaning: "reside / stand", position: "bottom" },
   ],
   // Mahjong / Sparrow (麻雀)
   雀: [
     { glyph: "小", icon: "🔹", name: "Small", meaning: "small", position: "top" },
-    { glyph: "隹", icon: "🐦", name: "Short-Tailed Bird", meaning: "sparrow / bird", position: "bottom" },
+    { glyph: "隹", icon: "🐦", name: "Short-Tailed Bird", meaning: "sparrow", jaMeaning: "mahjong / sparrow", zhMeaning: "sparrow / bird", position: "bottom" },
   ],
   // Cousins, Uncles, In-laws & Relatives
   従: [
@@ -229,8 +231,8 @@ const MULTI_PART_CHARS: Record<string, PartTemplate[]> = {
     { glyph: "疋", icon: "👣", name: "Foot / Track", meaning: "follow / cousin", position: "right" },
   ],
   義: [
-    { glyph: "羊", icon: "⚖️", name: "Righteous / Duty", meaning: "duty / bond", position: "top" },
-    { glyph: "我", icon: "🤝", name: "Self / Pledge", meaning: "righteous / in-law", position: "bottom" },
+    { glyph: "羊", icon: "⚖️", name: "Righteous / Duty", meaning: "duty / bond", jaMeaning: "in-law / adoptive", zhMeaning: "adoptive / sworn", position: "top" },
+    { glyph: "我", icon: "🤝", name: "Self / Pledge", meaning: "righteous / bond", position: "bottom" },
   ],
   孫: [
     { glyph: "子", icon: "👶", name: "Child", meaning: "child / offspring", position: "left" },
@@ -271,7 +273,7 @@ const MULTI_PART_CHARS: Record<string, PartTemplate[]> = {
     { glyph: "申", icon: "⚡", name: "Extend / Spirit", meaning: "deity / divine", position: "right" },
   ],
   社: [
-    { glyph: "礻", icon: "⛩️", name: "Altar (示)", meaning: "sacred / altar", position: "left" },
+    { glyph: "礻", icon: "⛩️", name: "Altar (示)", meaning: "sacred / community", jaMeaning: "company / shrine", zhMeaning: "society / association", position: "left" },
     { glyph: "土", icon: "🌍", name: "Earth", meaning: "land / community", position: "right" },
   ],
   寺: [
@@ -280,7 +282,7 @@ const MULTI_PART_CHARS: Record<string, PartTemplate[]> = {
   ],
   院: [
     { glyph: "阝", icon: "🏘️", name: "Mound / Wall", meaning: "walled compound", position: "left" },
-    { glyph: "完", icon: "🏛️", name: "Complete / Hall", meaning: "institution / hall", position: "right" },
+    { glyph: "完", icon: "🏛️", name: "Complete / Hall", meaning: "hall / temple", jaMeaning: "Buddhist temple / hospital", zhMeaning: "courtyard / institution", position: "right" },
   ],
   観: [
     { glyph: "雚", icon: "🦉", name: "Heron / Gaze", meaning: "watch / look", position: "left" },
@@ -378,7 +380,7 @@ const MULTI_PART_CHARS: Record<string, PartTemplate[]> = {
   ],
   合: [
     { glyph: "人", icon: "🧍", name: "Cover / Join", meaning: "bring together", position: "top" },
-    { glyph: "口", icon: "👄", name: "Mouth / Vessel", meaning: "fit / match", position: "bottom" },
+    { glyph: "口", icon: "👄", name: "Mouth / Vessel", meaning: "fit / match", jaMeaning: "schedule / fit", zhMeaning: "contract / match", position: "bottom" },
   ],
   全: [
     { glyph: "人", icon: "🧍", name: "Cover", meaning: "complete cover", position: "top" },
@@ -394,7 +396,7 @@ const MULTI_PART_CHARS: Record<string, PartTemplate[]> = {
   ],
   説: [
     { glyph: "言", icon: "💬", name: "Speech", meaning: "words / speech", position: "left" },
-    { glyph: "兌", icon: "😊", name: "Exchange / Joy", meaning: "explain / persuade", position: "right" },
+    { glyph: "兌", icon: "😊", name: "Exchange / Joy", meaning: "explain / fiction", jaMeaning: "novel / theory", zhMeaning: "novel / speak", position: "right" },
   ],
   談: [
     { glyph: "言", icon: "💬", name: "Speech", meaning: "words / speech", position: "left" },
@@ -406,7 +408,7 @@ const MULTI_PART_CHARS: Record<string, PartTemplate[]> = {
   ],
   愛: [
     { glyph: "爫", icon: "🤲", name: "Claw / Embrace", meaning: "cherish", position: "top" },
-    { glyph: "心", icon: "❤️", name: "Heart", meaning: "heart / love", position: "bottom" },
+    { glyph: "心", icon: "❤️", name: "Heart", meaning: "heart / love", jaMeaning: "romance / lover", zhMeaning: "love / spouse", position: "bottom" },
   ],
   感: [
     { glyph: "咸", icon: "🔔", name: "All / Move", meaning: "stir / resonate", position: "top" },
@@ -418,7 +420,7 @@ const MULTI_PART_CHARS: Record<string, PartTemplate[]> = {
   ],
   情: [
     { glyph: "忄", icon: "❤️", name: "Heart", meaning: "heart / emotion", position: "left" },
-    { glyph: "青", icon: "🌿", name: "Blue / Fresh", meaning: "pure feeling", position: "right" },
+    { glyph: "青", icon: "🌿", name: "Blue / Fresh", meaning: "feeling / complaint", jaMeaning: "complaint / feeling", zhMeaning: "hardship / emotion", position: "right" },
   ],
   是: [
     { glyph: "日", icon: "☀️", name: "Sun", meaning: "sun / clear", position: "top" },
@@ -431,7 +433,7 @@ const MULTI_PART_CHARS: Record<string, PartTemplate[]> = {
   // L-shaped bottom-left wraps (辶 -> wrap-bl + inner-tr)
   道: [
     { glyph: "辶", icon: "🛤️", name: "Path / Walk", meaning: "road / travel", position: "wrap-bl" },
-    { glyph: "首", icon: "🧭", name: "Head / Lead", meaning: "way / direction", position: "inner-tr" },
+    { glyph: "首", icon: "🧭", name: "Head / Lead", meaning: "way / art", jaMeaning: "tool / martial art", zhMeaning: "prop / way", position: "inner-tr" },
   ],
   通: [
     { glyph: "辶", icon: "🛤️", name: "Path / Walk", meaning: "movement / path", position: "wrap-bl" },
@@ -456,7 +458,7 @@ const MULTI_PART_CHARS: Record<string, PartTemplate[]> = {
   ],
   痴: [
     { glyph: "疒", icon: "🏥", name: "Sickness", meaning: "affliction", position: "wrap-tl" },
-    { glyph: "知", icon: "😵", name: "Know / Mind", meaning: "dulled / foolish", position: "inner-br" },
+    { glyph: "知", icon: "😵", name: "Know / Mind", meaning: "dulled / foolish", jaMeaning: "groper / pervert", zhMeaning: "infatuated man", position: "inner-br" },
   ],
   店: [
     { glyph: "广", icon: "🏛️", name: "Shelter / Roof", meaning: "building / stall", position: "wrap-tl" },
@@ -469,7 +471,7 @@ const MULTI_PART_CHARS: Record<string, PartTemplate[]> = {
   // 3-sided gate enclosures (門 -> surround + center)
   間: [
     { glyph: "門", icon: "🚪", name: "Gate", meaning: "gate / doors", position: "surround" },
-    { glyph: "日", icon: "☀️", name: "Sun / Gap", meaning: "light / interval", position: "center" },
+    { glyph: "日", icon: "☀️", name: "Sun / Gap", meaning: "interval / space", jaMeaning: "human / interval", zhMeaning: "mortal world / space", position: "center" },
   ],
   開: [
     { glyph: "門", icon: "🚪", name: "Gate", meaning: "gate / doors", position: "surround" },
@@ -481,7 +483,7 @@ const MULTI_PART_CHARS: Record<string, PartTemplate[]> = {
   ],
   聞: [
     { glyph: "門", icon: "🚪", name: "Gate", meaning: "gate / doorway", position: "surround" },
-    { glyph: "耳", icon: "👂", name: "Ear", meaning: "ear / listen", position: "center" },
+    { glyph: "耳", icon: "👂", name: "Ear", meaning: "hear / news", jaMeaning: "newspaper / hear", zhMeaning: "news / hear", position: "center" },
   ],
   // 4-sided box enclosures (囗 -> box + center)
   園: [
@@ -499,7 +501,7 @@ const MULTI_PART_CHARS: Record<string, PartTemplate[]> = {
   // Nature, sky & time
   時: [
     { glyph: "日", icon: "☀️", name: "Sun", meaning: "sun / time", position: "left" },
-    { glyph: "寺", icon: "🛕", name: "Temple", meaning: "temple bell / hour", position: "right" },
+    { glyph: "寺", icon: "🛕", name: "Temple", meaning: "hour / watch", jaMeaning: "clock / hour", zhMeaning: "timepiece / hour", position: "right" },
   ],
   地: [
     { glyph: "土", icon: "🌍", name: "Earth", meaning: "soil / ground", position: "left" },
@@ -515,16 +517,16 @@ const MULTI_PART_CHARS: Record<string, PartTemplate[]> = {
   ],
   茶: [
     { glyph: "艹", icon: "🌿", name: "Plant / Leaf", meaning: "leaf / herb", position: "top" },
-    { glyph: "余", icon: "🍵", name: "Tea Plant", meaning: "tea / brew", position: "bottom" },
+    { glyph: "余", icon: "🍵", name: "Tea Plant", meaning: "tea / reckless", jaMeaning: "tea / absurd", zhMeaning: "tea / brew", position: "bottom" },
   ],
   薬: [
     { glyph: "艹", icon: "🌿", name: "Plant / Herb", meaning: "medicinal herb", position: "top" },
-    { glyph: "楽", icon: "💊", name: "Ease / Cure", meaning: "medicine / relief", position: "bottom" },
+    { glyph: "楽", icon: "💊", name: "Ease / Cure", meaning: "medicine / substance", jaMeaning: "medicine / drug", zhMeaning: "medicine / anesthetic", position: "bottom" },
   ],
   // Objects, food & culture
   紙: [
     { glyph: "糸", icon: "🧵", name: "Thread / Fiber", meaning: "fiber / silk", position: "left" },
-    { glyph: "氏", icon: "📜", name: "Flat / Sheet", meaning: "paper / sheet", position: "right" },
+    { glyph: "氏", icon: "📜", name: "Flat / Sheet", meaning: "paper", jaMeaning: "paper / letter", zhMeaning: "paper / sheet", position: "right" },
   ],
   結: [
     { glyph: "糸", icon: "🧵", name: "Thread", meaning: "thread / cord", position: "left" },
@@ -556,7 +558,7 @@ const MULTI_PART_CHARS: Record<string, PartTemplate[]> = {
   ],
   館: [
     { glyph: "飠", icon: "🍜", name: "Food / Hospitality", meaning: "provisions", position: "left" },
-    { glyph: "官", icon: "🏛️", name: "Official Hall", meaning: "hall / building", position: "right" },
+    { glyph: "官", icon: "🏛️", name: "Official Hall", meaning: "inn / hall", jaMeaning: "traditional inn", zhMeaning: "hotel / hall", position: "right" },
   ],
   転: [
     { glyph: "車", icon: "🚗", name: "Vehicle / Wheel", meaning: "wheel", position: "left" },
@@ -599,7 +601,7 @@ const MULTI_PART_CHARS: Record<string, PartTemplate[]> = {
     { glyph: "未", icon: "🌱", name: "Not Yet", meaning: "younger / not yet", position: "right" },
   ],
   娘: [
-    { glyph: "女", icon: "👩", name: "Woman", meaning: "woman / girl", position: "left" },
+    { glyph: "女", icon: "👩", name: "Woman", meaning: "woman / kin", jaMeaning: "daughter / young woman", zhMeaning: "mother / woman", position: "left" },
     { glyph: "良", icon: "✨", name: "Good", meaning: "good / young", position: "right" },
   ],
   好: [
@@ -636,7 +638,7 @@ const MULTI_PART_CHARS: Record<string, PartTemplate[]> = {
   ],
   湯: [
     { glyph: "氵", icon: "💧", name: "Water (水)", meaning: "water", position: "left" },
-    { glyph: "昜", icon: "☀️", name: "Sun / Heat", meaning: "heat / warmth", position: "right" },
+    { glyph: "昜", icon: "☀️", name: "Sun / Heat", meaning: "hot water", jaMeaning: "hot bathwater", zhMeaning: "hot soup / broth", position: "right" },
   ],
   熱: [
     { glyph: "埶", icon: "🌡️", name: "Heat", meaning: "warmth", position: "top" },
@@ -693,6 +695,8 @@ export function analyzeWordRadicals(kanji: string): AnalyzedRadicals {
         icon: def.icon,
         name: def.name,
         meaning: def.meaning,
+        ...(def.jaMeaning ? { jaMeaning: def.jaMeaning } : {}),
+        ...(def.zhMeaning ? { zhMeaning: def.zhMeaning } : {}),
         position: "whole",
       });
       return;

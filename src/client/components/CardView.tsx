@@ -121,6 +121,7 @@ export function CardView({
           <KanjiRadicalDisplay
             word={radical ? { form: targetWord, radical } : { form: targetWord }}
             {...(radical ? { radical } : {})}
+            direction={direction}
             showOverlay={showRadicalOverlay}
             visualOnlyPreview={directionMode === "en"}
             className="font-[Noto_Serif_JP] text-4xl sm:text-5xl"

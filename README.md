@@ -1,98 +1,125 @@
 # Tandem Daily
 
-A Chinese × Japanese word-overlap quiz game on Reddit Devvit. Players identify **True Friends** (same meaning in both languages), **False Friends** (different meanings), and **Half Friends** (partial overlap) across 5 daily cards.
+**A daily Chinese × Japanese "false friends" card game that lives inside a Reddit post.**
 
-## 🧟 Frankenstein Architecture (Kiroween 2026)
+Chinese and Japanese share thousands of written characters, but a shared word does not always share a meaning. 手紙 is a *letter* in Japanese and *toilet paper* in Chinese. Tandem Daily turns that trap into a five-card daily game: you see the word, pick its meaning in the other language, and learn whether it is a **True Friend** (same meaning), a **Half Friend** (related but shifted), or a **False Friend** (a trap).
 
-Tandem Daily is a Frankenstein creation that stitches together seemingly incompatible technologies:
+Built with [Kiro](https://kiro.dev) for **Kiroween 2026, Frankenstein category**.
 
-- **Devvit Serverless Posts**: Runs inside Reddit's cross-origin iframe sandbox with Redis for streak/score storage
-- **Bilingual Radical X-Ray Scanner**: 308 Chinese-Japanese cognates with SVG radical overlays for deep character analysis
-- **Zero-Asset Web Audio Synthesis**: All sound effects (card flips, chimes, ticks) generated procedurally — no audio files
+> **Play it:** `<add your Reddit post URL here>`
+> **Demo video:** `<add your YouTube URL here>`
 
-## Game Modes
+---
 
-- **Chinese → Japanese** (zh2ja): See Chinese, guess Japanese meaning
-- **Japanese → Chinese** (ja2zh): See Japanese, guess Chinese meaning
-- **Visual Detective** (en): See kanji/hanzi, deduce meaning from form
+## Who it is for
 
-## Implemented Features
+- Learners of Japanese who already read Chinese, and the reverse. Their biggest mistakes come from words they *think* they know.
+- Players who know neither language. The **I speak neither** mode teaches the building blocks of characters (radicals) as pictures first.
+- Reddit communities who want a shared daily puzzle with streaks, flair and results posted to the comments.
 
-- Daily puzzle mode (5 cards, seeded per day)
-- Practice mode with seeded generation
-- 4 Lifelines: 50/50, X-Ray (radical reveal), 20 Questions (progressive clues), Ask Subreddit (community stats)
-- 15-second timer with pause/resume per lifeline use
-- Score submission with streak tracking and flair rewards
-- Share results to Reddit comments
-- Procedural sound effects (no audio files)
-- Radical overlay with animated glow + breakdown
-- Progressive clue system (20 Questions)
-- Playwright E2E tests (mobile 375×667 + desktop 1280×800)
+## Game modes
 
-## Starter Templates & Frameworks
+| Mode | You see | You answer in |
+|---|---|---|
+| **Chinese to Japanese** | the word | its Japanese meaning |
+| **Japanese to Chinese** | the word | its Chinese meaning |
+| **I speak neither** | the word, with free radical emojis and red pulses on each part of the character | each card is randomly Chinese→Japanese or Japanese→Chinese |
 
-This project was initialized from the official **Reddit Devvit React Starter template** (`@devvit/web`, React 19, Hono, Tailwind CSS) and extended with:
+Each game deals five fresh random words from a 308-word bilingual deck. The first card is never a False Friend.
 
-- **Framer Motion** (`^14.14.0`) — animations
-- **Vitest** — unit testing
-- **Playwright** — E2E testing
+## Features
 
-All game logic, 308 bilingual words/clues, radical X-Ray overlays, Web Audio foley synthesizer, and UI styling were built custom for Kiroween 2026.
+**Core game**
+- 100 points per card (500 max), with a 15-second timer that can be switched off at any time.
+- A top bar showing the card's remaining worth (`+N pts`) and the running score (`Score: N/500`).
+- A reveal card with the word, both readings and meanings, its radicals, and a fun fact.
+- An end screen with a Similarity meter (how many of the five words were True Friends), streak, share-to-comments, Play Again, and Change Mode.
+- ☰ Menu → **How to Play** on the start screen.
 
-## Architecture
+**Lifelines** (each deducts from the current card)
+- ✂️ **50/50** (−20): removes two wrong answers.
+- 🔬 **Observe Writing** (−20): pulses each component of the character in turn and names what it means. Two-part characters alternate, e.g. 姉 = 女 woman + 市 market. Where a component's sense differs by language, it shows the meaning for the language you're answering in.
+- 💡 **Hint** (−15): a fill-in-the-blank sentence in the target language.
 
-```
-/src
-├── client/          # React frontend (game.html, splash.html entrypoints)
-│   ├── components/  # GameScreen, CardView, ChoiceButtons, RevealView, StartScreen, EndScreen
-│   ├── hooks/       # useDailyGame, useCountdown, useSound
-│   ├── lib/         # daily.ts, content.ts, words.ts, hints.ts, scoring.ts
-│   └── __tests__/   # gameFlow.test.tsx
-├── server/          # Hono + tRPC backend
-│   ├── routes/      # api.ts (daily, score, share), menu.ts, forms.ts, triggers.ts
-│   └── core/        # post.ts
-└── shared/          # Shared types & game logic
-    ├── api.ts       # API contracts (DailyResponse, ScoreRequest, etc.)
-    ├── wordPool.ts  # 308 kanji/hanzi entries with clues & radicals
-    └── game/        # Pure game logic (words.ts, content.ts, daily.ts, hints.ts, scoring.ts)
-```
+**Radical analysis**
+- `src/shared/game/radicals.ts` is a deterministic Kangxi radical and component lookup, used by the build script, the client and the server.
+- Every character in all 308 words has a real component breakdown. The generator refuses to build the deck if any character is missing one, and the tests audit the whole deck on every run.
+- Component highlights use CSS `clip-path` masks for left/right, top/bottom and enclosure shapes.
 
-**Devvit Platform**: Redis for streak/score storage, Reddit API for flair/comments
+**Reddit integration**
+- Daily streaks and scores in Redis; user flair for streaks and perfect days; results posted as a comment.
+- Inline feed splash (`splash.html`) and a full-screen game (`game.html`).
 
-## Local Setup
+## The Frankenstein stack
+
+Tandem Daily stitches together pieces that don't usually meet:
+
+- A **Reddit post** as the game runtime: Devvit Web, with React 19 in a cross-origin iframe and a Hono serverless backend with Redis.
+- A **Kangxi radical decomposition engine** that runs in a Node build script (TypeScript loaded directly through Node's type stripping) and at runtime on both client and server.
+- A **bilingual Chinese–Japanese lexicon** where one word carries two meaning sets, graded by direction.
+- **Procedural Web Audio** sound effects, generated in code with no audio files.
+
+## Try it locally
+
+Requirements: Node.js 22+ (see `.nvmrc`), and a Reddit account for Devvit.
 
 ```bash
 npm install
-npm run login        # Devvit authentication
-npm run dev          # Local development (playtest)
-npm run dev:local    # Standalone local dev (no Devvit server, for Playwright)
-npm run build        # Production build
-npm run test:types   # TypeScript type check
-npm run lint         # ESLint
-npm test             # Vitest unit tests
-npm run test:e2e     # Playwright E2E tests
-npm run verify       # Full verification suite (lint + types + test + e2e + build)
-npm run deploy       # Deploy to Devvit (runs type-check + lint + tests)
+npm run dev:local    # standalone build at http://127.0.0.1:5173/game.html (no Reddit needed)
+npm run login        # authenticate the Devvit CLI
+npm run dev          # verify, then playtest on your dev subreddit
 ```
 
-## Attribution / Data Sources
+Without a Devvit server, `dev:local` deals an offline hand, so the full game runs locally.
 
-- Word pool: CC-CEDICT, JMdict, KanjiVG
-- Radical data: KanjiVG
-- License: BSD-3-Clause (see LICENSE)
+## Testing
 
-## Commands
+```bash
+npm run verify       # lint + type-check + unit tests + Playwright E2E + build
+npm test             # Vitest unit, integration and property-based tests
+npm run test:e2e     # Playwright on a 375×667 phone and a 1280×800 desktop
+```
 
-| Command | Description |
-|---------|-------------|
-| `npm run dev` | Start Devvit playtest session |
-| `npm run dev:local` | Start standalone local dev server (no Reddit) |
-| `npm run build` | Build client + server |
-| `npm run test:types` | TypeScript type check |
-| `npm run lint` | ESLint |
-| `npm test` | Run Vitest tests |
-| `npm run test:e2e` | Run Playwright E2E tests |
-| `npm run verify` | Full verification suite |
-| `npm run deploy` | Deploy (type-check → lint → test → upload) |
-| `npm run launch` | Deploy + publish for review |
-| `npm run prettier` | Format code |
+- **Unit / integration (Vitest):** game logic, direction-aware grading, lifelines, the countdown, components, the server API, and the radical analyzer with a 308-word integrity audit.
+- **Property-based (fast-check):** generated inputs check that:
+  - every dealt hand has five distinct words with the correct answer among four unique options in both languages;
+  - every character of any word gets a radical part;
+  - "I speak neither" always resolves to a real direction.
+- **End-to-end (Playwright):** every mode played to the end screen, each lifeline, the reveal and end screens, the How to Play menu, and viewport fit on both screen sizes.
+
+## Project layout
+
+```
+.kiro/                      Kiro specs, steering and hooks (see docs/KIRO.md)
+scripts/fix-clues.mjs       regenerates src/shared/wordPool.ts (sentences + radicals, with a validation gate)
+scripts/check-file-size.mjs used by the file-size-guard hook
+src/
+├── client/                 React front end (runs in the Reddit iframe)
+│   ├── components/         StartScreen, GameScreen, CardView, ChoiceButtons, RevealView,
+│   │                       EndScreen, KanjiRadicalDisplay, LifelineBar, …
+│   ├── hooks/              useDailyGame (game state machine), useSound
+│   ├── lib/                daily.ts (dealing), content.ts (option sets), words.ts, hints.ts
+│   └── __tests__/          Vitest suites, including properties.test.tsx
+├── server/routes/api.ts    /api/daily, /api/score, /api/share (Hono on Devvit)
+└── shared/                 code shared by client, server and scripts
+    ├── wordPool.ts         308 words with clues and radicals (generated)
+    └── game/radicals.ts    Kangxi radical + component analyzer
+tests/e2e/                  Playwright suites
+```
+
+The repo also contains a live multiplayer rooms feature (`src/server/routes/rooms.ts`, `src/server/core/roomStore.ts`, `RoomScreen`). It is tested but not switched on in this version.
+
+## How Kiro was used
+
+Specs, steering and hooks live in [`.kiro/`](.kiro). The full write-up is in [`docs/KIRO.md`](docs/KIRO.md).
+
+## Attribution
+
+- **Starter template:** generated from Reddit's official Devvit Web React starter template (`@devvit/web`, React, Hono, Tailwind CSS), which is BSD-3-Clause licensed; Reddit's notice is kept in [`LICENSE`](LICENSE) as that license requires. The game, word deck, radical engine, UI and tests were written for this project.
+- **Libraries:** React, Hono, Tailwind CSS, Framer Motion, Vitest, Testing Library, fast-check and Playwright, under their own licenses.
+- **Word data:** the 308 words, their Japanese and Chinese readings and meanings, the hint sentences and the fun facts were compiled by hand for this project, with meanings checked against public web search results (Google). No dictionary database or dataset was imported or copied.
+- **Radical data:** the radical and component breakdowns in `src/shared/game/radicals.ts` were written by hand for this project.
+
+## License
+
+[BSD 3-Clause](LICENSE).

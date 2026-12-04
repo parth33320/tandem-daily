@@ -156,33 +156,35 @@ export function StartScreen({
           data-testid="how-to-play"
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4"
         >
-          <div className="glass rounded-3xl p-5 sm:p-6 max-w-md w-full text-left text-white space-y-3 border border-gold/40 shadow-2xl max-h-[85vh] overflow-y-auto">
-            <div className="flex items-center justify-between">
-              <h2 id="how-to-play-title" className="font-display text-2xl font-bold gold-text">
-                How to Play
-              </h2>
-              <button
-                type="button"
-                data-testid="close-how-to-play"
-                onClick={() => setRulesOpen(false)}
-                className="rounded-full px-2.5 py-1 text-xs bg-white/10 hover:bg-white/20 cursor-pointer"
-              >
-                ✕
-              </button>
-            </div>
+          <div className="glass rounded-3xl p-5 sm:p-6 max-w-md w-full text-center text-white space-y-3 border border-gold/40 shadow-2xl max-h-[85vh] overflow-y-auto relative">
+            <button
+              type="button"
+              data-testid="close-how-to-play"
+              onClick={() => setRulesOpen(false)}
+              className="absolute right-4 top-4 rounded-full px-2.5 py-1 text-xs bg-white/10 hover:bg-white/20 cursor-pointer"
+            >
+              ✕
+            </button>
 
-            <div className="space-y-2.5 text-xs text-white/90 leading-relaxed">
+            <h2 id="how-to-play-title" className="font-display text-2xl font-bold gold-text text-center">
+              How to Play
+            </h2>
+
+            <div className="space-y-2.5 text-xs text-white/90 leading-relaxed text-center">
               <p>
-                <strong className="text-gold">1. Scoring (100 pts / card · 500 max):</strong> Play 5 cards per round with a 15-second timer (which you can toggle off anytime).
+                <strong className="text-gold">1. Scoring &amp; Top HUD (500 max):</strong> Each of the 5 cards starts at <strong className="text-amber-200">+100 pts</strong> (shown at the top of the screen) and drops as you use lifelines. Your cumulative total (<strong className="text-white">Score: X/500</strong>) updates live at the top throughout gameplay.
               </p>
               <p>
-                <strong className="text-gold">2. True, False &amp; Half Friends:</strong> Both languages share characters, but meanings can match (<em>True Friend</em>), shift (<em>Half Friend</em>), or trap you (<em>False Friend</em>).
+                <strong className="text-gold">2. 15s Timer (Toggle ON / OFF):</strong> Each card has a 15-second countdown at the top that pauses briefly when you use a lifeline. Use the switch next to the timer anytime to toggle it <strong className="text-emerald-300">ON</strong> or <strong className="text-zinc-300">OFF</strong>.
               </p>
               <p>
-                <strong className="text-gold">3. Lifelines:</strong> ✂️ 50/50 (−20), 🔬 Observe Writing (−20), 💡 Hint (−15), and 📊 Poll (−20) deduct from the current card’s points.
+                <strong className="text-gold">3. Lifelines &amp; Point Deductions:</strong> Using <strong className="text-white">✂️ 50/50 (−20 pts)</strong> eliminates 2 wrong options, <strong className="text-white">🔬 Observe Writing (−20 pts)</strong> pulses the character’s radicals and reveals their English meanings, and <strong className="text-white">💡 Hint (−15 pts)</strong> reveals a fill-in-the-blank context sentence.
               </p>
               <p>
-                <strong className="text-gold">4. I Speak Neither Mode:</strong> Radical emojis and red pulses show for free on every card; clicking 🔬 Observe Writing unlocks the English radical meanings.
+                <strong className="text-gold">4. True, False &amp; Half Friends:</strong> Chinese and Japanese share characters, but meanings can match (<em>True Friend</em>), partially overlap (<em>Half Friend</em>), or mean something completely different (<em>False Friend</em>).
+              </p>
+              <p>
+                <strong className="text-gold">5. I Speak Neither Mode:</strong> Radical emojis and red pulses show for free on every card; clicking <strong className="text-white">🔬 Observe Writing</strong> unlocks the English radical meanings.
               </p>
             </div>
 

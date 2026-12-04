@@ -1,163 +1,82 @@
-# Tandem Daily - Design Document
+# Tandem Daily: Design
 
-## Architecture Overview
-
-```
-┌─────────────────────────────────────────────────────────────┐
-│                    Reddit Devvit Platform                    │
-│  ┌─────────────────┐    ┌─────────────────────────────────┐ │
-│  │  Client (iframe)│    │  Server (Hono + tRPC)           │ │
-│  │  React 19 + TS  │    │  Devvit Redis + Reddit API      │ │
-│  └────────┬────────┘    └──────────────┬──────────────────┘ │
-│           │                              │                  │
-│           └──────────────┬───────────────┘                  │
-│                          ▼                                   │
-│  ┌─────────────────────────────────────────────────────┐   │
-│  │           Shared Game Engine (src/shared/game/)      │   │
-│  │  words.ts, content.ts, daily.ts, hints.ts, scoring.ts│   │
-│  └─────────────────────────────────────────────────────┘   │
-└─────────────────────────────────────────────────────────────┘
-```
-
-## Component Hierarchy
+## Architecture
 
 ```
-GameScreen (orchestrator)
-├── Cinematic (spotlight, haze, vignette, grain)
-├── Deck (7-card stack animation)
-├── PageCard (3D flip: .card-back → .paper-card)
-│   ├── StartScreen (direction radios + Start button)
-│   ├── CardView (question face)
-│   │   ├── TimerBar
-│   │   ├── KanjiRadicalDisplay
-│   │   ├── TargetLanguagePrompt
-│   │   ├── TrapBadge
-│   │   ├── CluesDisplay
-│   │   ├── CommunityStatsDisplay
-│   │   └── LifelineBar (4 lifelines)
-│   ├── ChoiceButtons (4 fanned .paper-card buttons)
-│   ├── RevealView (reveal face)
-│   │   ├── Relation badge (True/False/Half Friend)
-│   │   ├── JP ↔ CN side-by-side columns
-│   │   ├── Radical breakdown
-│   │   ├── Fun Fact box
-│   │   └── Next Card / See Final Score button
-│   └── EndScreen (Victory/Defeat, Similarity meter, Play Again)
+┌──────────────────────── Reddit post (Devvit Web) ─────────────────────────┐
+│                                                                            │
+│  Client: React 19 + Tailwind 4 (iframe)      Server: Hono on Devvit        │
+│  ┌───────────────────────────────┐           ┌──────────────────────────┐  │
+│  │ splash.html  → inline feed card│  fetch   │ routes/api.ts            │  │
+│  │ game.html    → GameScreen      │ ───────▶ │  GET  /api/daily          │  │
+│  │   useDailyGame (state machine) │          │  POST /api/score          │  │
+│  │   lib/daily.ts  (dealing)      │          │  POST /api/share          │  │
+│  │   lib/content.ts (option sets) │          │ Devvit Redis + Reddit API │  │
+│  └───────────────┬───────────────┘           └────────────┬─────────────┘  │
+│                  └──────────── src/shared ─────────────────┘                │
+│        api.ts (contracts) · wordPool.ts (308 words, generated)              │
+│        game/content.ts (types) · game/radicals.ts (radical analyzer)        │
+└────────────────────────────────────────────────────────────────────────────┘
 ```
 
-## Data Flow
+## Screens and components
 
-### Client → Server (tRPC)
-1. `GET /api/daily` → Returns daily cards + stats
-2. `POST /api/score` → Submit score, returns streak + flair
-3. `POST /api/share` → Post score to Reddit comments
-
-### Server → Redis
-- `streak:{username}` - Current streak count
-- `played:{username}:{puzzleNumber}` - Daily play flag
-- `stats:{puzzleNumber}:{cardIndex}` - Community poll stats
-
-### Client State (useDailyGame)
-```typescript
-interface UseDailyGameState {
-  loading: boolean;
-  daily: DailyResponse | null;
-  currentCard: number;
-  score: number;
-  phase: "start" | "playing" | "revealed" | "ended";
-  timer: number;              // 15-second countdown
-  lifelinesUsed: LifelinesUsed;
-  showRadicalOverlay: boolean;
-  showClues: string[];
-  eliminatedIndices: number[];
-}
+```
+GameScreen                          renders from game.phase (no timers)
+├── StartScreen                     direction radios, Start, ☰ Menu → How to Play dialog
+├── CardView                        (phase "playing", not revealed)
+│   ├── HUD: timer · on/off switch · card-worth pill · score pill
+│   ├── TargetLanguagePrompt        "Guess the JAPANESE/CHINESE meaning"
+│   ├── KanjiRadicalDisplay         word + red clip-path pulses + radical pills
+│   ├── CluesDisplay                Hint sentence
+│   └── LifelineBar                 50/50 · Observe Writing · Hint
+├── ChoiceButtons                   vertical panel of 4 answers
+├── RevealView                      relation + result, word, readings/meanings, radicals, fun fact
+└── EndScreen                       title, Similarity meter + tooltip, scorecard, share, Play Again, Main Menu
 ```
 
-## UI Design System (Casino Felt & Parchment)
+## State: `useDailyGame(direction)`
 
-### Color Palette (OKLCH)
-```css
---background: oklch(0.16 0.03 160);    /* Deep felt bg */
---foreground: oklch(0.95 0.02 90);     /* Warm off-white */
---card: oklch(0.22 0.04 160);          /* Elevated surface */
---primary: oklch(0.78 0.13 80);        /* Gold accent */
---accent: oklch(0.55 0.15 25);         /* Crimson */
---paper: oklch(0.95 0.03 85);          /* Warm parchment */
---paper-ink: oklch(0.22 0.03 50);      /* Dark ink */
---felt: oklch(0.32 0.08 160);          /* Felt table */
---gold: oklch(0.80 0.13 82);           /* Bright gold */
-```
+- `phase`: `"start" | "playing" | "ended"`, plus `revealed` per card.
+- `daily`: the dealt `DailyResponse` (cards replaced by a fresh deal on every start).
+- `currentCard`, `score`, `answers[]`, `eliminatedIndices`, `showClues`, `showRadicalOverlay`.
+- `lifelinesUsed`: `{ fiftyFifty, xray, twentyQuestions }` (reset per card).
+- `timer` (15 → 0), `timerEnabled`, `timerPaused` (2 s pause after a lifeline).
+- `_practiceSeed`: the game's seed. `effectiveDirection` is derived from it (below).
 
-### 5 Table Themes
-- `felt` (default): Deep green felt
-- `library`: Warm wood
-- `neon`: Dark neon
-- `ink`: Ink wash
-- `lacquer`: Red lacquer
+### Seeds and dealing
+- `createRandomSeed()`: `crypto.getRandomValues` → uint32 (never 0), with a `Math.random ^ Date.now` fallback.
+- `dealDailyCards(puzzle, dir, pool, seed)`: an xorshift32 stream (seed 0 is mapped to 1) picks five distinct words, the first never a False Friend. `dealWord` builds the Japanese and Chinese option sets (`optionSet`), putting the other language's meaning in as a trap for False/Half Friends.
+- Without a seed, the deal is deterministic per puzzle number: the shared daily hand.
 
-### Key Utility Classes
-- `.paper-card` - Warm parchment with deep shadow
-- `.card-back` - Crimson diagonal stripes + cream border
-- `.glass` - Backdrop blur translucent surface
-- `.gold-text` - Vertical gold gradient text
-- `.cine-*` - Cinematic layers (spot, haze, vignette, grain, flares)
+### Effective direction
+`resolveEffectiveDirection(dir, seed, cardIdx)` returns `dir` for `zh2ja`/`ja2zh`. For `en` it mixes the seed and card index and applies the murmur3 `fmix32` finaliser before reading one bit. Without the finaliser the bit is just seed/card parity, so a whole game could only alternate. Every consumer (prompt, `ChoiceButtons`, grading, 50/50, Hint, `RevealView`) reads the same value.
 
-## Mobile Viewport Constraints
-- **Viewport**: 375×667 (Devvit mobile modal)
-- **Layout**: Flex column, `min-h-[100dvh] max-h-[100dvh]`
-- **PageCard**: No fixed aspect ratio, `max-h-[60vh] sm:max-h-[70vh]`
-- **ChoiceButtons**: 4 fanned buttons fit in single row (344px < 375px)
-- **All 4 answer buttons** must be `toBeVisible()` AND `toBeInViewport()` without scrolling
+### Scoring
+`100 − Σ(costs of lifelines used on the card)`, floored at 0, only for a correct answer. Costs: 50/50 20, Observe Writing 20, Hint 15. `CardView` derives its `+N pts` pill from the same costs.
 
-## Game Logic (Shared Engine)
+## Server (`src/server/routes/api.ts`)
 
-### Card Generation (`daily.ts`)
-```typescript
-dealDailyCards(puzzleNum, direction, WORDS, seed?)
-→ RoundContent[] (5 cards)
-```
+| Route | Behaviour | Redis keys |
+|---|---|---|
+| `GET /api/daily` | daily puzzle number (days since 2025-01-01), deterministic cards, streak, played flag, per-card stats | `streak:{user}`, `played:{user}:{puzzle}`, `stats:{puzzle}:{card}` (hash) |
+| `POST /api/score` | rejects repeat submissions; extends or resets the streak; `hIncrBy` per answer; sets flair | same |
+| `POST /api/share` | `submitComment` as the user, falling back to the app; returns `{ ok, error }` | none |
 
-### Scoring (`scoring.ts`)
-```typescript
-calculateRoundPoints(correct, usedHints, lifelinesUsed)
-→ BASE_POINTS (100) - hint costs - lifeline costs
-```
+## Visual design
 
-### Similarity Calculation (`content.ts`)
-```typescript
-similarity(seenWords[])
-→ { total, same, partial, different, pct }
-```
+Casino-felt background with parchment cards (`.paper-card`), gold accents (`.gold-text`, `--primary`) and translucent panels (`.glass`); five `data-theme` palettes in `index.css` (felt, library, neon, ink, lacquer). Radical pulses use per-position CSS `clip-path` masks (left/right/top/bottom/whole plus enclosure shapes such as `wrap-bl`, `surround`, `box`).
 
-## Lifeline Implementation
+## Sound
 
-| Lifeline | Cost | Effect | Implementation |
-|----------|------|--------|----------------|
-| 50/50 | -20 | Eliminate 2 wrong | `eliminated(code, round, correct)` |
-| X-Ray | -20 | Show radical | `showRadicalOverlay = true` |
-| 20-Q | -15 each | Progressive clues | `showClues.push(clue[0])`, then `clue[1]` |
-| Poll | -20 | Community % bars | `stats[cardIndex][choice]` |
+Procedural Web Audio (`utils/soundEffects.ts`), with no audio files: tick on lifelines, chime on correct, thud on wrong.
 
-## Web Audio Synthesis
-All sounds generated procedurally via Web Audio API:
-- **Card swoosh**: White noise + bandpass filter sweep
-- **Correct chime**: Sine wave (523Hz → 784Hz)
-- **Wrong thud**: Low sine (100Hz) + gain envelope
-- **Lifeline tick**: Short square wave
-- **Timer heartbeat**: Periodic 100Hz pulse
-- **Victory fanfare**: Arpeggiated major chord
+## Testing strategy
 
-## Testing Strategy
-- **Unit**: Vitest (26 tests)
-- **E2E**: Playwright (mobile + desktop)
-- **Type-check**: TypeScript strict mode
-- **Lint**: ESLint + Prettier
-
-## CI/CD Gates
-1. `npm run lint` - ESLint
-2. `npm run test:types` - TypeScript
-3. `npm test` - Vitest (26 tests)
-4. `npm run test:e2e` - Playwright (mobile + desktop)
-5. `npm run build` - Vite production build
-
-All must pass before `git push` (pre-push hook).
+- **Vitest:** game logic, direction-aware grading, the countdown, components, the server API, and the radical analyzer with a 308-word audit.
+- **Property-based (fast-check):**
+  - every dealt hand has 5 distinct words with the answer among 4 unique options in both languages;
+  - every character gets a radical part;
+  - `en` always resolves to a real direction.
+- **Playwright:** each mode played to the end screen; every lifeline; reveal and end screens; the How to Play menu; viewport fit on a 375×667 phone and a 1280×800 desktop. Every test fails fast on `pageerror`.
+- **Gate:** `npm run verify` = lint → `tsc --build` → Vitest → Playwright → Vite build.

@@ -25,6 +25,8 @@ export type RadicalPart = {
   icon: string;
   name: string;
   meaning: string;
+  jaMeaning?: string;
+  zhMeaning?: string;
   position: RadicalPosition;
 };
 export type RadicalInfo = {

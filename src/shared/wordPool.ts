@@ -33,7 +33,7 @@ export const wordPool: PoolWord[] = [
       "icon": "✋",
       "name": "Hand",
       "position": "whole",
-      "breakdown": "手 (hand / action) + 糸 (fiber / silk) + 氏 (paper / sheet)",
+      "breakdown": "手 (hand / action) + 糸 (fiber / silk) + 氏 (paper)",
       "parts": [
         {
           "charIndex": 0,
@@ -56,7 +56,9 @@ export const wordPool: PoolWord[] = [
           "glyph": "氏",
           "icon": "📜",
           "name": "Flat / Sheet",
-          "meaning": "paper / sheet",
+          "meaning": "paper",
+          "jaMeaning": "paper / letter",
+          "zhMeaning": "paper / sheet",
           "position": "right"
         }
       ]
@@ -88,6 +90,8 @@ export const wordPool: PoolWord[] = [
           "icon": "📏",
           "name": "Big / Person",
           "meaning": "big / person",
+          "jaMeaning": "big / safe",
+          "zhMeaning": "big / man",
           "position": "whole"
         },
         {
@@ -96,6 +100,8 @@ export const wordPool: PoolWord[] = [
           "icon": "🏠",
           "name": "Roof / Home",
           "meaning": "roof / house",
+          "jaMeaning": "house / landlord",
+          "zhMeaning": "house / everyone",
           "position": "whole"
         }
       ]
@@ -127,6 +133,8 @@ export const wordPool: PoolWord[] = [
           "icon": "💧",
           "name": "Water",
           "meaning": "water / liquid",
+          "jaMeaning": "water / steam",
+          "zhMeaning": "water / liquid",
           "position": "whole"
         },
         {
@@ -135,6 +143,8 @@ export const wordPool: PoolWord[] = [
           "icon": "🚗",
           "name": "Vehicle",
           "meaning": "vehicle / wheel",
+          "jaMeaning": "train / vehicle",
+          "zhMeaning": "car / vehicle",
           "position": "whole"
         }
       ]
@@ -166,6 +176,8 @@ export const wordPool: PoolWord[] = [
           "icon": "💪",
           "name": "Power / Effort",
           "meaning": "strength / effort",
+          "jaMeaning": "effort / study",
+          "zhMeaning": "effort / force",
           "position": "whole"
         },
         {
@@ -197,14 +209,16 @@ export const wordPool: PoolWord[] = [
       "icon": "👩",
       "name": "Woman",
       "position": "left",
-      "breakdown": "女 (woman / girl) + 良 (good / young)",
+      "breakdown": "女 (woman / kin) + 良 (good / young)",
       "parts": [
         {
           "charIndex": 0,
           "glyph": "女",
           "icon": "👩",
           "name": "Woman",
-          "meaning": "woman / girl",
+          "meaning": "woman / kin",
+          "jaMeaning": "daughter / young woman",
+          "zhMeaning": "mother / woman",
           "position": "left"
         },
         {
@@ -252,6 +266,8 @@ export const wordPool: PoolWord[] = [
           "icon": "❤️",
           "name": "Heart",
           "meaning": "heart / love",
+          "jaMeaning": "romance / lover",
+          "zhMeaning": "love / spouse",
           "position": "bottom"
         },
         {
@@ -346,6 +362,8 @@ export const wordPool: PoolWord[] = [
           "icon": "👩",
           "name": "Woman",
           "meaning": "woman / family",
+          "jaMeaning": "woman / elder",
+          "zhMeaning": "woman / wife",
           "position": "whole"
         }
       ]
@@ -408,7 +426,7 @@ export const wordPool: PoolWord[] = [
       "icon": "🌲",
       "name": "Hazel / Wood",
       "position": "left",
-      "breakdown": "亲 (standing wood) + 斤 (axe / newly cut) + 門 (gate / doorway) + 耳 (ear / listen)",
+      "breakdown": "亲 (standing wood) + 斤 (axe / newly cut) + 門 (gate / doorway) + 耳 (hear / news)",
       "parts": [
         {
           "charIndex": 0,
@@ -439,7 +457,9 @@ export const wordPool: PoolWord[] = [
           "glyph": "耳",
           "icon": "👂",
           "name": "Ear",
-          "meaning": "ear / listen",
+          "meaning": "hear / news",
+          "jaMeaning": "newspaper / hear",
+          "zhMeaning": "news / hear",
           "position": "center"
         }
       ]
@@ -471,6 +491,8 @@ export const wordPool: PoolWord[] = [
           "icon": "📏",
           "name": "Big / Person",
           "meaning": "big / person",
+          "jaMeaning": "big / safe",
+          "zhMeaning": "big / man",
           "position": "whole"
         },
         {
@@ -487,6 +509,8 @@ export const wordPool: PoolWord[] = [
           "icon": "📏",
           "name": "Big / Person",
           "meaning": "big / person",
+          "jaMeaning": "big / safe",
+          "zhMeaning": "big / man",
           "position": "whole"
         }
       ]
@@ -526,6 +550,8 @@ export const wordPool: PoolWord[] = [
           "icon": "👹",
           "name": "Spirit / Demon",
           "meaning": "spirit / demon",
+          "jaMeaning": "demon / hindrance",
+          "zhMeaning": "demon / spirit",
           "position": "whole"
         }
       ]
@@ -549,7 +575,7 @@ export const wordPool: PoolWord[] = [
       "icon": "💧",
       "name": "Water (水)",
       "position": "left",
-      "breakdown": "氵 (water) + 昜 (heat / warmth)",
+      "breakdown": "氵 (water) + 昜 (hot water)",
       "parts": [
         {
           "charIndex": 0,
@@ -564,7 +590,9 @@ export const wordPool: PoolWord[] = [
           "glyph": "昜",
           "icon": "☀️",
           "name": "Sun / Heat",
-          "meaning": "heat / warmth",
+          "meaning": "hot water",
+          "jaMeaning": "hot bathwater",
+          "zhMeaning": "hot soup / broth",
           "position": "right"
         }
       ]
@@ -588,14 +616,16 @@ export const wordPool: PoolWord[] = [
       "icon": "🏃",
       "name": "Run / Move",
       "position": "whole",
-      "breakdown": "走 (run / movement)",
+      "breakdown": "走 (run / walk)",
       "parts": [
         {
           "charIndex": 0,
           "glyph": "走",
           "icon": "🏃",
           "name": "Run / Move",
-          "meaning": "run / movement",
+          "meaning": "run / walk",
+          "jaMeaning": "run",
+          "zhMeaning": "walk / go",
           "position": "whole"
         }
       ]
@@ -846,6 +876,8 @@ export const wordPool: PoolWord[] = [
           "icon": "🏛️",
           "name": "Building",
           "meaning": "shelter / hall",
+          "jaMeaning": "floor / hall",
+          "zhMeaning": "bed / hall",
           "position": "whole"
         }
       ]
@@ -869,7 +901,7 @@ export const wordPool: PoolWord[] = [
       "icon": "🌿",
       "name": "Hemp",
       "position": "whole",
-      "breakdown": "麻 (hemp / numb) + 小 (small) + 隹 (sparrow / bird)",
+      "breakdown": "麻 (hemp / numb) + 小 (small) + 隹 (sparrow)",
       "parts": [
         {
           "charIndex": 0,
@@ -892,7 +924,9 @@ export const wordPool: PoolWord[] = [
           "glyph": "隹",
           "icon": "🐦",
           "name": "Short-Tailed Bird",
-          "meaning": "sparrow / bird",
+          "meaning": "sparrow",
+          "jaMeaning": "mahjong / sparrow",
+          "zhMeaning": "sparrow / bird",
           "position": "bottom"
         }
       ]
@@ -963,6 +997,8 @@ export const wordPool: PoolWord[] = [
           "icon": "📏",
           "name": "Big / Person",
           "meaning": "big / person",
+          "jaMeaning": "big / safe",
+          "zhMeaning": "big / man",
           "position": "whole"
         },
         {
@@ -1041,6 +1077,8 @@ export const wordPool: PoolWord[] = [
           "icon": "💧",
           "name": "Water",
           "meaning": "water / liquid",
+          "jaMeaning": "water / steam",
+          "zhMeaning": "water / liquid",
           "position": "whole"
         },
         {
@@ -1049,6 +1087,8 @@ export const wordPool: PoolWord[] = [
           "icon": "🌳",
           "name": "Wood / Tree",
           "meaning": "wood / tree",
+          "jaMeaning": "tree / stock share",
+          "zhMeaning": "tree / stump",
           "position": "whole"
         }
       ]
@@ -1096,6 +1136,8 @@ export const wordPool: PoolWord[] = [
           "icon": "👄",
           "name": "Mouth / Vessel",
           "meaning": "fit / match",
+          "jaMeaning": "schedule / fit",
+          "zhMeaning": "contract / match",
           "position": "bottom"
         }
       ]
@@ -1119,7 +1161,7 @@ export const wordPool: PoolWord[] = [
       "icon": "🔥",
       "name": "Fire",
       "position": "whole",
-      "breakdown": "灬/火 (fire / heat) + 艹 (leaf / herb) + 余 (tea / brew)",
+      "breakdown": "灬/火 (fire / heat) + 艹 (leaf / herb) + 余 (tea / reckless)",
       "parts": [
         {
           "charIndex": 0,
@@ -1127,6 +1169,8 @@ export const wordPool: PoolWord[] = [
           "icon": "🔥",
           "name": "Fire",
           "meaning": "fire / heat",
+          "jaMeaning": "fire / smoke",
+          "zhMeaning": "fire / heat",
           "position": "whole"
         },
         {
@@ -1142,7 +1186,9 @@ export const wordPool: PoolWord[] = [
           "glyph": "余",
           "icon": "🍵",
           "name": "Tea Plant",
-          "meaning": "tea / brew",
+          "meaning": "tea / reckless",
+          "jaMeaning": "tea / absurd",
+          "zhMeaning": "tea / brew",
           "position": "bottom"
         }
       ]
@@ -1190,6 +1236,8 @@ export const wordPool: PoolWord[] = [
           "icon": "👁️",
           "name": "Eye / Sight",
           "meaning": "eye / sight",
+          "jaMeaning": "eye / demeanor",
+          "zhMeaning": "eye / face",
           "position": "whole"
         }
       ]
@@ -1338,6 +1386,8 @@ export const wordPool: PoolWord[] = [
           "icon": "👁️",
           "name": "Eye / Sight",
           "meaning": "eye / sight",
+          "jaMeaning": "eye / demeanor",
+          "zhMeaning": "eye / face",
           "position": "whole"
         },
         {
@@ -1424,6 +1474,8 @@ export const wordPool: PoolWord[] = [
           "icon": "🔥",
           "name": "Fire",
           "meaning": "fire / heat",
+          "jaMeaning": "fire / smoke",
+          "zhMeaning": "fire / heat",
           "position": "whole"
         },
         {
@@ -1471,6 +1523,8 @@ export const wordPool: PoolWord[] = [
           "icon": "👄",
           "name": "Mouth / Vessel",
           "meaning": "fit / match",
+          "jaMeaning": "schedule / fit",
+          "zhMeaning": "contract / match",
           "position": "bottom"
         },
         {
@@ -1791,7 +1845,7 @@ export const wordPool: PoolWord[] = [
       "icon": "🧍",
       "name": "Person",
       "position": "whole",
-      "breakdown": "人 (person / human) + 門 (gate / doors) + 日 (light / interval)",
+      "breakdown": "人 (person / human) + 門 (gate / doors) + 日 (interval / space)",
       "parts": [
         {
           "charIndex": 0,
@@ -1814,7 +1868,9 @@ export const wordPool: PoolWord[] = [
           "glyph": "日",
           "icon": "☀️",
           "name": "Sun / Gap",
-          "meaning": "light / interval",
+          "meaning": "interval / space",
+          "jaMeaning": "human / interval",
+          "zhMeaning": "mortal world / space",
           "position": "center"
         }
       ]
@@ -1940,6 +1996,8 @@ export const wordPool: PoolWord[] = [
           "icon": "🏠",
           "name": "Roof / Home",
           "meaning": "roof / house",
+          "jaMeaning": "house / landlord",
+          "zhMeaning": "house / everyone",
           "position": "whole"
         },
         {
@@ -1979,6 +2037,8 @@ export const wordPool: PoolWord[] = [
           "icon": "💧",
           "name": "Water",
           "meaning": "water / liquid",
+          "jaMeaning": "water / steam",
+          "zhMeaning": "water / liquid",
           "position": "whole"
         },
         {
@@ -2018,14 +2078,16 @@ export const wordPool: PoolWord[] = [
       "icon": "🏃",
       "name": "Run / Move",
       "position": "whole",
-      "breakdown": "走 (run / movement) + 口 (mouth / voice)",
+      "breakdown": "走 (run / walk) + 口 (mouth / voice)",
       "parts": [
         {
           "charIndex": 0,
           "glyph": "走",
           "icon": "🏃",
           "name": "Run / Move",
-          "meaning": "run / movement",
+          "meaning": "run / walk",
+          "jaMeaning": "run",
+          "zhMeaning": "walk / go",
           "position": "whole"
         },
         {
@@ -2065,6 +2127,8 @@ export const wordPool: PoolWord[] = [
           "icon": "🌳",
           "name": "Wood / Tree",
           "meaning": "wood / tree",
+          "jaMeaning": "tree / stock share",
+          "zhMeaning": "tree / stump",
           "position": "whole"
         },
         {
@@ -2245,6 +2309,8 @@ export const wordPool: PoolWord[] = [
           "icon": "🌧️",
           "name": "Weather / Sky",
           "meaning": "rain / weather",
+          "jaMeaning": "rain / electric",
+          "zhMeaning": "rain / weather",
           "position": "whole"
         },
         {
@@ -2284,7 +2350,7 @@ export const wordPool: PoolWord[] = [
       "icon": "☀️",
       "name": "Sun",
       "position": "left",
-      "breakdown": "日 (sun / time) + 寺 (temple bell / hour) + 門 (gate / doors) + 日 (light / interval)",
+      "breakdown": "日 (sun / time) + 寺 (hour / watch) + 門 (gate / doors) + 日 (interval / space)",
       "parts": [
         {
           "charIndex": 0,
@@ -2299,7 +2365,9 @@ export const wordPool: PoolWord[] = [
           "glyph": "寺",
           "icon": "🛕",
           "name": "Temple",
-          "meaning": "temple bell / hour",
+          "meaning": "hour / watch",
+          "jaMeaning": "clock / hour",
+          "zhMeaning": "timepiece / hour",
           "position": "right"
         },
         {
@@ -2315,7 +2383,9 @@ export const wordPool: PoolWord[] = [
           "glyph": "日",
           "icon": "☀️",
           "name": "Sun / Gap",
-          "meaning": "light / interval",
+          "meaning": "interval / space",
+          "jaMeaning": "human / interval",
+          "zhMeaning": "mortal world / space",
           "position": "center"
         }
       ]
@@ -2417,14 +2487,16 @@ export const wordPool: PoolWord[] = [
       "icon": "⛩️",
       "name": "Altar (示)",
       "position": "left",
-      "breakdown": "礻 (sacred / altar) + 土 (land / community) + 人 (gather / people) + 云 (meet / speak)",
+      "breakdown": "礻 (sacred / community) + 土 (land / community) + 人 (gather / people) + 云 (meet / speak)",
       "parts": [
         {
           "charIndex": 0,
           "glyph": "礻",
           "icon": "⛩️",
           "name": "Altar (示)",
-          "meaning": "sacred / altar",
+          "meaning": "sacred / community",
+          "jaMeaning": "company / shrine",
+          "zhMeaning": "society / association",
           "position": "left"
         },
         {
@@ -2574,6 +2646,8 @@ export const wordPool: PoolWord[] = [
           "icon": "🌳",
           "name": "Wood / Tree",
           "meaning": "wood / tree",
+          "jaMeaning": "tree / stock share",
+          "zhMeaning": "tree / stump",
           "position": "whole"
         }
       ]
@@ -2660,6 +2734,8 @@ export const wordPool: PoolWord[] = [
           "icon": "💪",
           "name": "Power / Effort",
           "meaning": "strength / effort",
+          "jaMeaning": "effort / study",
+          "zhMeaning": "effort / force",
           "position": "whole"
         }
       ]
@@ -2683,7 +2759,7 @@ export const wordPool: PoolWord[] = [
       "icon": "🏥",
       "name": "Sickness",
       "position": "wrap-tl",
-      "breakdown": "疒 (illness bed) + 丙 (disease / sick) + 阝 (walled compound) + 完 (institution / hall)",
+      "breakdown": "疒 (illness bed) + 丙 (disease / sick) + 阝 (walled compound) + 完 (hall / temple)",
       "parts": [
         {
           "charIndex": 0,
@@ -2714,7 +2790,9 @@ export const wordPool: PoolWord[] = [
           "glyph": "完",
           "icon": "🏛️",
           "name": "Complete / Hall",
-          "meaning": "institution / hall",
+          "meaning": "hall / temple",
+          "jaMeaning": "Buddhist temple / hospital",
+          "zhMeaning": "courtyard / institution",
           "position": "right"
         }
       ]
@@ -2746,6 +2824,8 @@ export const wordPool: PoolWord[] = [
           "icon": "💬",
           "name": "Speech",
           "meaning": "speech / words",
+          "jaMeaning": "words / speech",
+          "zhMeaning": "words / speak",
           "position": "whole"
         },
         {
@@ -2879,6 +2959,8 @@ export const wordPool: PoolWord[] = [
           "icon": "🔥",
           "name": "Fire",
           "meaning": "fire / heat",
+          "jaMeaning": "fire / smoke",
+          "zhMeaning": "fire / heat",
           "position": "whole"
         }
       ]
@@ -2918,6 +3000,8 @@ export const wordPool: PoolWord[] = [
           "icon": "🏛️",
           "name": "Building",
           "meaning": "shelter / hall",
+          "jaMeaning": "floor / hall",
+          "zhMeaning": "bed / hall",
           "position": "whole"
         }
       ]
@@ -2957,6 +3041,8 @@ export const wordPool: PoolWord[] = [
           "icon": "💪",
           "name": "Power / Effort",
           "meaning": "strength / effort",
+          "jaMeaning": "effort / study",
+          "zhMeaning": "effort / force",
           "position": "whole"
         }
       ]
@@ -3066,6 +3152,8 @@ export const wordPool: PoolWord[] = [
           "icon": "🍜",
           "name": "Food",
           "meaning": "food / meal",
+          "jaMeaning": "food / meal",
+          "zhMeaning": "food / flatbread",
           "position": "whole"
         }
       ]
@@ -3222,6 +3310,8 @@ export const wordPool: PoolWord[] = [
           "icon": "📏",
           "name": "Big / Person",
           "meaning": "big / person",
+          "jaMeaning": "big / safe",
+          "zhMeaning": "big / man",
           "position": "whole"
         },
         {
@@ -3269,6 +3359,8 @@ export const wordPool: PoolWord[] = [
           "icon": "💧",
           "name": "Water",
           "meaning": "water / liquid",
+          "jaMeaning": "water / steam",
+          "zhMeaning": "water / liquid",
           "position": "whole"
         },
         {
@@ -3277,6 +3369,8 @@ export const wordPool: PoolWord[] = [
           "icon": "💧",
           "name": "Water",
           "meaning": "water / liquid",
+          "jaMeaning": "water / steam",
+          "zhMeaning": "water / liquid",
           "position": "whole"
         }
       ]
@@ -3347,6 +3441,8 @@ export const wordPool: PoolWord[] = [
           "icon": "🔥",
           "name": "Fire",
           "meaning": "fire / heat",
+          "jaMeaning": "fire / smoke",
+          "zhMeaning": "fire / heat",
           "position": "whole"
         },
         {
@@ -3355,6 +3451,8 @@ export const wordPool: PoolWord[] = [
           "icon": "💧",
           "name": "Water",
           "meaning": "water / liquid",
+          "jaMeaning": "water / steam",
+          "zhMeaning": "water / liquid",
           "position": "whole"
         }
       ]
@@ -3386,6 +3484,8 @@ export const wordPool: PoolWord[] = [
           "icon": "💧",
           "name": "Water",
           "meaning": "water / liquid",
+          "jaMeaning": "water / steam",
+          "zhMeaning": "water / liquid",
           "position": "whole"
         },
         {
@@ -3433,6 +3533,8 @@ export const wordPool: PoolWord[] = [
           "icon": "📏",
           "name": "Big / Person",
           "meaning": "big / person",
+          "jaMeaning": "big / safe",
+          "zhMeaning": "big / man",
           "position": "whole"
         }
       ]
@@ -3472,6 +3574,8 @@ export const wordPool: PoolWord[] = [
           "icon": "😵",
           "name": "Know / Mind",
           "meaning": "dulled / foolish",
+          "jaMeaning": "groper / pervert",
+          "zhMeaning": "infatuated man",
           "position": "inner-br"
         },
         {
@@ -3480,6 +3584,8 @@ export const wordPool: PoolWord[] = [
           "icon": "💧",
           "name": "Water",
           "meaning": "water / liquid",
+          "jaMeaning": "water / steam",
+          "zhMeaning": "water / liquid",
           "position": "whole"
         }
       ]
@@ -3527,6 +3633,8 @@ export const wordPool: PoolWord[] = [
           "icon": "🍜",
           "name": "Food",
           "meaning": "food / meal",
+          "jaMeaning": "food / meal",
+          "zhMeaning": "food / flatbread",
           "position": "whole"
         }
       ]
@@ -3636,6 +3744,8 @@ export const wordPool: PoolWord[] = [
           "icon": "🌳",
           "name": "Wood / Tree",
           "meaning": "wood / tree",
+          "jaMeaning": "tree / stock share",
+          "zhMeaning": "tree / stump",
           "position": "whole"
         },
         {
@@ -3667,7 +3777,7 @@ export const wordPool: PoolWord[] = [
       "icon": "🌿",
       "name": "Plant / Grass",
       "position": "whole",
-      "breakdown": "艹 (plant / herb) + 忄 (heart / emotion) + 青 (pure feeling)",
+      "breakdown": "艹 (plant / herb) + 忄 (heart / emotion) + 青 (feeling / complaint)",
       "parts": [
         {
           "charIndex": 0,
@@ -3690,7 +3800,9 @@ export const wordPool: PoolWord[] = [
           "glyph": "青",
           "icon": "🌿",
           "name": "Blue / Fresh",
-          "meaning": "pure feeling",
+          "meaning": "feeling / complaint",
+          "jaMeaning": "complaint / feeling",
+          "zhMeaning": "hardship / emotion",
           "position": "right"
         }
       ]
@@ -3800,7 +3912,7 @@ export const wordPool: PoolWord[] = [
       "icon": "🧍",
       "name": "Person",
       "position": "left",
-      "breakdown": "亻 (person) + 中 (between / relation) + 門 (gate / doors) + 日 (light / interval)",
+      "breakdown": "亻 (person) + 中 (between / relation) + 門 (gate / doors) + 日 (interval / space)",
       "parts": [
         {
           "charIndex": 0,
@@ -3831,7 +3943,9 @@ export const wordPool: PoolWord[] = [
           "glyph": "日",
           "icon": "☀️",
           "name": "Sun / Gap",
-          "meaning": "light / interval",
+          "meaning": "interval / space",
+          "jaMeaning": "human / interval",
+          "zhMeaning": "mortal world / space",
           "position": "center"
         }
       ]
@@ -3941,6 +4055,8 @@ export const wordPool: PoolWord[] = [
           "icon": "🏠",
           "name": "Roof / Home",
           "meaning": "roof / house",
+          "jaMeaning": "house / landlord",
+          "zhMeaning": "house / everyone",
           "position": "whole"
         },
         {
@@ -4027,6 +4143,8 @@ export const wordPool: PoolWord[] = [
           "icon": "💧",
           "name": "Water",
           "meaning": "water / liquid",
+          "jaMeaning": "water / steam",
+          "zhMeaning": "water / liquid",
           "position": "whole"
         },
         {
@@ -4136,7 +4254,7 @@ export const wordPool: PoolWord[] = [
       "icon": "🛤️",
       "name": "Path / Walk",
       "position": "wrap-bl",
-      "breakdown": "辶 (road / travel) + 首 (way / direction) + 具 (tool / prepare)",
+      "breakdown": "辶 (road / travel) + 首 (way / art) + 具 (tool / prepare)",
       "parts": [
         {
           "charIndex": 0,
@@ -4151,7 +4269,9 @@ export const wordPool: PoolWord[] = [
           "glyph": "首",
           "icon": "🧭",
           "name": "Head / Lead",
-          "meaning": "way / direction",
+          "meaning": "way / art",
+          "jaMeaning": "tool / martial art",
+          "zhMeaning": "prop / way",
           "position": "inner-tr"
         },
         {
@@ -4230,6 +4350,8 @@ export const wordPool: PoolWord[] = [
           "icon": "💧",
           "name": "Water",
           "meaning": "water / liquid",
+          "jaMeaning": "water / steam",
+          "zhMeaning": "water / liquid",
           "position": "whole"
         },
         {
@@ -4363,6 +4485,8 @@ export const wordPool: PoolWord[] = [
           "icon": "🏠",
           "name": "Roof / Home",
           "meaning": "roof / house",
+          "jaMeaning": "house / landlord",
+          "zhMeaning": "house / everyone",
           "position": "whole"
         },
         {
@@ -4371,6 +4495,8 @@ export const wordPool: PoolWord[] = [
           "icon": "👤",
           "name": "Head / Page",
           "meaning": "head / page",
+          "jaMeaning": "head / mind",
+          "zhMeaning": "head / start",
           "position": "whole"
         }
       ]
@@ -4394,7 +4520,7 @@ export const wordPool: PoolWord[] = [
       "icon": "💬",
       "name": "Speech",
       "position": "whole",
-      "breakdown": "讠/言 (speech / words) + 羊 (duty / bond) + 我 (righteous / in-law)",
+      "breakdown": "讠/言 (speech / words) + 羊 (duty / bond) + 我 (righteous / bond)",
       "parts": [
         {
           "charIndex": 0,
@@ -4402,6 +4528,8 @@ export const wordPool: PoolWord[] = [
           "icon": "💬",
           "name": "Speech",
           "meaning": "speech / words",
+          "jaMeaning": "words / speech",
+          "zhMeaning": "words / speak",
           "position": "whole"
         },
         {
@@ -4410,6 +4538,8 @@ export const wordPool: PoolWord[] = [
           "icon": "⚖️",
           "name": "Righteous / Duty",
           "meaning": "duty / bond",
+          "jaMeaning": "in-law / adoptive",
+          "zhMeaning": "adoptive / sworn",
           "position": "top"
         },
         {
@@ -4417,7 +4547,7 @@ export const wordPool: PoolWord[] = [
           "glyph": "我",
           "icon": "🤝",
           "name": "Self / Pledge",
-          "meaning": "righteous / in-law",
+          "meaning": "righteous / bond",
           "position": "bottom"
         }
       ]
@@ -4652,6 +4782,8 @@ export const wordPool: PoolWord[] = [
           "icon": "🍜",
           "name": "Food",
           "meaning": "food / meal",
+          "jaMeaning": "food / meal",
+          "zhMeaning": "food / flatbread",
           "position": "whole"
         }
       ]
@@ -4691,6 +4823,8 @@ export const wordPool: PoolWord[] = [
           "icon": "👁️",
           "name": "Eye / Sight",
           "meaning": "eye / sight",
+          "jaMeaning": "eye / demeanor",
+          "zhMeaning": "eye / face",
           "position": "whole"
         }
       ]
@@ -4722,6 +4856,8 @@ export const wordPool: PoolWord[] = [
           "icon": "👁️",
           "name": "Eye / Sight",
           "meaning": "eye / sight",
+          "jaMeaning": "eye / demeanor",
+          "zhMeaning": "eye / face",
           "position": "whole"
         },
         {
@@ -4886,6 +5022,8 @@ export const wordPool: PoolWord[] = [
           "icon": "💪",
           "name": "Power / Effort",
           "meaning": "strength / effort",
+          "jaMeaning": "effort / study",
+          "zhMeaning": "effort / force",
           "position": "whole"
         },
         {
@@ -4925,6 +5063,8 @@ export const wordPool: PoolWord[] = [
           "icon": "🏠",
           "name": "Roof / Home",
           "meaning": "roof / house",
+          "jaMeaning": "house / landlord",
+          "zhMeaning": "house / everyone",
           "position": "whole"
         },
         {
@@ -4933,6 +5073,8 @@ export const wordPool: PoolWord[] = [
           "icon": "🏠",
           "name": "Roof / Home",
           "meaning": "roof / house",
+          "jaMeaning": "house / landlord",
+          "zhMeaning": "house / everyone",
           "position": "whole"
         }
       ]
@@ -4964,6 +5106,8 @@ export const wordPool: PoolWord[] = [
           "icon": "📏",
           "name": "Big / Person",
           "meaning": "big / person",
+          "jaMeaning": "big / safe",
+          "zhMeaning": "big / man",
           "position": "whole"
         },
         {
@@ -5019,6 +5163,8 @@ export const wordPool: PoolWord[] = [
           "icon": "🌧️",
           "name": "Weather / Sky",
           "meaning": "rain / weather",
+          "jaMeaning": "rain / electric",
+          "zhMeaning": "rain / weather",
           "position": "whole"
         }
       ]
@@ -5089,6 +5235,8 @@ export const wordPool: PoolWord[] = [
           "icon": "💧",
           "name": "Water",
           "meaning": "water / liquid",
+          "jaMeaning": "water / steam",
+          "zhMeaning": "water / liquid",
           "position": "whole"
         },
         {
@@ -5136,6 +5284,8 @@ export const wordPool: PoolWord[] = [
           "icon": "💧",
           "name": "Water",
           "meaning": "water / liquid",
+          "jaMeaning": "water / steam",
+          "zhMeaning": "water / liquid",
           "position": "whole"
         }
       ]
@@ -5558,6 +5708,8 @@ export const wordPool: PoolWord[] = [
           "icon": "📏",
           "name": "Big / Person",
           "meaning": "big / person",
+          "jaMeaning": "big / safe",
+          "zhMeaning": "big / man",
           "position": "whole"
         },
         {
@@ -5824,6 +5976,8 @@ export const wordPool: PoolWord[] = [
           "icon": "💬",
           "name": "Speech",
           "meaning": "speech / words",
+          "jaMeaning": "words / speech",
+          "zhMeaning": "words / speak",
           "position": "whole"
         },
         {
@@ -5871,6 +6025,8 @@ export const wordPool: PoolWord[] = [
           "icon": "📏",
           "name": "Big / Person",
           "meaning": "big / person",
+          "jaMeaning": "big / safe",
+          "zhMeaning": "big / man",
           "position": "whole"
         },
         {
@@ -5957,6 +6113,8 @@ export const wordPool: PoolWord[] = [
           "icon": "📏",
           "name": "Big / Person",
           "meaning": "big / person",
+          "jaMeaning": "big / safe",
+          "zhMeaning": "big / man",
           "position": "whole"
         }
       ]
@@ -5988,6 +6146,8 @@ export const wordPool: PoolWord[] = [
           "icon": "💪",
           "name": "Power / Effort",
           "meaning": "strength / effort",
+          "jaMeaning": "effort / study",
+          "zhMeaning": "effort / force",
           "position": "whole"
         },
         {
@@ -6339,7 +6499,7 @@ export const wordPool: PoolWord[] = [
       "icon": "☀️",
       "name": "Sun",
       "position": "left",
-      "breakdown": "日 (sun / time) + 寺 (temple bell / hour) + 讠/言 (speech / words)",
+      "breakdown": "日 (sun / time) + 寺 (hour / watch) + 讠/言 (speech / words)",
       "parts": [
         {
           "charIndex": 0,
@@ -6354,7 +6514,9 @@ export const wordPool: PoolWord[] = [
           "glyph": "寺",
           "icon": "🛕",
           "name": "Temple",
-          "meaning": "temple bell / hour",
+          "meaning": "hour / watch",
+          "jaMeaning": "clock / hour",
+          "zhMeaning": "timepiece / hour",
           "position": "right"
         },
         {
@@ -6363,6 +6525,8 @@ export const wordPool: PoolWord[] = [
           "icon": "💬",
           "name": "Speech",
           "meaning": "speech / words",
+          "jaMeaning": "words / speech",
+          "zhMeaning": "words / speak",
           "position": "whole"
         }
       ]
@@ -6433,6 +6597,8 @@ export const wordPool: PoolWord[] = [
           "icon": "💧",
           "name": "Water",
           "meaning": "water / liquid",
+          "jaMeaning": "water / steam",
+          "zhMeaning": "water / liquid",
           "position": "whole"
         },
         {
@@ -6511,6 +6677,8 @@ export const wordPool: PoolWord[] = [
           "icon": "💬",
           "name": "Speech",
           "meaning": "speech / words",
+          "jaMeaning": "words / speech",
+          "zhMeaning": "words / speak",
           "position": "whole"
         },
         {
@@ -6527,6 +6695,8 @@ export const wordPool: PoolWord[] = [
           "icon": "👄",
           "name": "Mouth / Vessel",
           "meaning": "fit / match",
+          "jaMeaning": "schedule / fit",
+          "zhMeaning": "contract / match",
           "position": "bottom"
         }
       ]
@@ -6566,6 +6736,8 @@ export const wordPool: PoolWord[] = [
           "icon": "🏠",
           "name": "Roof / Home",
           "meaning": "roof / house",
+          "jaMeaning": "house / landlord",
+          "zhMeaning": "house / everyone",
           "position": "whole"
         }
       ]
@@ -6675,6 +6847,8 @@ export const wordPool: PoolWord[] = [
           "icon": "💬",
           "name": "Speech",
           "meaning": "speech / words",
+          "jaMeaning": "words / speech",
+          "zhMeaning": "words / speak",
           "position": "whole"
         },
         {
@@ -6855,6 +7029,8 @@ export const wordPool: PoolWord[] = [
           "icon": "👤",
           "name": "Head / Page",
           "meaning": "head / page",
+          "jaMeaning": "head / mind",
+          "zhMeaning": "head / start",
           "position": "whole"
         }
       ]
@@ -6886,6 +7062,8 @@ export const wordPool: PoolWord[] = [
           "icon": "🌧️",
           "name": "Weather / Sky",
           "meaning": "rain / weather",
+          "jaMeaning": "rain / electric",
+          "zhMeaning": "rain / weather",
           "position": "whole"
         },
         {
@@ -6894,6 +7072,8 @@ export const wordPool: PoolWord[] = [
           "icon": "🚗",
           "name": "Vehicle",
           "meaning": "vehicle / wheel",
+          "jaMeaning": "train / vehicle",
+          "zhMeaning": "car / vehicle",
           "position": "whole"
         }
       ]
@@ -6917,7 +7097,7 @@ export const wordPool: PoolWord[] = [
       "icon": "🌿",
       "name": "Hemp",
       "position": "whole",
-      "breakdown": "麻 (hemp / numb) + 艹 (medicinal herb) + 楽 (medicine / relief)",
+      "breakdown": "麻 (hemp / numb) + 艹 (medicinal herb) + 楽 (medicine / substance)",
       "parts": [
         {
           "charIndex": 0,
@@ -6940,7 +7120,9 @@ export const wordPool: PoolWord[] = [
           "glyph": "楽",
           "icon": "💊",
           "name": "Ease / Cure",
-          "meaning": "medicine / relief",
+          "meaning": "medicine / substance",
+          "jaMeaning": "medicine / drug",
+          "zhMeaning": "medicine / anesthetic",
           "position": "bottom"
         }
       ]
@@ -7003,7 +7185,7 @@ export const wordPool: PoolWord[] = [
       "icon": "👄",
       "name": "Mouth",
       "position": "whole",
-      "breakdown": "口 (mouth / voice) + 艹 (leaf / herb) + 余 (tea / brew)",
+      "breakdown": "口 (mouth / voice) + 艹 (leaf / herb) + 余 (tea / reckless)",
       "parts": [
         {
           "charIndex": 0,
@@ -7026,7 +7208,9 @@ export const wordPool: PoolWord[] = [
           "glyph": "余",
           "icon": "🍵",
           "name": "Tea Plant",
-          "meaning": "tea / brew",
+          "meaning": "tea / reckless",
+          "jaMeaning": "tea / absurd",
+          "zhMeaning": "tea / brew",
           "position": "bottom"
         }
       ]
@@ -7058,6 +7242,8 @@ export const wordPool: PoolWord[] = [
           "icon": "🔥",
           "name": "Fire",
           "meaning": "fire / heat",
+          "jaMeaning": "fire / smoke",
+          "zhMeaning": "fire / heat",
           "position": "whole"
         },
         {
@@ -7183,6 +7369,8 @@ export const wordPool: PoolWord[] = [
           "icon": "💬",
           "name": "Speech",
           "meaning": "speech / words",
+          "jaMeaning": "words / speech",
+          "zhMeaning": "words / speak",
           "position": "whole"
         },
         {
@@ -7261,6 +7449,8 @@ export const wordPool: PoolWord[] = [
           "icon": "👁️",
           "name": "Eye / Sight",
           "meaning": "eye / sight",
+          "jaMeaning": "eye / demeanor",
+          "zhMeaning": "eye / face",
           "position": "whole"
         },
         {
@@ -7441,6 +7631,8 @@ export const wordPool: PoolWord[] = [
           "icon": "🔥",
           "name": "Fire",
           "meaning": "fire / heat",
+          "jaMeaning": "fire / smoke",
+          "zhMeaning": "fire / heat",
           "position": "whole"
         },
         {
@@ -7652,6 +7844,8 @@ export const wordPool: PoolWord[] = [
           "icon": "💬",
           "name": "Speech",
           "meaning": "speech / words",
+          "jaMeaning": "words / speech",
+          "zhMeaning": "words / speak",
           "position": "whole"
         }
       ]
@@ -7675,7 +7869,7 @@ export const wordPool: PoolWord[] = [
       "icon": "🔹",
       "name": "Small",
       "position": "whole",
-      "breakdown": "小 (small / fine) + 言 (words / speech) + 兌 (explain / persuade)",
+      "breakdown": "小 (small / fine) + 言 (words / speech) + 兌 (explain / fiction)",
       "parts": [
         {
           "charIndex": 0,
@@ -7698,7 +7892,9 @@ export const wordPool: PoolWord[] = [
           "glyph": "兌",
           "icon": "😊",
           "name": "Exchange / Joy",
-          "meaning": "explain / persuade",
+          "meaning": "explain / fiction",
+          "jaMeaning": "novel / theory",
+          "zhMeaning": "novel / speak",
           "position": "right"
         }
       ]
@@ -7730,6 +7926,8 @@ export const wordPool: PoolWord[] = [
           "icon": "💬",
           "name": "Speech",
           "meaning": "speech / words",
+          "jaMeaning": "words / speech",
+          "zhMeaning": "words / speak",
           "position": "whole"
         },
         {
@@ -7777,6 +7975,8 @@ export const wordPool: PoolWord[] = [
           "icon": "🏠",
           "name": "Roof / Home",
           "meaning": "roof / house",
+          "jaMeaning": "house / landlord",
+          "zhMeaning": "house / everyone",
           "position": "whole"
         }
       ]
@@ -8074,6 +8274,8 @@ export const wordPool: PoolWord[] = [
           "icon": "👄",
           "name": "Mouth / Vessel",
           "meaning": "fit / match",
+          "jaMeaning": "schedule / fit",
+          "zhMeaning": "contract / match",
           "position": "bottom"
         }
       ]
@@ -8191,6 +8393,8 @@ export const wordPool: PoolWord[] = [
           "icon": "🍜",
           "name": "Food",
           "meaning": "food / meal",
+          "jaMeaning": "food / meal",
+          "zhMeaning": "food / flatbread",
           "position": "whole"
         },
         {
@@ -8238,6 +8442,8 @@ export const wordPool: PoolWord[] = [
           "icon": "🌳",
           "name": "Wood / Tree",
           "meaning": "wood / tree",
+          "jaMeaning": "tree / stock share",
+          "zhMeaning": "tree / stump",
           "position": "whole"
         }
       ]
@@ -8316,6 +8522,8 @@ export const wordPool: PoolWord[] = [
           "icon": "💧",
           "name": "Water",
           "meaning": "water / liquid",
+          "jaMeaning": "water / steam",
+          "zhMeaning": "water / liquid",
           "position": "whole"
         }
       ]
@@ -8457,6 +8665,8 @@ export const wordPool: PoolWord[] = [
           "icon": "💧",
           "name": "Water",
           "meaning": "water / liquid",
+          "jaMeaning": "water / steam",
+          "zhMeaning": "water / liquid",
           "position": "whole"
         },
         {
@@ -8465,6 +8675,8 @@ export const wordPool: PoolWord[] = [
           "icon": "👁️",
           "name": "Eye / Sight",
           "meaning": "eye / sight",
+          "jaMeaning": "eye / demeanor",
+          "zhMeaning": "eye / face",
           "position": "whole"
         }
       ]
@@ -8488,7 +8700,7 @@ export const wordPool: PoolWord[] = [
       "icon": "💧",
       "name": "Water (水)",
       "position": "left",
-      "breakdown": "氵 (water) + 昜 (heat / warmth) + 气 (air / energy)",
+      "breakdown": "氵 (water) + 昜 (hot water) + 气 (air / energy)",
       "parts": [
         {
           "charIndex": 0,
@@ -8503,7 +8715,9 @@ export const wordPool: PoolWord[] = [
           "glyph": "昜",
           "icon": "☀️",
           "name": "Sun / Heat",
-          "meaning": "heat / warmth",
+          "meaning": "hot water",
+          "jaMeaning": "hot bathwater",
+          "zhMeaning": "hot soup / broth",
           "position": "right"
         },
         {
@@ -8551,6 +8765,8 @@ export const wordPool: PoolWord[] = [
           "icon": "⛩️",
           "name": "Shelter / Frame",
           "meaning": "gate / shelter",
+          "jaMeaning": "shrine gate / dwell",
+          "zhMeaning": "perch / reside",
           "position": "top"
         },
         {
@@ -8629,6 +8845,8 @@ export const wordPool: PoolWord[] = [
           "icon": "👁️",
           "name": "Eye / Sight",
           "meaning": "eye / sight",
+          "jaMeaning": "eye / demeanor",
+          "zhMeaning": "eye / face",
           "position": "whole"
         },
         {
@@ -8699,7 +8917,7 @@ export const wordPool: PoolWord[] = [
       "icon": "🐑",
       "name": "Sheep",
       "position": "whole",
-      "breakdown": "羊 (sheep / ram) + 羔 (sweet / jelly) + 灬 (thick broth / paste)",
+      "breakdown": "羊 (sheep / ram) + 羔 (sweet / jelly) + 灬 (simmered / broth)",
       "parts": [
         {
           "charIndex": 0,
@@ -8715,6 +8933,8 @@ export const wordPool: PoolWord[] = [
           "icon": "🍮",
           "name": "Steamed Paste",
           "meaning": "sweet / jelly",
+          "jaMeaning": "sweet bean jelly",
+          "zhMeaning": "thick broth",
           "position": "top"
         },
         {
@@ -8722,7 +8942,7 @@ export const wordPool: PoolWord[] = [
           "glyph": "灬",
           "icon": "🍲",
           "name": "Simmer / Broth",
-          "meaning": "thick broth / paste",
+          "meaning": "simmered / broth",
           "position": "bottom"
         }
       ]
@@ -8746,7 +8966,7 @@ export const wordPool: PoolWord[] = [
       "icon": "🪙",
       "name": "Metal",
       "position": "left",
-      "breakdown": "金 (metal) + 戋 (coin / money) + 氵 (water) + 昜 (heat / warmth)",
+      "breakdown": "金 (metal) + 戋 (coin / money) + 氵 (water) + 昜 (hot water)",
       "parts": [
         {
           "charIndex": 0,
@@ -8777,7 +8997,9 @@ export const wordPool: PoolWord[] = [
           "glyph": "昜",
           "icon": "☀️",
           "name": "Sun / Heat",
-          "meaning": "heat / warmth",
+          "meaning": "hot water",
+          "jaMeaning": "hot bathwater",
+          "zhMeaning": "hot soup / broth",
           "position": "right"
         }
       ]
@@ -8809,6 +9031,8 @@ export const wordPool: PoolWord[] = [
           "icon": "💧",
           "name": "Water",
           "meaning": "water / liquid",
+          "jaMeaning": "water / steam",
+          "zhMeaning": "water / liquid",
           "position": "whole"
         },
         {
@@ -8926,6 +9150,8 @@ export const wordPool: PoolWord[] = [
           "icon": "🏠",
           "name": "Roof / Home",
           "meaning": "roof / house",
+          "jaMeaning": "house / landlord",
+          "zhMeaning": "house / everyone",
           "position": "whole"
         },
         {
@@ -8973,6 +9199,8 @@ export const wordPool: PoolWord[] = [
           "icon": "🏠",
           "name": "Roof / Home",
           "meaning": "roof / house",
+          "jaMeaning": "house / landlord",
+          "zhMeaning": "house / everyone",
           "position": "whole"
         }
       ]
@@ -9004,6 +9232,8 @@ export const wordPool: PoolWord[] = [
           "icon": "💧",
           "name": "Water",
           "meaning": "water / liquid",
+          "jaMeaning": "water / steam",
+          "zhMeaning": "water / liquid",
           "position": "whole"
         },
         {
@@ -9012,6 +9242,8 @@ export const wordPool: PoolWord[] = [
           "icon": "💧",
           "name": "Water",
           "meaning": "water / liquid",
+          "jaMeaning": "water / steam",
+          "zhMeaning": "water / liquid",
           "position": "whole"
         }
       ]
@@ -9285,6 +9517,8 @@ export const wordPool: PoolWord[] = [
           "icon": "🚗",
           "name": "Vehicle",
           "meaning": "vehicle / wheel",
+          "jaMeaning": "train / vehicle",
+          "zhMeaning": "car / vehicle",
           "position": "whole"
         }
       ]
@@ -9316,6 +9550,8 @@ export const wordPool: PoolWord[] = [
           "icon": "💧",
           "name": "Water",
           "meaning": "water / liquid",
+          "jaMeaning": "water / steam",
+          "zhMeaning": "water / liquid",
           "position": "whole"
         },
         {
@@ -9433,6 +9669,8 @@ export const wordPool: PoolWord[] = [
           "icon": "💧",
           "name": "Water",
           "meaning": "water / liquid",
+          "jaMeaning": "water / steam",
+          "zhMeaning": "water / liquid",
           "position": "whole"
         },
         {
@@ -9628,6 +9866,8 @@ export const wordPool: PoolWord[] = [
           "icon": "🔥",
           "name": "Fire",
           "meaning": "fire / heat",
+          "jaMeaning": "fire / smoke",
+          "zhMeaning": "fire / heat",
           "position": "whole"
         }
       ]
@@ -9659,6 +9899,8 @@ export const wordPool: PoolWord[] = [
           "icon": "🔥",
           "name": "Fire",
           "meaning": "fire / heat",
+          "jaMeaning": "fire / smoke",
+          "zhMeaning": "fire / heat",
           "position": "whole"
         },
         {
@@ -9667,6 +9909,8 @@ export const wordPool: PoolWord[] = [
           "icon": "🍜",
           "name": "Food",
           "meaning": "food / meal",
+          "jaMeaning": "food / meal",
+          "zhMeaning": "food / flatbread",
           "position": "whole"
         }
       ]
@@ -9776,6 +10020,8 @@ export const wordPool: PoolWord[] = [
           "icon": "⛩️",
           "name": "Shelter / Frame",
           "meaning": "gate / shelter",
+          "jaMeaning": "shrine gate / dwell",
+          "zhMeaning": "perch / reside",
           "position": "top"
         },
         {
@@ -9792,6 +10038,8 @@ export const wordPool: PoolWord[] = [
           "icon": "💧",
           "name": "Water",
           "meaning": "water / liquid",
+          "jaMeaning": "water / steam",
+          "zhMeaning": "water / liquid",
           "position": "whole"
         },
         {
@@ -9862,7 +10110,7 @@ export const wordPool: PoolWord[] = [
       "icon": "🧭",
       "name": "Direction / Square",
       "position": "whole",
-      "breakdown": "方 (direction / method) + 飠 (provisions) + 官 (hall / building)",
+      "breakdown": "方 (direction / method) + 飠 (provisions) + 官 (inn / hall)",
       "parts": [
         {
           "charIndex": 0,
@@ -9885,7 +10133,9 @@ export const wordPool: PoolWord[] = [
           "glyph": "官",
           "icon": "🏛️",
           "name": "Official Hall",
-          "meaning": "hall / building",
+          "meaning": "inn / hall",
+          "jaMeaning": "traditional inn",
+          "zhMeaning": "hotel / hall",
           "position": "right"
         }
       ]
@@ -9964,6 +10214,8 @@ export const wordPool: PoolWord[] = [
           "icon": "🍜",
           "name": "Food",
           "meaning": "food / meal",
+          "jaMeaning": "food / meal",
+          "zhMeaning": "food / flatbread",
           "position": "whole"
         }
       ]
@@ -10128,6 +10380,8 @@ export const wordPool: PoolWord[] = [
           "icon": "📏",
           "name": "Big / Person",
           "meaning": "big / person",
+          "jaMeaning": "big / safe",
+          "zhMeaning": "big / man",
           "position": "whole"
         },
         {
@@ -10144,6 +10398,8 @@ export const wordPool: PoolWord[] = [
           "icon": "👤",
           "name": "Head / Page",
           "meaning": "head / page",
+          "jaMeaning": "head / mind",
+          "zhMeaning": "head / start",
           "position": "whole"
         }
       ]
@@ -10175,6 +10431,8 @@ export const wordPool: PoolWord[] = [
           "icon": "🌳",
           "name": "Wood / Tree",
           "meaning": "wood / tree",
+          "jaMeaning": "tree / stock share",
+          "zhMeaning": "tree / stump",
           "position": "whole"
         }
       ]
@@ -10206,6 +10464,8 @@ export const wordPool: PoolWord[] = [
           "icon": "🌳",
           "name": "Wood / Tree",
           "meaning": "wood / tree",
+          "jaMeaning": "tree / stock share",
+          "zhMeaning": "tree / stump",
           "position": "whole"
         },
         {
@@ -10347,6 +10607,8 @@ export const wordPool: PoolWord[] = [
           "icon": "🌳",
           "name": "Wood / Tree",
           "meaning": "wood / tree",
+          "jaMeaning": "tree / stock share",
+          "zhMeaning": "tree / stump",
           "position": "whole"
         }
       ]
@@ -10433,6 +10695,8 @@ export const wordPool: PoolWord[] = [
           "icon": "👄",
           "name": "Mouth / Vessel",
           "meaning": "fit / match",
+          "jaMeaning": "schedule / fit",
+          "zhMeaning": "contract / match",
           "position": "bottom"
         }
       ]
@@ -10456,7 +10720,7 @@ export const wordPool: PoolWord[] = [
       "icon": "🧍",
       "name": "Person / Roof",
       "position": "top",
-      "breakdown": "人 (gather / people) + 云 (meet / speak) + 礻 (sacred / altar) + 土 (land / community)",
+      "breakdown": "人 (gather / people) + 云 (meet / speak) + 礻 (sacred / community) + 土 (land / community)",
       "parts": [
         {
           "charIndex": 0,
@@ -10479,7 +10743,9 @@ export const wordPool: PoolWord[] = [
           "glyph": "礻",
           "icon": "⛩️",
           "name": "Altar (示)",
-          "meaning": "sacred / altar",
+          "meaning": "sacred / community",
+          "jaMeaning": "company / shrine",
+          "zhMeaning": "society / association",
           "position": "left"
         },
         {
@@ -10511,14 +10777,16 @@ export const wordPool: PoolWord[] = [
       "icon": "⛩️",
       "name": "Altar (示)",
       "position": "left",
-      "breakdown": "礻 (sacred / altar) + 土 (land / community) + 長 (long / leader)",
+      "breakdown": "礻 (sacred / community) + 土 (land / community) + 長 (long / leader)",
       "parts": [
         {
           "charIndex": 0,
           "glyph": "礻",
           "icon": "⛩️",
           "name": "Altar (示)",
-          "meaning": "sacred / altar",
+          "meaning": "sacred / community",
+          "jaMeaning": "company / shrine",
+          "zhMeaning": "society / association",
           "position": "left"
         },
         {
@@ -10636,7 +10904,7 @@ export const wordPool: PoolWord[] = [
       "icon": "🌿",
       "name": "Plant / Leaf",
       "position": "top",
-      "breakdown": "艹 (leaf / herb) + 余 (tea / brew) + 辶 (road / travel) + 首 (way / direction)",
+      "breakdown": "艹 (leaf / herb) + 余 (tea / reckless) + 辶 (road / travel) + 首 (way / art)",
       "parts": [
         {
           "charIndex": 0,
@@ -10651,7 +10919,9 @@ export const wordPool: PoolWord[] = [
           "glyph": "余",
           "icon": "🍵",
           "name": "Tea Plant",
-          "meaning": "tea / brew",
+          "meaning": "tea / reckless",
+          "jaMeaning": "tea / absurd",
+          "zhMeaning": "tea / brew",
           "position": "bottom"
         },
         {
@@ -10667,7 +10937,9 @@ export const wordPool: PoolWord[] = [
           "glyph": "首",
           "icon": "🧭",
           "name": "Head / Lead",
-          "meaning": "way / direction",
+          "meaning": "way / art",
+          "jaMeaning": "tool / martial art",
+          "zhMeaning": "prop / way",
           "position": "inner-tr"
         }
       ]
@@ -10691,7 +10963,7 @@ export const wordPool: PoolWord[] = [
       "icon": "🌿",
       "name": "Plant / Grass",
       "position": "whole",
-      "breakdown": "艹 (plant / herb) + 辶 (road / travel) + 首 (way / direction)",
+      "breakdown": "艹 (plant / herb) + 辶 (road / travel) + 首 (way / art)",
       "parts": [
         {
           "charIndex": 0,
@@ -10714,7 +10986,9 @@ export const wordPool: PoolWord[] = [
           "glyph": "首",
           "icon": "🧭",
           "name": "Head / Lead",
-          "meaning": "way / direction",
+          "meaning": "way / art",
+          "jaMeaning": "tool / martial art",
+          "zhMeaning": "prop / way",
           "position": "inner-tr"
         }
       ]
@@ -10738,7 +11012,7 @@ export const wordPool: PoolWord[] = [
       "icon": "🤸",
       "name": "Soft / Gentle",
       "position": "whole",
-      "breakdown": "柔 (spear / tree) + 辶 (road / travel) + 首 (way / direction)",
+      "breakdown": "柔 (spear / tree) + 辶 (road / travel) + 首 (way / art)",
       "parts": [
         {
           "charIndex": 0,
@@ -10761,7 +11035,9 @@ export const wordPool: PoolWord[] = [
           "glyph": "首",
           "icon": "🧭",
           "name": "Head / Lead",
-          "meaning": "way / direction",
+          "meaning": "way / art",
+          "jaMeaning": "tool / martial art",
+          "zhMeaning": "prop / way",
           "position": "inner-tr"
         }
       ]
@@ -10785,7 +11061,7 @@ export const wordPool: PoolWord[] = [
       "icon": "⚔️",
       "name": "Blade / Assemble",
       "position": "left",
-      "breakdown": "僉 (sword blade) + 刂 (blade / cut) + 辶 (road / travel) + 首 (way / direction)",
+      "breakdown": "僉 (sword blade) + 刂 (blade / cut) + 辶 (road / travel) + 首 (way / art)",
       "parts": [
         {
           "charIndex": 0,
@@ -10816,7 +11092,9 @@ export const wordPool: PoolWord[] = [
           "glyph": "首",
           "icon": "🧭",
           "name": "Head / Lead",
-          "meaning": "way / direction",
+          "meaning": "way / art",
+          "jaMeaning": "tool / martial art",
+          "zhMeaning": "prop / way",
           "position": "inner-tr"
         }
       ]
@@ -10911,6 +11189,8 @@ export const wordPool: PoolWord[] = [
           "icon": "🏛️",
           "name": "Building",
           "meaning": "shelter / hall",
+          "jaMeaning": "floor / hall",
+          "zhMeaning": "bed / hall",
           "position": "whole"
         }
       ]
@@ -11012,6 +11292,8 @@ export const wordPool: PoolWord[] = [
           "icon": "🌳",
           "name": "Wood / Tree",
           "meaning": "wood / tree",
+          "jaMeaning": "tree / stock share",
+          "zhMeaning": "tree / stump",
           "position": "whole"
         }
       ]
@@ -11137,6 +11419,8 @@ export const wordPool: PoolWord[] = [
           "icon": "💧",
           "name": "Water",
           "meaning": "water / liquid",
+          "jaMeaning": "water / steam",
+          "zhMeaning": "water / liquid",
           "position": "whole"
         },
         {
@@ -11145,6 +11429,8 @@ export const wordPool: PoolWord[] = [
           "icon": "💧",
           "name": "Water",
           "meaning": "water / liquid",
+          "jaMeaning": "water / steam",
+          "zhMeaning": "water / liquid",
           "position": "whole"
         }
       ]
@@ -11254,7 +11540,7 @@ export const wordPool: PoolWord[] = [
       "icon": "✋",
       "name": "Hand",
       "position": "whole",
-      "breakdown": "扌/手 (hand / action) + 糸 (fiber / silk) + 氏 (paper / sheet)",
+      "breakdown": "扌/手 (hand / action) + 糸 (fiber / silk) + 氏 (paper)",
       "parts": [
         {
           "charIndex": 0,
@@ -11277,7 +11563,9 @@ export const wordPool: PoolWord[] = [
           "glyph": "氏",
           "icon": "📜",
           "name": "Flat / Sheet",
-          "meaning": "paper / sheet",
+          "meaning": "paper",
+          "jaMeaning": "paper / letter",
+          "zhMeaning": "paper / sheet",
           "position": "right"
         }
       ]
@@ -11309,6 +11597,8 @@ export const wordPool: PoolWord[] = [
           "icon": "💧",
           "name": "Water",
           "meaning": "water / liquid",
+          "jaMeaning": "water / steam",
+          "zhMeaning": "water / liquid",
           "position": "whole"
         },
         {
@@ -11739,7 +12029,7 @@ export const wordPool: PoolWord[] = [
       "icon": "✋",
       "name": "Hand",
       "position": "left",
-      "breakdown": "扌 (rub / whisk) + 末 (powder / matcha) + 艹 (leaf / herb) + 余 (tea / brew)",
+      "breakdown": "扌 (rub / whisk) + 末 (powder / matcha) + 艹 (leaf / herb) + 余 (tea / reckless)",
       "parts": [
         {
           "charIndex": 0,
@@ -11770,7 +12060,9 @@ export const wordPool: PoolWord[] = [
           "glyph": "余",
           "icon": "🍵",
           "name": "Tea Plant",
-          "meaning": "tea / brew",
+          "meaning": "tea / reckless",
+          "jaMeaning": "tea / absurd",
+          "zhMeaning": "tea / brew",
           "position": "bottom"
         }
       ]
@@ -11865,6 +12157,8 @@ export const wordPool: PoolWord[] = [
           "icon": "💧",
           "name": "Water",
           "meaning": "water / liquid",
+          "jaMeaning": "water / steam",
+          "zhMeaning": "water / liquid",
           "position": "whole"
         }
       ]
@@ -11967,6 +12261,8 @@ export const wordPool: PoolWord[] = [
           "icon": "📏",
           "name": "Big / Person",
           "meaning": "big / person",
+          "jaMeaning": "big / safe",
+          "zhMeaning": "big / man",
           "position": "whole"
         }
       ]
@@ -11990,7 +12286,7 @@ export const wordPool: PoolWord[] = [
       "icon": "⛩️",
       "name": "Altar (示)",
       "position": "left",
-      "breakdown": "礻 (sacred / spirit) + 申 (deity / divine) + 礻 (sacred / altar) + 土 (land / community)",
+      "breakdown": "礻 (sacred / spirit) + 申 (deity / divine) + 礻 (sacred / community) + 土 (land / community)",
       "parts": [
         {
           "charIndex": 0,
@@ -12013,7 +12309,9 @@ export const wordPool: PoolWord[] = [
           "glyph": "礻",
           "icon": "⛩️",
           "name": "Altar (示)",
-          "meaning": "sacred / altar",
+          "meaning": "sacred / community",
+          "jaMeaning": "company / shrine",
+          "zhMeaning": "society / association",
           "position": "left"
         },
         {
@@ -12045,7 +12343,7 @@ export const wordPool: PoolWord[] = [
       "icon": "🌍",
       "name": "Earth / Ground",
       "position": "top",
-      "breakdown": "土 (courtyard) + 寸 (temple / hall) + 阝 (walled compound) + 完 (institution / hall)",
+      "breakdown": "土 (courtyard) + 寸 (temple / hall) + 阝 (walled compound) + 完 (hall / temple)",
       "parts": [
         {
           "charIndex": 0,
@@ -12076,7 +12374,9 @@ export const wordPool: PoolWord[] = [
           "glyph": "完",
           "icon": "🏛️",
           "name": "Complete / Hall",
-          "meaning": "institution / hall",
+          "meaning": "hall / temple",
+          "jaMeaning": "Buddhist temple / hospital",
+          "zhMeaning": "courtyard / institution",
           "position": "right"
         }
       ]
@@ -12241,6 +12541,8 @@ export const wordPool: PoolWord[] = [
           "icon": "🚪",
           "name": "Gate / Door",
           "meaning": "gate / door",
+          "jaMeaning": "gate / entrance",
+          "zhMeaning": "gate / pass",
           "position": "whole"
         },
         {
@@ -12249,6 +12551,8 @@ export const wordPool: PoolWord[] = [
           "icon": "👹",
           "name": "Spirit / Demon",
           "meaning": "spirit / demon",
+          "jaMeaning": "demon / hindrance",
+          "zhMeaning": "demon / spirit",
           "position": "whole"
         }
       ]
@@ -12280,6 +12584,8 @@ export const wordPool: PoolWord[] = [
           "icon": "🌳",
           "name": "Wood / Tree",
           "meaning": "wood / tree",
+          "jaMeaning": "tree / stock share",
+          "zhMeaning": "tree / stump",
           "position": "whole"
         },
         {
@@ -12288,6 +12594,8 @@ export const wordPool: PoolWord[] = [
           "icon": "🌳",
           "name": "Wood / Tree",
           "meaning": "wood / tree",
+          "jaMeaning": "tree / stock share",
+          "zhMeaning": "tree / stump",
           "position": "whole"
         }
       ]
@@ -12366,6 +12674,8 @@ export const wordPool: PoolWord[] = [
           "icon": "🚗",
           "name": "Vehicle",
           "meaning": "vehicle / wheel",
+          "jaMeaning": "train / vehicle",
+          "zhMeaning": "car / vehicle",
           "position": "whole"
         },
         {
@@ -12405,6 +12715,8 @@ export const wordPool: PoolWord[] = [
           "icon": "💧",
           "name": "Water",
           "meaning": "water / liquid",
+          "jaMeaning": "water / steam",
+          "zhMeaning": "water / liquid",
           "position": "whole"
         },
         {
@@ -12499,6 +12811,8 @@ export const wordPool: PoolWord[] = [
           "icon": "💬",
           "name": "Speech",
           "meaning": "speech / words",
+          "jaMeaning": "words / speech",
+          "zhMeaning": "words / speak",
           "position": "whole"
         }
       ]
@@ -13032,7 +13346,7 @@ export const wordPool: PoolWord[] = [
       "icon": "⚖️",
       "name": "Righteous / Duty",
       "position": "top",
-      "breakdown": "羊 (duty / bond) + 我 (righteous / in-law) + 父 (father / elder)",
+      "breakdown": "羊 (duty / bond) + 我 (righteous / bond) + 父 (father / elder)",
       "parts": [
         {
           "charIndex": 0,
@@ -13040,6 +13354,8 @@ export const wordPool: PoolWord[] = [
           "icon": "⚖️",
           "name": "Righteous / Duty",
           "meaning": "duty / bond",
+          "jaMeaning": "in-law / adoptive",
+          "zhMeaning": "adoptive / sworn",
           "position": "top"
         },
         {
@@ -13047,7 +13363,7 @@ export const wordPool: PoolWord[] = [
           "glyph": "我",
           "icon": "🤝",
           "name": "Self / Pledge",
-          "meaning": "righteous / in-law",
+          "meaning": "righteous / bond",
           "position": "bottom"
         },
         {
@@ -13079,7 +13395,7 @@ export const wordPool: PoolWord[] = [
       "icon": "⚖️",
       "name": "Righteous / Duty",
       "position": "top",
-      "breakdown": "羊 (duty / bond) + 我 (righteous / in-law) + 父 (father / elder)",
+      "breakdown": "羊 (duty / bond) + 我 (righteous / bond) + 父 (father / elder)",
       "parts": [
         {
           "charIndex": 0,
@@ -13087,6 +13403,8 @@ export const wordPool: PoolWord[] = [
           "icon": "⚖️",
           "name": "Righteous / Duty",
           "meaning": "duty / bond",
+          "jaMeaning": "in-law / adoptive",
+          "zhMeaning": "adoptive / sworn",
           "position": "top"
         },
         {
@@ -13094,7 +13412,7 @@ export const wordPool: PoolWord[] = [
           "glyph": "我",
           "icon": "🤝",
           "name": "Self / Pledge",
-          "meaning": "righteous / in-law",
+          "meaning": "righteous / bond",
           "position": "bottom"
         },
         {
@@ -13134,6 +13452,8 @@ export const wordPool: PoolWord[] = [
           "icon": "🍜",
           "name": "Food",
           "meaning": "food / meal",
+          "jaMeaning": "food / meal",
+          "zhMeaning": "food / flatbread",
           "position": "whole"
         },
         {

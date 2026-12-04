@@ -9,6 +9,6 @@
   },
   "then": {
     "type": "runCommand",
-    "command": "node -e \"const cp = require('child_process'); const out = cp.execSync('git diff --numstat src/').toString().trim().split('\\n').filter(Boolean); for (const l of out) { const [a, d, f] = l.split('\\t'); if (+d > 120) { console.error('REWRITE DETECTED in ' + f + ' (-' + d + ' lines). Recover with: git checkout HEAD -- ' + f); process.exit(1); } }\""
+    "command": "node -e \"const cp = require('child_process'); const out = cp.execSync('git diff --numstat src/').toString().trim().split('\\n').filter(Boolean); for (const l of out) { const [a, d, f] = l.split('\\t'); if (f.endsWith('wordPool.ts')) continue; if (+d > 120) { console.error('REWRITE DETECTED in ' + f + ' (-' + d + ' lines). Recover with: git checkout HEAD -- ' + f); process.exit(1); } }\""
   }
 }

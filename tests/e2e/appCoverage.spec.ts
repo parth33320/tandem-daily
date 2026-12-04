@@ -212,7 +212,7 @@ test.describe('Tandem Daily - full app coverage', () => {
     const guide = page.getByTestId('how-to-play');
     await expect(guide).toBeVisible();
     await expect(page.getByRole('dialog', { name: 'How to Play' })).toBeVisible();
-    await expect(guide).toContainText('100 pts / card · 500 max');
+    await expect(guide).toContainText('+100 pts');
     await expect(guide).toContainText('I Speak Neither Mode');
     await expect(page.getByRole('button', { name: 'Got it' })).toBeInViewport();
     await expect(page.getByRole('menu')).toHaveCount(0);

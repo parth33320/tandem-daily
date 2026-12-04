@@ -84,7 +84,11 @@ export function RevealView({ card, correct, onNext, isLastCard, waitingLabel }: 
                   >
                     <span>{p.icon}</span>
                     <span className="font-bold">{p.glyph}</span>
-                    <span className="text-white/90">({p.meaning})</span>
+                    <span className="text-white/90">
+                      {p.jaMeaning && p.zhMeaning && p.jaMeaning !== p.zhMeaning
+                        ? `(JP: ${p.jaMeaning} · CN: ${p.zhMeaning})`
+                        : `(${p.meaning})`}
+                    </span>
                   </span>
                 ))}
               </div>

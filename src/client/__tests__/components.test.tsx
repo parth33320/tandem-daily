@@ -456,3 +456,66 @@ describe("EndScreen", () => {
     expect(onPlayAgain).toHaveBeenCalledTimes(1);
   });
 });
+
+describe("direction-aware radical meanings", () => {
+  const divergentPart = {
+    charIndex: 0,
+    glyph: "氵",
+    icon: "💧",
+    name: "Water",
+    meaning: "water",
+    jaMeaning: "water",
+    zhMeaning: "soda",
+    position: "left" as const,
+  };
+  const divergentRadical = {
+    charIndex: 0,
+    glyph: "氵",
+    icon: "💧",
+    name: "Water",
+    meaning: "water",
+    jaMeaning: "water",
+    zhMeaning: "soda",
+    position: "left" as const,
+    breakdown: "water",
+    parts: [divergentPart],
+  };
+
+  it("KanjiRadicalDisplay shows the target-language meaning on each pill", () => {
+    const { rerender } = render(
+      <KanjiRadicalDisplay
+        word={{ form: "汽", radical: divergentRadical }}
+        radical={divergentRadical}
+        showOverlay
+        direction="ja2zh"
+      />
+    );
+    expect(screen.getByTestId("xray-radical-hint")).toHaveTextContent("(soda)");
+
+    rerender(
+      <KanjiRadicalDisplay
+        word={{ form: "汽", radical: divergentRadical }}
+        radical={divergentRadical}
+        showOverlay
+        direction="zh2ja"
+      />
+    );
+    expect(screen.getByTestId("xray-radical-hint")).toHaveTextContent("(water)");
+  });
+
+  it("RevealView shows both JP and CN meanings when they diverge", () => {
+    const divergentCard: RoundContent = { ...card, word: { ...word, radical: divergentRadical } };
+    render(
+      <RevealView
+        card={divergentCard}
+        selectedIdx={0}
+        correct
+        stats={undefined}
+        directionMode="zh2ja"
+        onNext={vi.fn()}
+        isLastCard={false}
+      />
+    );
+    expect(screen.getByText(/JP: water · CN: soda/)).toBeInTheDocument();
+  });
+});

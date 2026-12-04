@@ -70,7 +70,8 @@ describe("StartScreen", () => {
     expect(screen.queryByRole("menu")).not.toBeInTheDocument();
     const dialog = screen.getByRole("dialog", { name: "How to Play" });
     expect(dialog).toHaveAttribute("data-testid", "how-to-play");
-    expect(dialog).toHaveTextContent("100 pts / card · 500 max");
+    expect(dialog).toHaveTextContent("+100 pts");
+    expect(dialog).toHaveTextContent("Score: X/500");
     expect(dialog).toHaveTextContent("clicking 🔬 Observe Writing unlocks the English radical meanings");
     expect(dialog).toHaveTextContent("False Friend");
 

@@ -2,8 +2,10 @@ import { test, expect } from '@playwright/test';
 
 test.describe('Tandem Daily - Full Game Flow', () => {
   test('plays full 5-card game end-to-end', async ({ page }) => {
-    const errors: string[] = [];
-    page.on('pageerror', (err) => errors.push(err.message));
+    // Guardrail §5: any uncaught runtime error fails the test immediately with its stack.
+    page.on('pageerror', (err) => {
+      throw err;
+    });
 
     await page.addInitScript(() => {
       (window as unknown as Record<string, unknown>).__DEVIT_WEB_CLIENT__ = {
@@ -63,6 +65,6 @@ test.describe('Tandem Daily - Full Game Flow', () => {
     await page.locator('[data-testid="play-again-button"]').click();
     await expect(page.locator('[data-testid="question-card"]')).toBeVisible({ timeout: 10000 });
 
-    expect(errors).toEqual([]);
+
   });
 });

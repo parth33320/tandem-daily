@@ -1,100 +1,48 @@
-# Tandem Daily - Implementation Tasks
+# Tandem Daily: Implementation Tasks
 
-## Phase 1: Core Architecture (COMPLETED)
-- [x] Devvit serverless setup (Hono + tRPC + Redis)
-- [x] Shared game engine (`src/shared/game/`)
-- [x] 308-word bilingual pool with clues & radicals
-- [x] Casino Felt & Parchment UI design system
-- [x] 3D PageCard flip animation
-- [x] 4 lifelines (50/50, X-Ray, 20-Q, Poll)
-- [x] Web Audio procedural synthesis
-- [x] Playwright E2E test suite (mobile + desktop)
+Each task ends with `npm run verify` passing (steering §4). Requirement numbers refer to [`requirements.md`](requirements.md).
 
-## Phase 2: Kiroween 2026 Compliance (IN PROGRESS)
+## 1. Platform and data
+- [x] 1.1 Devvit Web app from the React starter: `game.html` (expanded) and `splash.html` (inline feed card).
+- [x] 1.2 Hono server routes `/api/daily`, `/api/score`, `/api/share` with Redis streaks, stats and flair (Req 8).
+- [x] 1.3 308-word bilingual deck with Japanese and Chinese meanings, readings, two hint sentences and a fun fact per word; `scripts/fix-clues.mjs` generates `src/shared/wordPool.ts`.
+- [x] 1.4 Offline fallback: deal locally when `/api/daily` fails or exceeds 8 s (Req 2.5).
 
-### 2.1 UI Bug Fixes
-- [x] Remove `.no-cursor` & `HandCursor` completely
-- [x] Fix PageCard auto-flip (derive `isOpen` from state directly)
-- [x] Fix mobile viewport layout (flex column, 100dvh, all 4 buttons visible)
-- [x] Remove `no-cursor` from `splash.html` & `game.html`
+## 2. Dealing and grading
+- [x] 2.1 Option sets per language with traps for False/Half Friends (Req 2.3–2.4).
+- [x] 2.2 Fresh 32-bit `crypto` seed on every start; xorshift32 dealing; no False Friend first (Req 2.1–2.2).
+- [x] 2.3 Fix: a queued start (before `/api/daily` resolves) also deals a fresh hand.
+- [x] 2.4 Fix: remove the effect that refetched `/api/daily` on direction change and overwrote the fresh hand.
+- [x] 2.5 Grade, 50/50 and Hint against the effective direction's option set (Req 3.4, 4.2, 4.4).
+- [x] 2.6 `resolveEffectiveDirection` for "I speak neither", with an `fmix32` finaliser after a test showed the parity-only version gave just two patterns (Req 3.2).
 
-### 2.2 Test Infrastructure
-- [x] Standalone `vite.local.config.ts` with `root: 'src/client'`
-- [x] Fast offline fallback in `useDailyGame.ts` (1000ms AbortController)
-- [x] Playwright config with `webServer` + `reuseExistingServer: true`
-- [x] Single consolidated E2E test (not 20 separate tests)
+## 3. Screens
+- [x] 3.1 Start screen: three relabelled radios, single Start button, ☰ Menu → How to Play dialog (Req 1).
+- [x] 3.2 Exam-style `CardView` with HUD: timer, on/off switch, `+N pts`, `Score: N/500` (Req 3.5–3.6).
+- [x] 3.3 Vertical `ChoiceButtons` panel that fits 375×667 (Req 3.3).
+- [x] 3.4 Lifelines: 50/50, Observe Writing (renamed from X-Ray), Hint; Poll removed (Req 4).
+- [x] 3.5 `RevealView`: centred relation/result pills, word shown once, readings/meanings, radicals + fun fact; the chosen answer is not echoed (Req 6).
+- [x] 3.6 `EndScreen`: Similarity meter with breakdown and tooltip, share states, Play Again, Main Menu (Req 7).
+- [x] 3.7 "I speak neither": free radical pulses/emoji, meanings unlocked by Observe Writing (Req 5).
 
-### 2.3 Stable Test IDs
-- [x] `data-testid` on all interactive elements:
-  - `direction-zh2ja`, `direction-ja2zh`, `direction-en` (on `<label>`)
-  - `start-button`, `question-card`, `answer-option-0..3`
-  - `lifeline-5050`, `lifeline-xray`, `lifeline-20q`, `lifeline-poll`
-  - `next-card-button`, `play-again-button`
-  - `reveal-card`, `play-again-button`
+## 4. Radicals
+- [x] 4.1 Radical analyzer and full-deck coverage. See [`../radical-analyzer/tasks.md`](../radical-analyzer/tasks.md).
 
-### 2.4 Kiro Steering & Specs
-- [x] `.kiro/steering/guardrails.md` (permanent rules)
-- [x] `.kiro/specs/tandem-frankenstein/requirements.md`
-- [x] `.kiro/specs/tandem-frankenstein/design.md`
-- [x] `.kiro/specs/tandem-frankenstein/tasks.md` (this file)
-- [x] `.kiro/hooks/pre-push-verify.kiro.hook`
+## 5. Tests
+- [x] 5.1 Vitest suites: logic, hook behaviour, components, screens, server API.
+- [x] 5.2 Property-based tests with fast-check (`src/client/__tests__/properties.test.tsx`).
+- [x] 5.3 Playwright: every mode to the end screen, lifelines, reveal/end, menu, viewport fit on mobile + desktop; fail fast on `pageerror`.
 
-### 2.5 Playwright Config & Tests
-- [x] `playwright.config.ts` with:
-  - `timeout: 20_000`
-  - `webServer: { command: 'npm run dev:local -- --host 127.0.0.1 --port 5173', url: 'http://127.0.0.1:5173/game.html', reuseExistingServer: true, timeout: 15_000 }`
-  - `timeout: 20_000`
-  - Two projects: `mobile` (375×667) and `desktop` (1280×800)
-- [x] Single `test('plays full 5-card game end-to-end')` block
-- [x] `page.goto('/game.html', { waitUntil: 'domcontentloaded' })`
-- [x] `page.on('pageerror', (err) => { throw err; })`
-- [x] Use `data-testid` selectors throughout
+## 6. Kiro setup
+- [x] 6.1 Steering: `.kiro/steering/guardrails.md`, kept in sync with the code; `AGENTS.md` for Devvit rules.
+- [x] 6.2 Hooks: `anti-rewrite`, `file-size-guard` (`scripts/check-file-size.mjs`), `pre-push-verify`.
+- [x] 6.3 Specs: this spec and `radical-analyzer`.
 
-### 2.6 Verification Suite
-- [x] `vite.local.config.ts` with `root: 'src/client'`
-- [x] Fast offline fallback in `useDailyGame.ts` (1000ms AbortController)
-- [x] Fast 1000ms timeout on `/api/daily` fetch
-- [x] `npm run verify` script (lint + type-check + test + test:e2e + build)
+## 7. Submission
+- [x] 7.1 BSD-3-Clause `LICENSE` (keeps the Devvit template's notice); README rewritten.
+- [x] 7.2 `npm run verify` passes on the final tree.
+- [ ] 7.3 `npx devvit upload`, install on a public subreddit, link the post in the README.
+- [ ] 7.4 Record the demo video (< 3 min) and link it.
 
-## Phase 3: Final Verification & Commit
-
-### 3.1 Pre-commit Checks
-- [ ] Run `npx playwright test --workers=1 --reporter=line`
-- [ ] Run `npm run verify` (lint + type-check + test + test:e2e + build)
-- [ ] Verify `.kiro/` not in `.gitignore`
-- [ ] Verify `LICENSE` (BSD-3-Clause) exists at root
-- [ ] Verify `README.md` has Frankenstein framing & attribution
-
-### 3.2 Commit
-- [ ] `git add .`
-- [ ] `git commit -m "chore: Kiroween 2026 Frankenstein compliance - UI fixes, Playwright E2E, Kiro specs, guardrails"`
-- [ ] `git push`
-
-## Completed Tasks Summary
-
-### Architecture
-- ✅ Devvit serverless (Hono + tRPC + Redis)
-- ✅ Shared game engine (`src/shared/game/`)
-- ✅ Casino Felt & Parchment UI (5 themes)
-- ✅ 3D PageCard flip (auto-flip, no setTimeout)
-- ✅ Mobile viewport fit (100dvh, all 4 buttons visible)
-
-### Testing
-- ✅ Vitest unit tests (26 passing)
-- ✅ Playwright E2E (mobile + desktop, single test)
-- ✅ Fast offline fallback (1000ms timeout)
-- ✅ Stable `data-testid` contracts
-- ✅ Fail-fast `page.on('pageerror')`
-
-### Kiro Compliance
-- ✅ `.kiro/steering/guardrails.md`
-- ✅ `.kiro/specs/tandem-frankenstein/{requirements,design,tasks}.md`
-- ✅ `.kiro/hooks/pre-push-verify.kiro.hook`
-- ✅ `.kiro/` not in `.gitignore`
-- ✅ `LICENSE` (BSD-3-Clause) at root
-
-### CI/CD
-- ✅ `npm run verify` (lint + type-check + test + test:e2e + build)
-- ✅ `npm run dev:local` serves at 127.0.0.1:5173
-- ✅ Playwright config with `reuseExistingServer: true`
-- ✅ `npm run verify` gates `git push`
+## Later (not in this submission)
+- [ ] Live multiplayer rooms: code and tests exist (`routes/rooms.ts`, `core/roomStore.ts`, `RoomScreen`), parked per steering §9 until play-tested on Reddit.

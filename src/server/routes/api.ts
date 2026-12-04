@@ -16,10 +16,9 @@ import type {
 } from "../../shared/api";
 import { wordPool, type PoolWord } from "../../shared/wordPool";
 import { analyzeWordRadicals } from "../../shared/game/radicals";
-import { rooms } from "./rooms";
 
 export const api = new Hono();
-api.route("/rooms", rooms);
+// Live rooms (./rooms.ts) are parked: tested, but not mounted until they are play-tested.
 
 const EPOCH_START = new Date("2025-01-01T00:00:00Z");
 
