@@ -15,12 +15,6 @@ export function GameScreen() {
   const submittedRef = useRef(false);
 
   useEffect(() => {
-    if (game.phase === "playing" && game.currentCard === 0) {
-      sound.playCardSwoosh();
-    }
-  }, [game.currentCard, game.phase, sound]);
-
-  useEffect(() => {
     if (game.revealed) {
       const currentCard = game.daily?.cards[game.currentCard];
       if (currentCard) {
@@ -93,7 +87,7 @@ export function GameScreen() {
   const cardStats = game.daily.stats?.[`card_${game.currentCard}`];
 
   return (
-    <div className="h-[100dvh] overflow-hidden flex flex-col">
+    <div className="min-h-[100dvh] overflow-y-auto flex flex-col">
       {game.phase === "start" && (
         <StartScreen
           puzzleNumber={game.daily.puzzleNumber}
@@ -102,7 +96,7 @@ export function GameScreen() {
         />
       )}
       {game.phase === "playing" && currentCard && !game.revealed && (
-        <div className="flex-1 min-h-0 overflow-y-auto flex flex-col items-center p-2.5 sm:p-4 gap-2">
+        <div className="flex-1 min-h-0 flex flex-col items-center justify-between p-2.5 sm:p-4 gap-2">
           <CardView
             card={currentCard}
             direction={direction}
@@ -115,29 +109,27 @@ export function GameScreen() {
             onAskSubreddit={() => handleLifeline("askSubreddit")}
             canFiftyFifty={!game.lifelinesUsed.fiftyFifty}
             canXRay={!game.lifelinesUsed.xray && !!currentCard.word.radical}
-            canTwentyQuestions={game.lifelinesUsed.twentyQuestions < 2}
+            canTwentyQuestions={game.lifelinesUsed.twentyQuestions < 1}
             canAskSubreddit={!game.lifelinesUsed.askSubreddit}
             showRadicalOverlay={game.showRadicalOverlay}
             showClues={game.showClues}
             communityStats={cardStats}
             directionMode={direction}
           />
-        </div>
-      )}
-      {game.phase === "playing" && currentCard && !game.revealed && (
-        <div className="shrink-0 p-2.5 sm:p-4 pt-0">
-          <ChoiceButtons
-            card={currentCard}
-            direction={direction}
-            eliminatedIndices={game.eliminatedIndices}
-            onSelect={handleSelect}
-            disabled={game.revealed}
-            stats={cardStats}
-          />
+          <div className="shrink-0 w-full p-1 sm:p-2">
+            <ChoiceButtons
+              card={currentCard}
+              direction={direction}
+              eliminatedIndices={game.eliminatedIndices}
+              onSelect={handleSelect}
+              disabled={game.revealed}
+              stats={cardStats}
+            />
+          </div>
         </div>
       )}
       {game.phase === "playing" && game.revealed && currentCard && (
-        <div className="flex-1 flex flex-col items-center justify-center p-2.5 sm:p-4 gap-2 overflow-hidden">
+        <div className="flex-1 flex flex-col items-center justify-center p-2.5 sm:p-4 gap-2">
           <RevealView
             card={currentCard}
             selectedIdx={game.answers[game.answers.length - 1]?.choiceIdx ?? -1}

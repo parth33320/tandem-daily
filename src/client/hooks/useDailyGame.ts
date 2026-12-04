@@ -38,10 +38,16 @@ interface UseDailyGameState {
 
 const BASE_POINTS = 100;
 const HINT_COSTS: Record<string, number> = { eliminate: 20 };
-const LIFELINE_COSTS: Record<keyof LifelinesUsed, number> = { fiftyFifty: 20, xray: 20, twentyQuestions: 15, askSubreddit: 20 };
-const MAX_TWENTY_QUESTIONS = 2;
+const LIFELINE_COSTS: Record<keyof LifelinesUsed, number> = {
+  fiftyFifty: 20,
+  xray: 20,
+  twentyQuestions: 15,
+  askSubreddit: 20,
+};
+const MAX_TWENTY_QUESTIONS = 1;
 const TIMER_DURATION = 15;
 const LIFELINE_PAUSE_MS = 2000;
+const DAILY_FETCH_TIMEOUT_MS = 8000;
 
 export function useDailyGame(direction: Direction) {
   const [state, setState] = useState<UseDailyGameState>({
@@ -71,7 +77,12 @@ export function useDailyGame(direction: Direction) {
 
   const timerRef = useRef<number | null>(null);
   const pauseTimeoutRef = useRef<number | null>(null);
+  const stateRef = useRef(state);
   const directionRef = useRef(direction);
+
+  useEffect(() => {
+    stateRef.current = state;
+  }, [state]);
 
   useEffect(() => {
     directionRef.current = direction;
@@ -91,14 +102,17 @@ export function useDailyGame(direction: Direction) {
   const startTimer = useCallback(() => {
     clearTimers();
     setState((s) => ({ ...s, timer: TIMER_DURATION, timerPaused: false, timerPausedUntil: 0 }));
-    if (!state.timerEnabled) return;
+    if (!stateRef.current.timerEnabled) return;
     if ((window as unknown as { __TEST_PAUSE_TIMER__?: boolean }).__TEST_PAUSE_TIMER__) return;
     timerRef.current = window.setInterval(() => {
       setState((s) => {
         if (s.timerPaused || s.revealed || s.phase !== "playing" || !s.timerEnabled) return s;
         const next = s.timer - 1;
         if (next <= 0) {
-          if (timerRef.current) clearInterval(timerRef.current);
+          if (timerRef.current) {
+            clearInterval(timerRef.current);
+            timerRef.current = null;
+          }
           return { ...s, timer: 0, revealed: true };
         }
         return { ...s, timer: next };
@@ -108,7 +122,7 @@ export function useDailyGame(direction: Direction) {
 
   const fetchDaily = useCallback(async () => {
     const controller = new AbortController();
-    const timeoutId = window.setTimeout(() => controller.abort(), 1000);
+    const timeoutId = window.setTimeout(() => controller.abort(), DAILY_FETCH_TIMEOUT_MS);
     try {
       const res = await fetch("/api/daily", { signal: controller.signal });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -138,7 +152,6 @@ export function useDailyGame(direction: Direction) {
     void fetchDaily();
   }, [fetchDaily]);
 
-  // Start game automatically when daily data loads and there's a pending start
   useEffect(() => {
     if (state.pendingStartGame && state.daily) {
       const seed = state._practiceSeed;
@@ -161,7 +174,7 @@ export function useDailyGame(direction: Direction) {
         pendingStartGame: false,
         pendingPractice: false,
       }));
-      setTimeout(startTimer, 300);
+      window.setTimeout(startTimer, 0);
     }
   }, [state.daily, state.pendingStartGame, state.pendingPractice, state._practiceSeed, startTimer]);
 
@@ -173,80 +186,87 @@ export function useDailyGame(direction: Direction) {
     }, duration);
   }, []);
 
-  const startGame = useCallback((practice = false) => {
-    clearTimers();
-    const seed = practice ? Date.now() : undefined;
-    setState((s) => {
-      // If daily is already loaded, start immediately; otherwise queue the start
-      if (s.daily) {
-        let newCards = s.daily.cards;
-        if (practice) {
-          newCards = dealDailyCards(s.daily.puzzleNumber, direction, WORDS, Date.now());
+  const startGame = useCallback(
+    (practice = false) => {
+      clearTimers();
+      const seed = practice ? Date.now() : undefined;
+      setState((s) => {
+        if (s.daily) {
+          const newCards = practice
+            ? dealDailyCards(s.daily.puzzleNumber, directionRef.current, WORDS, seed)
+            : s.daily.cards;
+          return {
+            ...s,
+            phase: "playing",
+            currentCard: 0,
+            score: 0,
+            answers: [],
+            usedHints: [],
+            revealed: false,
+            eliminatedIndices: [],
+            lifelinesUsed: { fiftyFifty: false, xray: false, twentyQuestions: 0, askSubreddit: false },
+            showRadicalOverlay: false,
+            showClues: [],
+            showCommunityStats: false,
+            practiceMode: practice,
+            _practiceSeed: seed,
+            pendingStartGame: false,
+            pendingPractice: false,
+            daily: { ...s.daily, cards: newCards },
+          };
         }
         return {
           ...s,
-          phase: "playing",
-          currentCard: 0,
-          score: 0,
-          answers: [],
-          usedHints: [],
-          revealed: false,
-          eliminatedIndices: [],
-          lifelinesUsed: { fiftyFifty: false, xray: false, twentyQuestions: 0, askSubreddit: false },
-          showRadicalOverlay: false,
-          showClues: [],
-          showCommunityStats: false,
-          practiceMode: practice,
+          pendingStartGame: true,
+          pendingPractice: practice,
           _practiceSeed: seed,
-          pendingStartGame: false,
-          pendingPractice: false,
-          daily: { ...s.daily, cards: newCards },
         };
+      });
+      window.setTimeout(startTimer, 0);
+    },
+    [clearTimers, startTimer]
+  );
+
+  const calculateRoundPoints = useCallback(
+    (correct: boolean, usedHints: string[], lifelinesUsed: LifelinesUsed) => {
+      if (!correct) return 0;
+      let points = BASE_POINTS;
+      for (const h of usedHints) points -= HINT_COSTS[h] || 0;
+      for (const [key, count] of Object.entries(lifelinesUsed)) {
+        if (key === "twentyQuestions") {
+          points -= (count as number) * LIFELINE_COSTS.twentyQuestions;
+        } else if (lifelinesUsed[key as keyof LifelinesUsed]) {
+          points -= LIFELINE_COSTS[key as keyof LifelinesUsed];
+        }
       }
-      return {
+      return Math.max(0, points);
+    },
+    []
+  );
+
+  const selectAnswer = useCallback(
+    async (choiceIdx: number) => {
+      const { daily, currentCard, usedHints, lifelinesUsed, revealed } = stateRef.current;
+      if (!daily || revealed) return;
+
+      clearTimers();
+      const card = daily.cards[currentCard];
+      if (!card) return;
+      const correct = choiceIdx === card.correct;
+      const points = calculateRoundPoints(correct, usedHints, lifelinesUsed);
+
+      setState((s) => ({
         ...s,
-        pendingStartGame: true,
-        pendingPractice: practice,
-        _practiceSeed: seed,
-      };
-    });
-    setTimeout(startTimer, 300);
-  }, [clearTimers, startTimer, direction]);
-
-  const calculateRoundPoints = useCallback((correct: boolean, usedHints: string[], lifelinesUsed: LifelinesUsed) => {
-    if (!correct) return 0;
-    let points = BASE_POINTS;
-    for (const h of usedHints) points -= HINT_COSTS[h] || 0;
-    for (const [key, count] of Object.entries(lifelinesUsed)) {
-      if (key === "twentyQuestions") {
-        points -= (count as number) * LIFELINE_COSTS.twentyQuestions;
-      } else if (lifelinesUsed[key as keyof LifelinesUsed]) {
-        points -= LIFELINE_COSTS[key as keyof LifelinesUsed];
-      }
-    }
-    return Math.max(0, points);
-  }, []);
-
-  const selectAnswer = useCallback(async (choiceIdx: number) => {
-    const { daily, currentCard, usedHints, lifelinesUsed } = state;
-    if (!daily || state.revealed) return;
-
-    clearTimers();
-    const card = daily.cards[currentCard];
-    if (!card) return;
-    const correct = choiceIdx === card.correct;
-    const points = calculateRoundPoints(correct, usedHints, lifelinesUsed);
-
-    setState((s) => ({
-      ...s,
-      revealed: true,
-      score: s.score + points,
-      answers: [...s.answers, { cardIdx: s.currentCard, choiceIdx, correct }],
-    }));
-  }, [state, clearTimers, calculateRoundPoints]);
+        revealed: true,
+        score: s.score + points,
+        answers: [...s.answers, { cardIdx: s.currentCard, choiceIdx, correct }],
+      }));
+    },
+    [clearTimers, calculateRoundPoints]
+  );
 
   const useHint = useCallback((hint: "eliminate") => {
-    const { daily, currentCard, usedHints } = state;
+    const { daily, currentCard, usedHints } = stateRef.current;
     if (!daily || usedHints.includes(hint)) return;
 
     const card = daily.cards[currentCard];
@@ -261,72 +281,83 @@ export function useDailyGame(direction: Direction) {
         eliminatedIndices: newEliminated,
       }));
     }
-  }, [state]);
+  }, []);
 
-  const useLifeline = useCallback((type: "fiftyFifty" | "xray" | "twentyQuestions" | "askSubreddit") => {
-    const { daily, currentCard, lifelinesUsed } = state;
-    if (!daily) return;
+  const useLifeline = useCallback(
+    (type: "fiftyFifty" | "xray" | "twentyQuestions" | "askSubreddit") => {
+      const { daily, currentCard, lifelinesUsed } = stateRef.current;
+      if (!daily) return;
 
-    const card = daily.cards[currentCard];
-    if (!card) return;
+      const card = daily.cards[currentCard];
+      if (!card) return;
 
-    if (type === "fiftyFifty") {
-      if (lifelinesUsed.fiftyFifty) return;
-      const wrong = [0, 1, 2, 3].filter((i) => i !== card.correct);
-      const keep = wrong[Math.floor(Math.random() * wrong.length)];
-      const newEliminated = wrong.filter((i) => i !== keep);
-      setState((s) => ({
-        ...s,
-        lifelinesUsed: { ...s.lifelinesUsed, fiftyFifty: true },
-        eliminatedIndices: newEliminated,
-      }));
-      pauseTimer();
-    } else if (type === "xray") {
-      if (lifelinesUsed.xray || !card.word.radical) return;
-      setState((s) => ({
-        ...s,
-        lifelinesUsed: { ...s.lifelinesUsed, xray: true },
-        showRadicalOverlay: true,
-      }));
-      pauseTimer();
-    } else if (type === "twentyQuestions") {
-      if (lifelinesUsed.twentyQuestions >= MAX_TWENTY_QUESTIONS) return;
-      const nextCount = lifelinesUsed.twentyQuestions + 1;
-      setState((s) => ({
-        ...s,
-        lifelinesUsed: { ...s.lifelinesUsed, twentyQuestions: nextCount },
-        showClues: [...s.showClues, card.word.clues?.[nextCount - 1] || ""],
-      }));
-      pauseTimer();
-    } else if (type === "askSubreddit") {
-      if (lifelinesUsed.askSubreddit) return;
-      setState((s) => ({
-        ...s,
-        lifelinesUsed: { ...s.lifelinesUsed, askSubreddit: true },
-        showCommunityStats: true,
-      }));
-      pauseTimer();
-    }
-  }, [state, pauseTimer]);
+      if (type === "fiftyFifty") {
+        if (lifelinesUsed.fiftyFifty) return;
+        const wrong = [0, 1, 2, 3].filter((i) => i !== card.correct);
+        const keep = wrong[Math.floor(Math.random() * wrong.length)];
+        const newEliminated = wrong.filter((i) => i !== keep);
+        setState((s) => ({
+          ...s,
+          lifelinesUsed: { ...s.lifelinesUsed, fiftyFifty: true },
+          eliminatedIndices: newEliminated,
+        }));
+        pauseTimer();
+      } else if (type === "xray") {
+        if (lifelinesUsed.xray || !card.word.radical) return;
+        setState((s) => ({
+          ...s,
+          lifelinesUsed: { ...s.lifelinesUsed, xray: true },
+          showRadicalOverlay: true,
+        }));
+        pauseTimer();
+      } else if (type === "twentyQuestions") {
+        if (lifelinesUsed.twentyQuestions >= MAX_TWENTY_QUESTIONS) return;
+        const hintIdx = directionRef.current === "ja2zh" ? 1 : 0;
+        const sentence = card.word.clues?.[hintIdx] || card.word.clues?.[0] || "";
+        setState((s) => ({
+          ...s,
+          lifelinesUsed: { ...s.lifelinesUsed, twentyQuestions: 1 },
+          showClues: sentence ? [sentence] : [],
+        }));
+        pauseTimer();
+      } else if (type === "askSubreddit") {
+        if (lifelinesUsed.askSubreddit) return;
+        setState((s) => ({
+          ...s,
+          lifelinesUsed: { ...s.lifelinesUsed, askSubreddit: true },
+          showCommunityStats: true,
+        }));
+        pauseTimer();
+      }
+    },
+    [pauseTimer]
+  );
 
   const toggleTimer = useCallback(() => {
-    setState((s) => ({ ...s, timerEnabled: !s.timerEnabled }));
-    if (state.timerEnabled) {
+    const nextEnabled = !stateRef.current.timerEnabled;
+    stateRef.current = { ...stateRef.current, timerEnabled: nextEnabled };
+    setState((s) => ({ ...s, timerEnabled: nextEnabled }));
+    if (!nextEnabled) {
       clearTimers();
     } else {
-      setTimeout(startTimer, 0);
+      window.setTimeout(startTimer, 0);
     }
-  }, [state.timerEnabled, clearTimers, startTimer]);
+  }, [clearTimers, startTimer]);
 
   const submitScore = useCallback(async () => {
-    const { daily, score, answers } = state;
-    if (!daily || state.practiceMode) return;
+    const { daily, score, answers, practiceMode } = stateRef.current;
+    if (!daily || practiceMode) return;
 
     try {
       const res = await fetch("/api/score", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ puzzleNumber: daily.puzzleNumber, score, answers, direction }),
+        body: JSON.stringify({
+          puzzleNumber: daily.puzzleNumber,
+          score,
+          answers,
+          direction: directionRef.current,
+        }),
       });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data: ScoreResponse = await res.json();
@@ -336,33 +367,36 @@ export function useDailyGame(direction: Direction) {
     } catch (err) {
       console.error("Failed to submit score", err);
     }
-  }, [state]);
+  }, []);
 
-  const shareScore = useCallback(async (onStatus?: (status: "loading" | "success" | "error", error?: string) => void) => {
-    const { daily, score } = state;
-    const streak = daily?.streak ?? 0;
-    if (!daily) return;
+  const shareScore = useCallback(
+    async (onStatus?: (status: "loading" | "success" | "error", error?: string) => void) => {
+      const { daily, score, answers } = stateRef.current;
+      const streak = daily?.streak ?? 0;
+      if (!daily) return;
 
-    onStatus?.("loading");
-    const emoji = state.answers.map((a) => (a.correct ? "🟩" : "🟥")).join("");
-    try {
-      const res = await fetch("/api/share", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ puzzleNumber: daily.puzzleNumber, score, maxScore: 5, streak, emoji }),
-      });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const data: ShareResponse = await res.json();
-      if (data.ok) {
-        onStatus?.("success");
-      } else {
-        onStatus?.("error", data.error || "Share failed");
+      onStatus?.("loading");
+      const emoji = answers.map((a) => (a.correct ? "🟩" : "🟥")).join("");
+      try {
+        const res = await fetch("/api/share", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ puzzleNumber: daily.puzzleNumber, score, maxScore: 5, streak, emoji }),
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data: ShareResponse = await res.json();
+        if (data.ok) {
+          onStatus?.("success");
+        } else {
+          onStatus?.("error", data.error || "Share failed");
+        }
+      } catch (err) {
+        console.error("Failed to share score", err);
+        onStatus?.("error", err instanceof Error ? err.message : "Share failed");
       }
-    } catch (err) {
-      console.error("Failed to share score", err);
-      onStatus?.("error", err instanceof Error ? err.message : "Share failed");
-    }
-  }, [state]);
+    },
+    []
+  );
 
   const resetGame = useCallback(() => {
     clearTimers();
@@ -389,9 +423,11 @@ export function useDailyGame(direction: Direction) {
 
   const nextCard = useCallback(() => {
     clearTimers();
+    let reachedEnd = false;
     setState((s) => {
       const next = s.currentCard + 1;
       if (next >= 5) {
+        reachedEnd = true;
         return { ...s, phase: "ended", revealed: false };
       }
       return {
@@ -406,11 +442,13 @@ export function useDailyGame(direction: Direction) {
         showCommunityStats: false,
       };
     });
-    startTimer();
-  }, [clearTimers]);
+    if (!reachedEnd) {
+      window.setTimeout(startTimer, 0);
+    }
+  }, [clearTimers, startTimer]);
 
   useEffect(() => {
-    if (state.daily) {
+    if (stateRef.current.daily) {
       void fetchDaily();
     }
   }, [direction, fetchDaily]);

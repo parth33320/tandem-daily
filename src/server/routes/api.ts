@@ -272,7 +272,13 @@ api.post("/score", async (c) => {
       } else {
         flair = "🎴 Tandem Player";
       }
-      await reddit.setUserFlair({ subredditName: context.subredditName, username, flair: flair } as never);
+      if (context.subredditName && flair) {
+        await reddit.setUserFlair({
+          subredditName: context.subredditName,
+          username,
+          text: flair,
+        });
+      }
     } catch (e) {
       console.warn("Failed to set user flair:", e);
     }
