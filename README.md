@@ -6,7 +6,7 @@ Chinese and Japanese share thousands of written characters, but a shared word do
 
 Built with [Kiro](https://kiro.dev) for **Kiroween 2026, Frankenstein category**.
 
-> **Play it:** <https://www.reddit.com/r/TandemDailyGame/comments/1ycu4qe/tandemdaily/> (no login needed to play; log in to save your streak and share)
+> **Play it:** <https://www.reddit.com/r/TandemDailyGame/comments/1ycwe19/tandemdaily/> (no login needed to play; log in to save your streak and share)
 > **Demo video:** `<add your YouTube URL here>`
 >
 > On a phone, Reddit's *mobile website* may show "This community has not been reviewed" because the subreddit is new. That screen is Reddit's; the desktop site or the Reddit app opens the game directly.

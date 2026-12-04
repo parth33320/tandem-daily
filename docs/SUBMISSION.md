@@ -75,7 +75,7 @@ React, TypeScript, Tailwind CSS, Framer Motion, Hono, Reddit Devvit Web, Devvit 
 
 ## Links
 
-- **App (Reddit post):** https://www.reddit.com/r/TandemDailyGame/comments/1ycu4qe/tandemdaily/
+- **App (Reddit post):** https://www.reddit.com/r/TandemDailyGame/comments/1ycwe19/tandemdaily/
 - **Subreddit:** https://www.reddit.com/r/TandemDailyGame/
 - **GitHub:** https://github.com/parth33320/tandem-daily
 - **Demo video:** `<YouTube URL>`
@@ -84,7 +84,7 @@ React, TypeScript, Tailwind CSS, Framer Motion, Hono, Reddit Devvit Web, Devvit 
 
 **No login is needed to play.** Log in to Reddit only if you want to save a streak or try Share.
 
-1. Open https://www.reddit.com/r/TandemDailyGame/comments/1ycu4qe/tandemdaily/ on a **desktop browser** or in the **Reddit mobile app**. (Reddit's mobile *website* may show "This community has not been reviewed" because the subreddit is new. That screen comes from Reddit, not the app.)
+1. Open https://www.reddit.com/r/TandemDailyGame/comments/1ycwe19/tandemdaily/ on a **desktop browser** or in the **Reddit mobile app**. (Reddit's mobile *website* may show "This community has not been reviewed" because the subreddit is new. That screen comes from Reddit, not the app.)
 2. Click **Play Today's 5 Cards** to open the full game.
 3. Pick a direction (try **I speak neither** to see the radical pulses) and press **Start Game**.
 4. Use the lifelines on a card, answer, and read the reveal. After five cards you reach the end screen.
