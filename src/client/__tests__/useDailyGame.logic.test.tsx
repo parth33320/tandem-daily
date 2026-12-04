@@ -331,6 +331,36 @@ describe("useDailyGame - I speak neither (en) mode", () => {
   });
 });
 
+describe("useDailyGame - changing direction", () => {
+  it.each(["ja2zh", "en"] as const)(
+    "does not refetch /api/daily and keep the dealt hand when switching to %s",
+    async (next) => {
+      const hook = renderHook(({ dir }: { dir: Direction }) => useDailyGame(dir), {
+        initialProps: { dir: "zh2ja" },
+      });
+      await waitFor(() => expect(hook.result.current.loading).toBe(false));
+      const served = hook.result.current.daily?.cards.map((c) => c.word.id);
+
+      // GameScreen sets the direction and starts in the same click.
+      hook.rerender({ dir: next });
+      act(() => {
+        hook.result.current.startGame(false);
+      });
+      const dealt = hook.result.current.daily?.cards.map((c) => c.word.id);
+
+      // Let any (formerly buggy) refetch resolve.
+      await act(async () => {
+        await Promise.resolve();
+        await Promise.resolve();
+      });
+      const dailyCalls = mockFetch.mock.calls.filter(([url]) => url === "/api/daily");
+      expect(dailyCalls).toHaveLength(1);
+      expect(hook.result.current.daily?.cards.map((c) => c.word.id)).toEqual(dealt);
+      expect(dealt).not.toEqual(served);
+    }
+  );
+});
+
 describe("useDailyGame - restarting", () => {
   it("resets score, answers and lifelines when a new game starts", async () => {
     const { result } = await startedHook("zh2ja");

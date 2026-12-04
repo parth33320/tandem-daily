@@ -6,12 +6,15 @@ import { RevealView } from "./RevealView";
 import { EndScreen } from "./EndScreen";
 import { useDailyGame } from "@/hooks/useDailyGame";
 import { useSound } from "@/hooks/useSound";
+import { useRoomGame } from "@/hooks/useRoomGame";
+import { RoomScreen } from "./RoomScreen";
 import type { Direction } from "@/shared/api";
 
 export function GameScreen() {
   const [direction, setDirection] = useState<Direction>("zh2ja");
   const game = useDailyGame(direction);
   const sound = useSound();
+  const roomGame = useRoomGame();
   const submittedRef = useRef(false);
 
   useEffect(() => {
@@ -61,6 +64,22 @@ export function GameScreen() {
     void game.shareScore(onStatus);
   };
 
+  // A live room takes over the whole screen until the player exits.
+  if (roomGame.room) {
+    return (
+      <RoomScreen
+        room={roomGame.room}
+        me={roomGame.me}
+        busy={roomGame.busy}
+        onStart={() => void roomGame.startRoom()}
+        onAnswer={(idx) => void roomGame.answerRoom(idx)}
+        onNext={() => void roomGame.nextRoomCard()}
+        onSendChat={(text) => void roomGame.sendChat(text)}
+        onLeave={roomGame.leaveRoom}
+      />
+    );
+  }
+
   if (game.loading) {
     return (
       <div className="flex items-center justify-center h-full">
@@ -86,11 +105,18 @@ export function GameScreen() {
 
   return (
     <div className="h-[100dvh] overflow-y-auto flex flex-col">
+      {game.phase === "start" && roomGame.error && (
+        <p data-testid="room-error" role="alert" className="shrink-0 m-2 rounded-lg bg-rose-600/90 px-3 py-1.5 text-center text-xs font-semibold text-white">
+          {roomGame.error}
+        </p>
+      )}
       {game.phase === "start" && (
         <StartScreen
           puzzleNumber={game.daily.puzzleNumber}
           onStart={handleStart}
           alreadyPlayed={game.daily.alreadyPlayed}
+          onCreateRoom={(dir) => void roomGame.createRoom(dir)}
+          onJoinRoom={(code, dir) => void roomGame.joinRoom(code, dir)}
         />
       )}
       {game.phase === "playing" && currentCard && !game.revealed && (

@@ -314,7 +314,8 @@ describe('Game Flow Integration Tests', () => {
         expect(screen.getByRole('button', { name: /Share Score to Comments/i })).toBeInTheDocument();
         expect(screen.getByRole('button', { name: /Play Again/i })).toBeInTheDocument();
       });
-    });
+      // Plays 5 full rounds through the real UI (~4s); the 5s default is too tight under load.
+    }, 15_000);
   });
 
   describe('Three Modes', () => {

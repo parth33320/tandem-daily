@@ -8,6 +8,8 @@ interface RevealViewProps {
   directionMode: "zh2ja" | "ja2zh" | "en";
   onNext: () => void;
   isLastCard: boolean;
+  /** When set, the button is disabled and shows this text (e.g. non-hosts in a live room). */
+  waitingLabel?: string;
 }
 
 const RELATION_LABELS = {
@@ -22,7 +24,7 @@ function getRelation(relation: RelationKey) {
   return RELATION_LABELS[relation] ?? RELATION_LABELS.partial;
 }
 
-export function RevealView({ card, correct, onNext, isLastCard }: RevealViewProps) {
+export function RevealView({ card, correct, onNext, isLastCard, waitingLabel }: RevealViewProps) {
   const relation = getRelation(card.word.relation);
   const parts = card.word.radical?.parts ?? [];
 
@@ -107,11 +109,12 @@ export function RevealView({ card, correct, onNext, isLastCard }: RevealViewProp
       {/* Next / Final Button */}
       <button
         type="button"
-        className="w-full bg-primary text-primary-foreground font-sans font-semibold py-2.5 rounded-full text-sm sm:text-base shadow-[0_4px_20px_-4px_oklch(0.78_0.13_80/0.5)] hover:brightness-110 transition-all cursor-pointer"
+        className="w-full bg-primary text-primary-foreground font-sans font-semibold py-2.5 rounded-full text-sm sm:text-base shadow-[0_4px_20px_-4px_oklch(0.78_0.13_80/0.5)] hover:brightness-110 transition-all cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
         onClick={onNext}
+        disabled={!!waitingLabel}
         data-testid="next-card-button"
       >
-        {isLastCard ? "See Final Score →" : "Next Card →"}
+        {waitingLabel ?? (isLastCard ? "See Final Score →" : "Next Card →")}
       </button>
     </div>
   );

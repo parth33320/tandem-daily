@@ -37,7 +37,7 @@ export function EndScreen({ score, streak, answers, daily, onShare, onPlayAgain 
           {score === 500 ? "Perfect!" : score >= 300 ? "Good Job!" : "Keep Learning!"}
         </h1>
 
-        {/* Similarity Meter */}
+        {/* Similarity Meter with ? Tooltip */}
         <motion.div
           className="glass rounded-xl p-4 space-y-2.5 text-white"
           initial={{ opacity: 0, y: 12 }}
@@ -45,7 +45,24 @@ export function EndScreen({ score, streak, answers, daily, onShare, onPlayAgain 
           transition={{ duration: 0.4 }}
         >
           <div className="flex items-center justify-between text-xs uppercase tracking-wider text-gold font-bold">
-            <span>Similarity</span>
+            <span className="inline-flex items-center gap-1.5">
+              <span>Similarity</span>
+              <span className="relative group inline-flex items-center">
+                <button
+                  type="button"
+                  aria-label="What is Similarity?"
+                  className="w-4 h-4 rounded-full bg-white/15 text-white text-[10px] font-bold inline-flex items-center justify-center hover:bg-white/25 cursor-help"
+                >
+                  ?
+                </button>
+                <span
+                  role="tooltip"
+                  className="pointer-events-none opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity duration-150 absolute left-0 bottom-full mb-1.5 z-50 w-56 rounded-lg bg-zinc-900 text-white text-[11px] font-normal normal-case tracking-normal text-left px-2.5 py-1.5 shadow-lg border border-white/15"
+                >
+                  Share of this round’s 5 words that have the exact same meaning (True Friends) in both Chinese and Japanese.
+                </span>
+              </span>
+            </span>
             <span>{sim.pct}%</span>
           </div>
 
@@ -58,12 +75,8 @@ export function EndScreen({ score, streak, answers, daily, onShare, onPlayAgain 
             />
           </div>
 
-          <p className="font-sans text-xs sm:text-sm text-white/90 leading-snug">
-            {score === 500
-              ? "Perfect harmony — every meaning aligned across both languages."
-              : score >= 300
-                ? "Strong resonance — most meanings bridged the gap."
-                : "Faint echo — the languages drifted apart this round."}
+          <p className="font-sans text-xs text-white/80">
+            {sim.same} True · {sim.partial} Half · {sim.different} False Friends
           </p>
         </motion.div>
 

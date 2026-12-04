@@ -192,7 +192,10 @@ test.describe('Tandem Daily - full app coverage', () => {
     await expect(page.getByRole('radio', { name: 'Japanese to Chinese' })).toHaveCount(1);
     await expect(page.getByRole('radio', { name: 'I speak neither' })).toHaveCount(1);
     await expect(page.getByText(/Practice Mode/)).toHaveCount(0);
-    await expect(page.getByRole('button')).toHaveCount(1);
+    // ☰ Menu, Start, and the live-room Create/Join pair; the inline How to Play box is gone.
+    const buttons = await page.getByRole('button').evaluateAll((els) => els.map((e) => e.getAttribute('data-testid')));
+    expect(buttons).toEqual(['menu-button', 'start-button', 'create-room-button', 'join-room-button']);
+    await expect(page.getByTestId('how-to-play')).toHaveCount(0);
     await startGame(page, 'en');
     await expect(page.getByText(PROMPTS.en)).toBeVisible();
   });
@@ -208,12 +211,35 @@ test.describe('Tandem Daily - full app coverage', () => {
     expect(second).not.toEqual(first);
   });
 
-  test('start screen explains scoring above the start button', async ({ page }) => {
+  test('☰ Menu opens the How to Play modal, which closes back to a usable start screen', async ({ page }) => {
     await openGame(page);
+    const menu = page.getByTestId('menu-button');
+    await expect(menu).toBeInViewport();
+    await expect(page.getByTestId('start-button')).toBeInViewport();
+
+    await menu.click();
+    await expect(page.getByRole('menu')).toBeVisible();
+    await page.getByTestId('menu-how-to-play').click();
+
     const guide = page.getByTestId('how-to-play');
     await expect(guide).toBeVisible();
-    await expect(guide).toContainText('100 pts / card (500 max)');
-    await expect(page.getByTestId('start-button')).toBeInViewport();
+    await expect(page.getByRole('dialog', { name: 'How to Play' })).toBeVisible();
+    await expect(guide).toContainText('100 pts / card · 500 max');
+    await expect(guide).toContainText('I Speak Neither Mode');
+    await expect(page.getByRole('button', { name: 'Got it' })).toBeInViewport();
+    await expect(page.getByRole('menu')).toHaveCount(0);
+
+    await page.getByTestId('close-how-to-play').click();
+    await expect(guide).toHaveCount(0);
+
+    await menu.click();
+    await page.getByTestId('menu-how-to-play').click();
+    await page.getByRole('button', { name: 'Got it' }).click();
+    await expect(guide).toHaveCount(0);
+
+    // The start screen still works after the modal.
+    await startGame(page, 'ja2zh');
+    await expect(page.getByText(PROMPTS.ja2zh)).toBeVisible();
   });
 
   test('HUD shows card worth dropping with lifelines and the running score', async ({ page }) => {

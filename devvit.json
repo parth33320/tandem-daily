@@ -3,6 +3,7 @@
   "name": "tandem-daily",
   "permissions": {
     "redis": true,
+    "realtime": true,
     "reddit": {
       "enable": true,
       "scope": "user",

@@ -30,12 +30,14 @@ describe("StartScreen", () => {
     expect(onStart).toHaveBeenCalledWith("ja2zh", undefined);
   });
 
-  it("shows a single start button and starts 'I speak neither' mode", async () => {
+  it("shows only the menu and start buttons and starts 'I speak neither' mode", async () => {
     const user = userEvent.setup();
     const onStart = vi.fn();
     render(<StartScreen puzzleNumber={1} onStart={onStart} />);
     expect(screen.getByRole("radio", { name: "I speak neither" })).toBeInTheDocument();
-    expect(screen.getAllByRole("button")).toHaveLength(1);
+    expect(screen.getAllByRole("button").map((b) => b.dataset.testid)).toEqual(["menu-button", "start-button"]);
+    expect(screen.queryByTestId("how-to-play")).not.toBeInTheDocument();
+    expect(screen.queryByTestId("create-room-button")).not.toBeInTheDocument();
     expect(screen.queryByText(/Practice Mode/)).not.toBeInTheDocument();
     await user.click(screen.getByTestId("direction-en"));
     await user.click(screen.getByTestId("start-button"));
@@ -47,11 +49,72 @@ describe("StartScreen", () => {
     const onStart = vi.fn();
     render(<StartScreen puzzleNumber={1} onStart={onStart} alreadyPlayed />);
     expect(screen.getByText("Today's streak saved")).toBeInTheDocument();
-    expect(screen.getByTestId("how-to-play")).toHaveTextContent("100 pts / card (500 max)");
-    expect(screen.getByTestId("how-to-play")).toHaveTextContent("X-Ray unlocks English meanings");
     expect(screen.getByTestId("start-button")).toHaveTextContent("Play Again");
     await user.click(screen.getByTestId("start-button"));
     expect(onStart).toHaveBeenCalledWith("zh2ja", true);
+  });
+
+  it("opens How to Play from the ☰ menu and closes it", async () => {
+    const user = userEvent.setup();
+    render(<StartScreen puzzleNumber={1} onStart={vi.fn()} />);
+    const menu = screen.getByTestId("menu-button");
+    expect(menu).toHaveAttribute("aria-expanded", "false");
+    expect(screen.queryByRole("menu")).not.toBeInTheDocument();
+
+    await user.click(menu);
+    expect(menu).toHaveAttribute("aria-expanded", "true");
+    expect(menu).toHaveTextContent("Close");
+    await user.click(screen.getByTestId("menu-how-to-play"));
+
+    // Choosing the item closes the dropdown and opens the modal.
+    expect(screen.queryByRole("menu")).not.toBeInTheDocument();
+    const dialog = screen.getByRole("dialog", { name: "How to Play" });
+    expect(dialog).toHaveAttribute("data-testid", "how-to-play");
+    expect(dialog).toHaveTextContent("100 pts / card · 500 max");
+    expect(dialog).toHaveTextContent("clicking 🔬 X-Ray unlocks the English radical meanings");
+    expect(dialog).toHaveTextContent("False Friend");
+
+    await user.click(screen.getByTestId("close-how-to-play"));
+    expect(screen.queryByTestId("how-to-play")).not.toBeInTheDocument();
+
+    await user.click(menu);
+    await user.click(screen.getByTestId("menu-how-to-play"));
+    await user.click(screen.getByRole("button", { name: "Got it" }));
+    expect(screen.queryByTestId("how-to-play")).not.toBeInTheDocument();
+  });
+
+  it("the menu button toggles the dropdown closed again", async () => {
+    const user = userEvent.setup();
+    render(<StartScreen puzzleNumber={1} onStart={vi.fn()} />);
+    await user.click(screen.getByTestId("menu-button"));
+    expect(screen.getByRole("menu")).toBeInTheDocument();
+    await user.click(screen.getByTestId("menu-button"));
+    expect(screen.queryByRole("menu")).not.toBeInTheDocument();
+  });
+
+  it("shows live room controls only when both room handlers are passed", async () => {
+    const user = userEvent.setup();
+    const onCreateRoom = vi.fn();
+    const onJoinRoom = vi.fn();
+    const { rerender } = render(<StartScreen puzzleNumber={1} onStart={vi.fn()} onCreateRoom={onCreateRoom} />);
+    expect(screen.queryByTestId("create-room-button")).not.toBeInTheDocument();
+
+    rerender(<StartScreen puzzleNumber={1} onStart={vi.fn()} onCreateRoom={onCreateRoom} onJoinRoom={onJoinRoom} />);
+    await user.click(screen.getByTestId("direction-ja2zh"));
+    await user.click(screen.getByTestId("create-room-button"));
+    expect(onCreateRoom).toHaveBeenCalledWith("ja2zh");
+
+    const join = screen.getByTestId("join-room-button");
+    const input = screen.getByTestId("join-room-input");
+    expect(join).toBeDisabled();
+    await user.type(input, "pa");
+    expect(join).toBeDisabled();
+    await user.type(input, "rty9");
+    // Uppercased as typed and capped at 6 characters.
+    expect(input).toHaveValue("PARTY9");
+    expect(join).toBeEnabled();
+    await user.click(join);
+    expect(onJoinRoom).toHaveBeenCalledWith("PARTY9", "ja2zh");
   });
 });
 
@@ -80,6 +143,26 @@ describe("EndScreen", () => {
     expect(screen.getByText("1 day")).toBeInTheDocument();
     expect(screen.getByText("🟩🟥")).toBeInTheDocument();
     expect(screen.getByText("50%")).toBeInTheDocument();
+  });
+
+  it("breaks the similarity meter down by relation and explains it in a tooltip", async () => {
+    const user = userEvent.setup();
+    const five = {
+      puzzleNumber: 3,
+      cards: ["true", "true", "partial", "false", "false"].map((relation) => ({ word: { relation } })),
+    };
+    render(<EndScreen score={0} streak={2} answers={[]} daily={five} onShare={vi.fn()} onPlayAgain={vi.fn()} />);
+    expect(screen.getByText("2 True · 1 Half · 2 False Friends")).toBeInTheDocument();
+    expect(screen.getByText("40%")).toBeInTheDocument();
+    expect(screen.getByText("2 days")).toBeInTheDocument();
+    expect(screen.queryByText(/Faint echo|Strong resonance|Perfect harmony/)).not.toBeInTheDocument();
+
+    const help = screen.getByRole("button", { name: "What is Similarity?" });
+    const tip = screen.getByRole("tooltip");
+    expect(tip).toHaveTextContent("exact same meaning (True Friends)");
+    expect(tip).toHaveClass("opacity-0");
+    await user.click(help);
+    expect(help).toHaveFocus();
   });
 
   it("walks the share button through loading and success", async () => {

@@ -5,17 +5,62 @@ interface StartScreenProps {
   puzzleNumber: number;
   onStart: (direction: Direction, practiceMode?: boolean) => void;
   alreadyPlayed?: boolean;
+  onCreateRoom?: (direction: Direction) => void;
+  onJoinRoom?: (code: string, direction: Direction) => void;
 }
 
-export function StartScreen({ onStart, alreadyPlayed }: StartScreenProps) {
+export function StartScreen({
+  onStart,
+  alreadyPlayed,
+  onCreateRoom,
+  onJoinRoom,
+}: StartScreenProps) {
   const [direction, setDirection] = useState<Direction>("zh2ja");
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [rulesOpen, setRulesOpen] = useState(false);
+  const [roomCode, setRoomCode] = useState("");
 
   return (
     <div
-      className="h-full w-full flex flex-col items-center justify-center px-4 py-6 overflow-y-auto"
+      className="h-full w-full flex flex-col items-center justify-center px-4 py-4 overflow-y-auto relative"
       style={{ background: "var(--scene)" }}
     >
-      <div className="glass rounded-3xl p-6 sm:p-10 max-w-md w-full text-center space-y-6">
+      {/* Top Bar with Hamburger Menu Dropdown (matching web103 SiteNav) */}
+      <div className="w-full max-w-md flex items-center justify-end mb-2 relative z-30">
+        <button
+          type="button"
+          data-testid="menu-button"
+          aria-expanded={menuOpen}
+          onClick={() => setMenuOpen((o) => !o)}
+          className="glass rounded-full px-3.5 py-1.5 text-xs font-semibold text-gold hover:bg-white/10 transition cursor-pointer"
+        >
+          {menuOpen ? "✕ Close" : "☰ Menu"}
+        </button>
+
+        {menuOpen && (
+          <div
+            role="menu"
+            className="absolute right-0 top-full mt-1.5 w-44 rounded-2xl bg-zinc-900/95 border border-gold/30 shadow-xl py-1.5 text-left z-40"
+          >
+            <button
+              type="button"
+              role="menuitem"
+              data-testid="menu-how-to-play"
+              onClick={() => {
+                setMenuOpen(false);
+                setRulesOpen(true);
+              }}
+              className="w-full px-4 py-2 text-xs font-semibold text-white hover:bg-primary/20 flex items-center gap-2 cursor-pointer"
+            >
+              <span>❔</span>
+              <span>How to Play</span>
+            </button>
+          </div>
+        )}
+      </div>
+
+      {/* Clean Uncluttered Main Card */}
+      <div className="glass rounded-3xl p-6 sm:p-9 max-w-md w-full text-center space-y-5">
         <p className="font-sans uppercase tracking-[0.3em] text-xs text-gold/70">
           CHINESE × JAPANESE
         </p>
@@ -31,7 +76,7 @@ export function StartScreen({ onStart, alreadyPlayed }: StartScreenProps) {
           </div>
         )}
 
-        {/* Direction Chips */}
+        {/* Direction Radios */}
         <div className="flex flex-col items-stretch gap-2.5" role="radiogroup">
           {(["zh2ja", "ja2zh", "en"] as const).map((dir) => (
             <label
@@ -58,19 +103,6 @@ export function StartScreen({ onStart, alreadyPlayed }: StartScreenProps) {
           ))}
         </div>
 
-        {/* Compact How to Play & Scoring Rules */}
-        <div
-          className="rounded-2xl bg-black/25 border border-white/10 px-4 py-3 text-left text-xs text-white/85 space-y-1"
-          data-testid="how-to-play"
-        >
-          <p className="font-bold uppercase tracking-wider text-gold text-[10px]">
-            How to Play · 100 pts / card (500 max)
-          </p>
-          <p>• 5 cards per round · 15s timer (can be toggled off)</p>
-          <p>• Lifelines deduct from card points (−20 or −15)</p>
-          <p>• <strong>I speak neither:</strong> free radical emojis &amp; pulses; X-Ray unlocks English meanings</p>
-        </div>
-
         {/* Single Gold Start / Play Again CTA */}
         <button
           type="button"
@@ -80,7 +112,93 @@ export function StartScreen({ onStart, alreadyPlayed }: StartScreenProps) {
         >
           {alreadyPlayed ? "Play Again" : "Start Game"}
         </button>
+
+        {/* Live Multiplayer Room Controls */}
+        {onCreateRoom && onJoinRoom && (
+          <div className="pt-3 border-t border-white/15 space-y-2">
+            <button
+              type="button"
+              data-testid="create-room-button"
+              onClick={() => onCreateRoom(direction)}
+              className="w-full cursor-pointer border border-primary/60 text-gold font-sans font-semibold py-2 rounded-full text-xs hover:bg-primary/15 transition"
+            >
+              🎴 Create Live Multiplayer Room
+            </button>
+            <div className="flex gap-1.5">
+              <input
+                data-testid="join-room-input"
+                value={roomCode}
+                onChange={(e) => setRoomCode(e.target.value.toUpperCase())}
+                maxLength={6}
+                placeholder="Room code"
+                className="flex-1 rounded-full bg-black/35 border border-white/20 px-3.5 py-1.5 text-xs text-white uppercase tracking-widest outline-none"
+              />
+              <button
+                type="button"
+                data-testid="join-room-button"
+                disabled={roomCode.trim().length < 3}
+                onClick={() => onJoinRoom(roomCode, direction)}
+                className="px-4 py-1.5 rounded-full bg-white/15 text-white text-xs font-semibold hover:bg-white/25 disabled:opacity-40 cursor-pointer"
+              >
+                Join
+              </button>
+            </div>
+          </div>
+        )}
       </div>
+
+      {/* How to Play Modal (opened from ☰ Menu -> How to Play) */}
+      {rulesOpen && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="how-to-play-title"
+          data-testid="how-to-play"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4"
+        >
+          <div className="glass rounded-3xl p-5 sm:p-6 max-w-md w-full text-left text-white space-y-3 border border-gold/40 shadow-2xl max-h-[85vh] overflow-y-auto">
+            <div className="flex items-center justify-between">
+              <h2 id="how-to-play-title" className="font-display text-2xl font-bold gold-text">
+                How to Play
+              </h2>
+              <button
+                type="button"
+                data-testid="close-how-to-play"
+                onClick={() => setRulesOpen(false)}
+                className="rounded-full px-2.5 py-1 text-xs bg-white/10 hover:bg-white/20 cursor-pointer"
+              >
+                ✕
+              </button>
+            </div>
+
+            <div className="space-y-2.5 text-xs text-white/90 leading-relaxed">
+              <p>
+                <strong className="text-gold">1. Scoring (100 pts / card · 500 max):</strong> Play 5 cards per round with a 15-second timer (which you can toggle off anytime).
+              </p>
+              <p>
+                <strong className="text-gold">2. True, False &amp; Half Friends:</strong> Both languages share characters, but meanings can match (<em>True Friend</em>), shift (<em>Half Friend</em>), or trap you (<em>False Friend</em>).
+              </p>
+              <p>
+                <strong className="text-gold">3. Lifelines:</strong> ✂️ 50/50 (−20), 🔬 X-Ray (−20), 💡 Hint (−15), and 📊 Poll (−20) deduct from the current card’s points.
+              </p>
+              <p>
+                <strong className="text-gold">4. I Speak Neither Mode:</strong> Radical emojis and red pulses show for free on every card; clicking 🔬 X-Ray unlocks the English radical meanings.
+              </p>
+              <p>
+                <strong className="text-gold">5. Live Multiplayer Rooms:</strong> Create a room to get a 5-letter code for unlimited friends, complete with live table chat and spectator mode.
+              </p>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => setRulesOpen(false)}
+              className="w-full bg-primary text-primary-foreground font-semibold py-2.5 rounded-full text-sm cursor-pointer mt-2"
+            >
+              Got it
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

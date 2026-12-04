@@ -4,6 +4,7 @@ import { useDailyGame } from "../hooks/useDailyGame";
 import { dealDailyCards } from "../lib/daily";
 import { WORDS } from "../lib/words";
 import { wordPool } from "@/shared/wordPool";
+import { analyzeWordRadicals } from "@/shared/game/radicals";
 
 const mockFetch = vi.fn();
 globalThis.fetch = mockFetch;
@@ -186,7 +187,47 @@ describe("wordPool sentence hints", () => {
       expect(w.clues[1]).toContain("_____");
       expect(w.radical).toBeDefined();
       expect(w.radical!.glyph.length).toBeGreaterThan(0);
-      expect(w.radical!.position).toMatch(/^(left|top|whole)$/);
+      expect(w.radical!.position).toMatch(/^(left|right|top|bottom|whole)$/);
+    }
+  });
+
+  it("audits all 308 words for valid character indices and non-contradictory radicals", () => {
+    const FORBIDDEN_PAIRS: Array<[string, string]> = [
+      ["夫", "女"], // 夫 (husband/man) is Radical 大/一, never 女 (woman)
+    ];
+
+    for (const w of wordPool) {
+      const chars = Array.from(w.kanji);
+      const parts = w.radical?.parts ?? [];
+      expect(parts.length).toBeGreaterThan(0);
+
+      for (const part of parts) {
+        expect(part.charIndex).toBeGreaterThanOrEqual(0);
+        expect(part.charIndex).toBeLessThan(chars.length);
+        expect(part.icon.trim().length).toBeGreaterThan(0);
+        expect(part.meaning.trim().length).toBeGreaterThan(0);
+        expect(part.position).toMatch(/^(left|right|top|bottom|whole)$/);
+
+        const targetChar = chars[part.charIndex] ?? "";
+        for (const [ch, badGlyph] of FORBIDDEN_PAIRS) {
+          if (targetChar === ch) {
+            expect(part.glyph).not.toContain(badGlyph);
+          }
+        }
+      }
+    }
+  });
+
+  it("gives every character of every word at least one part", () => {
+    for (const w of wordPool) {
+      const covered = new Set((w.radical?.parts ?? []).map((p) => p.charIndex));
+      Array.from(w.kanji).forEach((_, i) => expect(covered.has(i)).toBe(true));
+    }
+  });
+
+  it("matches the shared analyzer, so the stored pool never drifts from radicals.ts", () => {
+    for (const w of wordPool) {
+      expect(w.radical).toEqual(analyzeWordRadicals(w.kanji));
     }
   });
 

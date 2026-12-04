@@ -1,5 +1,6 @@
 import type { RadicalInfo } from "@/shared/game/content";
 import { wordPool, type PoolWord, type PoolRelation } from "@/shared/wordPool";
+import { analyzeWordRadicals } from "@/shared/game/radicals";
 
 export type Relation = "true" | "false" | "partial";
 
@@ -63,9 +64,7 @@ export function toWord(p: PoolWord): Word {
     facts: [p.fun_fact],
     clues: p.clues,
   };
-  if (p.radical) {
-    result.radical = p.radical;
-  }
+  result.radical = p.radical ?? analyzeWordRadicals(p.kanji);
   return result;
 }
 
@@ -108,6 +107,7 @@ export function fromRow(r: WordRow): Word {
     category: CATEGORY[r.relation] as string,
     example: `Japanese: ${r.reading} · Chinese: ${r.pinyin}`,
     facts: [r.note || `${r.form} was added to the table by the Tandem community.`],
+    radical: analyzeWordRadicals(r.form),
   };
 }
 

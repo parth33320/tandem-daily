@@ -487,12 +487,6 @@ export function useDailyGame(direction: Direction) {
   }, [clearTimers, startTimer]);
 
   useEffect(() => {
-    if (stateRef.current.daily) {
-      void fetchDaily();
-    }
-  }, [direction, fetchDaily]);
-
-  useEffect(() => {
     if (state.phase === "playing" && !state.revealed) {
       startTimer();
     } else {

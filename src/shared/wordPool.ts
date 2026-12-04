@@ -33,21 +33,21 @@ export const wordPool: PoolWord[] = [
       "icon": "✋",
       "name": "Hand",
       "position": "whole",
-      "breakdown": "手 (hand) + 糸 (thread / tie)",
+      "breakdown": "手 (hand / action) + 糸 (thread / tie)",
       "parts": [
         {
           "charIndex": 0,
           "glyph": "手",
           "icon": "✋",
           "name": "Hand",
-          "meaning": "hand",
+          "meaning": "hand / action",
           "position": "whole"
         },
         {
           "charIndex": 1,
           "glyph": "糸",
           "icon": "🧵",
-          "name": "Thread / Tie",
+          "name": "Thread",
           "meaning": "thread / tie",
           "position": "left"
         }
@@ -67,18 +67,26 @@ export const wordPool: PoolWord[] = [
       "After a long debate, _____ finally reached a consensus."
     ],
     "radical": {
-      "charIndex": 1,
-      "glyph": "宀",
-      "icon": "🏠",
-      "name": "Roof / House",
-      "position": "top",
-      "breakdown": "宀 (roof / house)",
+      "charIndex": 0,
+      "glyph": "大",
+      "icon": "📏",
+      "name": "Big / Person",
+      "position": "whole",
+      "breakdown": "大 (big / person) + 宀 (roof / house)",
       "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "大",
+          "icon": "📏",
+          "name": "Big / Person",
+          "meaning": "big / person",
+          "position": "whole"
+        },
         {
           "charIndex": 1,
           "glyph": "宀",
           "icon": "🏠",
-          "name": "Roof / House",
+          "name": "Roof / Home",
           "meaning": "roof / house",
           "position": "top"
         }
@@ -99,18 +107,18 @@ export const wordPool: PoolWord[] = [
     ],
     "radical": {
       "charIndex": 0,
-      "glyph": "氵",
+      "glyph": "氵/水",
       "icon": "💧",
       "name": "Water",
       "position": "left",
-      "breakdown": "氵 (water) + 車 (vehicle)",
+      "breakdown": "氵/水 (water / liquid) + 車 (vehicle / wheel)",
       "parts": [
         {
           "charIndex": 0,
-          "glyph": "氵",
+          "glyph": "氵/水",
           "icon": "💧",
           "name": "Water",
-          "meaning": "water",
+          "meaning": "water / liquid",
           "position": "left"
         },
         {
@@ -118,7 +126,7 @@ export const wordPool: PoolWord[] = [
           "glyph": "車",
           "icon": "🚗",
           "name": "Vehicle",
-          "meaning": "vehicle",
+          "meaning": "vehicle / wheel",
           "position": "whole"
         }
       ]
@@ -142,21 +150,21 @@ export const wordPool: PoolWord[] = [
       "icon": "💪",
       "name": "Power / Effort",
       "position": "left",
-      "breakdown": "力 (power / effort) + 弓 (bow / lineage)",
+      "breakdown": "力 (strength / effort) + 弓 (bow / lineage)",
       "parts": [
         {
           "charIndex": 0,
           "glyph": "力",
           "icon": "💪",
           "name": "Power / Effort",
-          "meaning": "power / effort",
+          "meaning": "strength / effort",
           "position": "left"
         },
         {
           "charIndex": 1,
           "glyph": "弓",
           "icon": "🏹",
-          "name": "Bow / Lineage",
+          "name": "Bow",
           "meaning": "bow / lineage",
           "position": "left"
         }
@@ -181,14 +189,14 @@ export const wordPool: PoolWord[] = [
       "icon": "👩",
       "name": "Woman",
       "position": "left",
-      "breakdown": "女 (woman) + 良 (good / fine)",
+      "breakdown": "女 (woman / girl) + 良 (good / young)",
       "parts": [
         {
           "charIndex": 0,
           "glyph": "女",
           "icon": "👩",
           "name": "Woman",
-          "meaning": "woman",
+          "meaning": "woman / girl",
           "position": "left"
         },
         {
@@ -196,7 +204,7 @@ export const wordPool: PoolWord[] = [
           "glyph": "良",
           "icon": "✨",
           "name": "Good",
-          "meaning": "good / fine",
+          "meaning": "good / young",
           "position": "right"
         }
       ]
@@ -219,23 +227,23 @@ export const wordPool: PoolWord[] = [
       "glyph": "忄/心",
       "icon": "❤️",
       "name": "Heart / Mind",
-      "position": "whole",
-      "breakdown": "忄/心 (heart / mind) + 人 (person)",
+      "position": "left",
+      "breakdown": "忄/心 (heart / emotion) + 人 (person / human)",
       "parts": [
         {
           "charIndex": 0,
           "glyph": "忄/心",
           "icon": "❤️",
           "name": "Heart / Mind",
-          "meaning": "heart / mind",
-          "position": "whole"
+          "meaning": "heart / emotion",
+          "position": "left"
         },
         {
           "charIndex": 1,
           "glyph": "人",
           "icon": "🧍",
           "name": "Person",
-          "meaning": "person",
+          "meaning": "person / human",
           "position": "whole"
         }
       ]
@@ -258,8 +266,8 @@ export const wordPool: PoolWord[] = [
       "glyph": "儿",
       "icon": "🧒",
       "name": "Person / Legs",
-      "position": "whole",
-      "breakdown": "儿 (person / legs)",
+      "position": "bottom",
+      "breakdown": "儿 (person / legs) + 生 (life / birth)",
       "parts": [
         {
           "charIndex": 0,
@@ -267,6 +275,14 @@ export const wordPool: PoolWord[] = [
           "icon": "🧒",
           "name": "Person / Legs",
           "meaning": "person / legs",
+          "position": "bottom"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "生",
+          "icon": "🌱",
+          "name": "Life / Birth",
+          "meaning": "life / birth",
           "position": "whole"
         }
       ]
@@ -285,18 +301,26 @@ export const wordPool: PoolWord[] = [
       "He stopped by the bakery to pick up his _____’s favorite pastry."
     ],
     "radical": {
-      "charIndex": 1,
-      "glyph": "女",
-      "icon": "👩",
-      "name": "Woman / Family",
-      "position": "left",
-      "breakdown": "女 (woman / family)",
+      "charIndex": 0,
+      "glyph": "老",
+      "icon": "🈳",
+      "name": "Character",
+      "position": "whole",
+      "breakdown": "老 (ideograph) + 女 (woman / family)",
       "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "老",
+          "icon": "🈳",
+          "name": "Character",
+          "meaning": "ideograph",
+          "position": "whole"
+        },
         {
           "charIndex": 1,
           "glyph": "女",
           "icon": "👩",
-          "name": "Woman / Family",
+          "name": "Woman",
           "meaning": "woman / family",
           "position": "left"
         }
@@ -316,19 +340,27 @@ export const wordPool: PoolWord[] = [
       "Once the flight landed smoothly, everyone could finally _____."
     ],
     "radical": {
-      "charIndex": 1,
-      "glyph": "心",
-      "icon": "❤️",
-      "name": "Heart / Mind",
-      "position": "whole",
-      "breakdown": "心 (heart / mind)",
+      "charIndex": 0,
+      "glyph": "方",
+      "icon": "🧭",
+      "name": "Direction / Square",
+      "position": "left",
+      "breakdown": "方 (direction / method) + 心 (heart / emotion)",
       "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "方",
+          "icon": "🧭",
+          "name": "Direction / Square",
+          "meaning": "direction / method",
+          "position": "left"
+        },
         {
           "charIndex": 1,
           "glyph": "心",
           "icon": "❤️",
           "name": "Heart / Mind",
-          "meaning": "heart / mind",
+          "meaning": "heart / emotion",
           "position": "whole"
         }
       ]
@@ -348,11 +380,45 @@ export const wordPool: PoolWord[] = [
     ],
     "radical": {
       "charIndex": 0,
-      "glyph": "新",
-      "icon": "🔍",
-      "name": "Root Form",
-      "position": "whole",
-      "breakdown": "新 carries the core character meaning"
+      "glyph": "亲",
+      "icon": "🌲",
+      "name": "Hazel / Wood",
+      "position": "left",
+      "breakdown": "亲 (standing wood) + 斤 (axe / newly cut) + 門 (gate / doorway) + 耳 (ear / listen)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "亲",
+          "icon": "🌲",
+          "name": "Hazel / Wood",
+          "meaning": "standing wood",
+          "position": "left"
+        },
+        {
+          "charIndex": 0,
+          "glyph": "斤",
+          "icon": "🪓",
+          "name": "Axe",
+          "meaning": "axe / newly cut",
+          "position": "right"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "門",
+          "icon": "🚪",
+          "name": "Gate",
+          "meaning": "gate / doorway",
+          "position": "top"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "耳",
+          "icon": "👂",
+          "name": "Ear",
+          "meaning": "ear / listen",
+          "position": "bottom"
+        }
+      ]
     }
   },
   {
@@ -368,20 +434,36 @@ export const wordPool: PoolWord[] = [
       "The biography portrayed him as a fearless _____ who never backed down."
     ],
     "radical": {
-      "charIndex": 2,
-      "glyph": "女",
-      "icon": "👩",
-      "name": "Woman / Family",
-      "position": "left",
-      "breakdown": "女 (woman / family)",
+      "charIndex": 0,
+      "glyph": "大",
+      "icon": "📏",
+      "name": "Big / Person",
+      "position": "whole",
+      "breakdown": "大 (big / person) + 丈 (ideograph) + 夫 (husband / man)",
       "parts": [
         {
+          "charIndex": 0,
+          "glyph": "大",
+          "icon": "📏",
+          "name": "Big / Person",
+          "meaning": "big / person",
+          "position": "whole"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "丈",
+          "icon": "🈳",
+          "name": "Character",
+          "meaning": "ideograph",
+          "position": "whole"
+        },
+        {
           "charIndex": 2,
-          "glyph": "女",
-          "icon": "👩",
-          "name": "Woman / Family",
-          "meaning": "woman / family",
-          "position": "left"
+          "glyph": "夫",
+          "icon": "👨",
+          "name": "Husband / Man",
+          "meaning": "husband / man",
+          "position": "whole"
         }
       ]
     }
@@ -399,13 +481,21 @@ export const wordPool: PoolWord[] = [
       "Old folklore warned villagers about a mischievous _____ haunting the woods."
     ],
     "radical": {
-      "charIndex": 1,
-      "glyph": "鬼",
-      "icon": "👹",
-      "name": "Spirit / Demon",
-      "position": "left",
-      "breakdown": "鬼 (spirit / demon)",
+      "charIndex": 0,
+      "glyph": "阝/邑",
+      "icon": "🏘️",
+      "name": "City / Mound",
+      "position": "right",
+      "breakdown": "阝/邑 (town / place) + 鬼 (spirit / demon)",
       "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "阝/邑",
+          "icon": "🏘️",
+          "name": "City / Mound",
+          "meaning": "town / place",
+          "position": "right"
+        },
         {
           "charIndex": 1,
           "glyph": "鬼",
@@ -474,14 +564,14 @@ export const wordPool: PoolWord[] = [
       "icon": "🏃",
       "name": "Run / Move",
       "position": "whole",
-      "breakdown": "走 (run / move)",
+      "breakdown": "走 (run / movement)",
       "parts": [
         {
           "charIndex": 0,
           "glyph": "走",
           "icon": "🏃",
           "name": "Run / Move",
-          "meaning": "run / move",
+          "meaning": "run / movement",
           "position": "whole"
         }
       ]
@@ -505,15 +595,23 @@ export const wordPool: PoolWord[] = [
       "icon": "👄",
       "name": "Mouth",
       "position": "left",
-      "breakdown": "口 (mouth)",
+      "breakdown": "口 (mouth / voice) + 訴 (ideograph)",
       "parts": [
         {
           "charIndex": 0,
           "glyph": "口",
           "icon": "👄",
           "name": "Mouth",
-          "meaning": "mouth",
+          "meaning": "mouth / voice",
           "position": "left"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "訴",
+          "icon": "🈳",
+          "name": "Character",
+          "meaning": "ideograph",
+          "position": "whole"
         }
       ]
     }
@@ -536,7 +634,7 @@ export const wordPool: PoolWord[] = [
       "icon": "☀️",
       "name": "Sun / Time",
       "position": "left",
-      "breakdown": "日 (sun / time) + 竹 (bamboo)",
+      "breakdown": "日 (sun / time) + 竹 (bamboo / craft)",
       "parts": [
         {
           "charIndex": 0,
@@ -551,7 +649,7 @@ export const wordPool: PoolWord[] = [
           "glyph": "竹",
           "icon": "🎋",
           "name": "Bamboo",
-          "meaning": "bamboo",
+          "meaning": "bamboo / craft",
           "position": "top"
         }
       ]
@@ -570,19 +668,27 @@ export const wordPool: PoolWord[] = [
       "She recently started a full-time _____ at a downtown agency."
     ],
     "radical": {
-      "charIndex": 1,
-      "glyph": "亻",
-      "icon": "🧍",
-      "name": "Person",
-      "position": "left",
-      "breakdown": "亻 (person)",
+      "charIndex": 0,
+      "glyph": "工",
+      "icon": "🔧",
+      "name": "Work / Craft",
+      "position": "whole",
+      "breakdown": "工 (work / craft) + 亻/人 (person / human)",
       "parts": [
         {
+          "charIndex": 0,
+          "glyph": "工",
+          "icon": "🔧",
+          "name": "Work / Craft",
+          "meaning": "work / craft",
+          "position": "whole"
+        },
+        {
           "charIndex": 1,
-          "glyph": "亻",
+          "glyph": "亻/人",
           "icon": "🧍",
           "name": "Person",
-          "meaning": "person",
+          "meaning": "person / human",
           "position": "left"
         }
       ]
@@ -601,13 +707,21 @@ export const wordPool: PoolWord[] = [
       "Thousands of applicants compete each year to enter a top _____."
     ],
     "radical": {
-      "charIndex": 1,
-      "glyph": "木",
-      "icon": "🌳",
-      "name": "Wood",
-      "position": "left",
-      "breakdown": "木 (wood / building) + 交 (exchange / learn)",
+      "charIndex": 0,
+      "glyph": "高",
+      "icon": "🏔️",
+      "name": "Tall / High",
+      "position": "whole",
+      "breakdown": "高 (high / tall) + 木 (wood / building) + 交 (exchange / learn)",
       "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "高",
+          "icon": "🏔️",
+          "name": "Tall / High",
+          "meaning": "high / tall",
+          "position": "whole"
+        },
         {
           "charIndex": 1,
           "glyph": "木",
@@ -642,10 +756,28 @@ export const wordPool: PoolWord[] = [
     "radical": {
       "charIndex": 0,
       "glyph": "非",
-      "icon": "🔍",
-      "name": "Root Form",
+      "icon": "✖️",
+      "name": "Not / Wrong",
       "position": "whole",
-      "breakdown": "非 carries the core character meaning"
+      "breakdown": "非 (not / wrong) + 常 (ideograph)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "非",
+          "icon": "✖️",
+          "name": "Not / Wrong",
+          "meaning": "not / wrong",
+          "position": "whole"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "常",
+          "icon": "🈳",
+          "name": "Character",
+          "meaning": "ideograph",
+          "position": "whole"
+        }
+      ]
     }
   },
   {
@@ -666,14 +798,14 @@ export const wordPool: PoolWord[] = [
       "icon": "🏛️",
       "name": "Building",
       "position": "top",
-      "breakdown": "广 (building)",
+      "breakdown": "广 (shelter / hall)",
       "parts": [
         {
           "charIndex": 0,
           "glyph": "广",
           "icon": "🏛️",
           "name": "Building",
-          "meaning": "building",
+          "meaning": "shelter / hall",
           "position": "top"
         }
       ]
@@ -694,10 +826,28 @@ export const wordPool: PoolWord[] = [
     "radical": {
       "charIndex": 0,
       "glyph": "麻",
-      "icon": "🔍",
-      "name": "Root Form",
+      "icon": "🌿",
+      "name": "Hemp",
       "position": "whole",
-      "breakdown": "麻 carries the core character meaning"
+      "breakdown": "麻 (hemp / numb) + 鳥 (bird / avian)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "麻",
+          "icon": "🌿",
+          "name": "Hemp",
+          "meaning": "hemp / numb",
+          "position": "whole"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "鳥",
+          "icon": "🐦",
+          "name": "Bird",
+          "meaning": "bird / avian",
+          "position": "right"
+        }
+      ]
     }
   },
   {
@@ -713,19 +863,27 @@ export const wordPool: PoolWord[] = [
       "She listened with sincere _____ to every word of the story."
     ],
     "radical": {
-      "charIndex": 1,
-      "glyph": "心",
-      "icon": "❤️",
-      "name": "Heart / Mind",
+      "charIndex": 0,
+      "glyph": "用",
+      "icon": "🛠️",
+      "name": "Use",
       "position": "whole",
-      "breakdown": "心 (heart / mind)",
+      "breakdown": "用 (use / function) + 心 (heart / emotion)",
       "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "用",
+          "icon": "🛠️",
+          "name": "Use",
+          "meaning": "use / function",
+          "position": "whole"
+        },
         {
           "charIndex": 1,
           "glyph": "心",
           "icon": "❤️",
           "name": "Heart / Mind",
-          "meaning": "heart / mind",
+          "meaning": "heart / emotion",
           "position": "whole"
         }
       ]
@@ -745,11 +903,29 @@ export const wordPool: PoolWord[] = [
     ],
     "radical": {
       "charIndex": 0,
-      "glyph": "天",
-      "icon": "🔍",
-      "name": "Root Form",
+      "glyph": "大",
+      "icon": "📏",
+      "name": "Big / Person",
       "position": "whole",
-      "breakdown": "天 carries the core character meaning"
+      "breakdown": "大 (big / person) + 井 (well / shaft)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "大",
+          "icon": "📏",
+          "name": "Big / Person",
+          "meaning": "big / person",
+          "position": "whole"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "井",
+          "icon": "🕳️",
+          "name": "Well",
+          "meaning": "well / shaft",
+          "position": "whole"
+        }
+      ]
     }
   },
   {
@@ -766,19 +942,27 @@ export const wordPool: PoolWord[] = [
     ],
     "radical": {
       "charIndex": 0,
-      "glyph": "忄",
+      "glyph": "忄/心",
       "icon": "❤️",
       "name": "Heart / Mind",
       "position": "left",
-      "breakdown": "忄 (heart / mind)",
+      "breakdown": "忄/心 (heart / emotion) + 戈 (weapon / self)",
       "parts": [
         {
           "charIndex": 0,
-          "glyph": "忄",
+          "glyph": "忄/心",
           "icon": "❤️",
           "name": "Heart / Mind",
-          "meaning": "heart / mind",
+          "meaning": "heart / emotion",
           "position": "left"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "戈",
+          "icon": "⚔️",
+          "name": "Halberd / Self",
+          "meaning": "weapon / self",
+          "position": "right"
         }
       ]
     }
@@ -797,18 +981,18 @@ export const wordPool: PoolWord[] = [
     ],
     "radical": {
       "charIndex": 0,
-      "glyph": "氵",
+      "glyph": "氵/水",
       "icon": "💧",
       "name": "Water",
       "position": "left",
-      "breakdown": "氵 (water) + 木 (wood / tree)",
+      "breakdown": "氵/水 (water / liquid) + 木 (wood / tree)",
       "parts": [
         {
           "charIndex": 0,
-          "glyph": "氵",
+          "glyph": "氵/水",
           "icon": "💧",
           "name": "Water",
-          "meaning": "water",
+          "meaning": "water / liquid",
           "position": "left"
         },
         {
@@ -835,20 +1019,28 @@ export const wordPool: PoolWord[] = [
       "Adding all the invoices together gave them the exact _____."
     ],
     "radical": {
-      "charIndex": 1,
-      "glyph": "亻/人",
-      "icon": "🧍",
-      "name": "Person",
-      "position": "whole",
-      "breakdown": "亻/人 (person)",
+      "charIndex": 0,
+      "glyph": "阝/邑",
+      "icon": "🏘️",
+      "name": "City / Mound",
+      "position": "right",
+      "breakdown": "阝/邑 (town / place) + 亻/人 (person / human)",
       "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "阝/邑",
+          "icon": "🏘️",
+          "name": "City / Mound",
+          "meaning": "town / place",
+          "position": "right"
+        },
         {
           "charIndex": 1,
           "glyph": "亻/人",
           "icon": "🧍",
           "name": "Person",
-          "meaning": "person",
-          "position": "whole"
+          "meaning": "person / human",
+          "position": "left"
         }
       ]
     }
@@ -867,26 +1059,26 @@ export const wordPool: PoolWord[] = [
     ],
     "radical": {
       "charIndex": 0,
-      "glyph": "灬",
+      "glyph": "灬/火",
       "icon": "🔥",
       "name": "Fire",
-      "position": "whole",
-      "breakdown": "灬 (fire) + 口 (mouth)",
+      "position": "left",
+      "breakdown": "灬/火 (fire / heat) + 口 (mouth / voice)",
       "parts": [
         {
           "charIndex": 0,
-          "glyph": "灬",
+          "glyph": "灬/火",
           "icon": "🔥",
           "name": "Fire",
-          "meaning": "fire",
-          "position": "whole"
+          "meaning": "fire / heat",
+          "position": "left"
         },
         {
           "charIndex": 1,
           "glyph": "口",
           "icon": "👄",
           "name": "Mouth",
-          "meaning": "mouth",
+          "meaning": "mouth / voice",
           "position": "left"
         }
       ]
@@ -905,13 +1097,29 @@ export const wordPool: PoolWord[] = [
       "Years later, the documentary uncovered the case’s _____."
     ],
     "radical": {
-      "charIndex": 2,
-      "glyph": "目",
-      "icon": "👁️",
-      "name": "Eye / Sight",
+      "charIndex": 0,
+      "glyph": "真",
+      "icon": "🈳",
+      "name": "Character",
       "position": "whole",
-      "breakdown": "目 (eye / sight)",
+      "breakdown": "真 (ideograph) + 面 (face / surface) + 目 (eye / sight)",
       "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "真",
+          "icon": "🈳",
+          "name": "Character",
+          "meaning": "ideograph",
+          "position": "whole"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "面",
+          "icon": "👤",
+          "name": "Face / Surface",
+          "meaning": "face / surface",
+          "position": "whole"
+        },
         {
           "charIndex": 2,
           "glyph": "目",
@@ -939,17 +1147,25 @@ export const wordPool: PoolWord[] = [
       "charIndex": 0,
       "glyph": "辶",
       "icon": "🛤️",
-      "name": "Path / Movement",
+      "name": "Path / Walk",
       "position": "left",
-      "breakdown": "辶 (path / movement)",
+      "breakdown": "辶 (path / movement) + 惑 (ideograph)",
       "parts": [
         {
           "charIndex": 0,
           "glyph": "辶",
           "icon": "🛤️",
-          "name": "Path / Movement",
+          "name": "Path / Walk",
           "meaning": "path / movement",
           "position": "left"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "惑",
+          "icon": "🈳",
+          "name": "Character",
+          "meaning": "ideograph",
+          "position": "whole"
         }
       ]
     }
@@ -969,10 +1185,28 @@ export const wordPool: PoolWord[] = [
     "radical": {
       "charIndex": 0,
       "glyph": "階",
-      "icon": "🔍",
-      "name": "Root Form",
+      "icon": "🈳",
+      "name": "Character",
       "position": "whole",
-      "breakdown": "階 carries the core character meaning"
+      "breakdown": "階 (ideograph) + 段 (step / stage)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "階",
+          "icon": "🈳",
+          "name": "Character",
+          "meaning": "ideograph",
+          "position": "whole"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "段",
+          "icon": "🪜",
+          "name": "Step / Stage",
+          "meaning": "step / stage",
+          "position": "whole"
+        }
+      ]
     }
   },
   {
@@ -989,26 +1223,26 @@ export const wordPool: PoolWord[] = [
     ],
     "radical": {
       "charIndex": 0,
-      "glyph": "刀",
+      "glyph": "刂/刀",
       "icon": "⚔️",
       "name": "Blade / Cut",
-      "position": "left",
-      "breakdown": "刀 (blade / cut) + 手 (hand)",
+      "position": "right",
+      "breakdown": "刂/刀 (blade / cut) + 手 (hand / action)",
       "parts": [
         {
           "charIndex": 0,
-          "glyph": "刀",
+          "glyph": "刂/刀",
           "icon": "⚔️",
           "name": "Blade / Cut",
           "meaning": "blade / cut",
-          "position": "left"
+          "position": "right"
         },
         {
           "charIndex": 1,
           "glyph": "手",
           "icon": "✋",
           "name": "Hand",
-          "meaning": "hand",
+          "meaning": "hand / action",
           "position": "whole"
         }
       ]
@@ -1032,7 +1266,7 @@ export const wordPool: PoolWord[] = [
       "icon": "👁️",
       "name": "Eye / Sight",
       "position": "left",
-      "breakdown": "目 (eye / sight) + 疒 (sickness)",
+      "breakdown": "目 (eye / sight) + 疒 (illness / care)",
       "parts": [
         {
           "charIndex": 0,
@@ -1047,7 +1281,7 @@ export const wordPool: PoolWord[] = [
           "glyph": "疒",
           "icon": "🏥",
           "name": "Sickness",
-          "meaning": "sickness",
+          "meaning": "illness / care",
           "position": "top"
         }
       ]
@@ -1069,17 +1303,25 @@ export const wordPool: PoolWord[] = [
       "charIndex": 0,
       "glyph": "辶",
       "icon": "🛤️",
-      "name": "Path / Movement",
+      "name": "Path / Walk",
       "position": "left",
-      "breakdown": "辶 (path / movement)",
+      "breakdown": "辶 (path / movement) + 慮 (ideograph)",
       "parts": [
         {
           "charIndex": 0,
           "glyph": "辶",
           "icon": "🛤️",
-          "name": "Path / Movement",
+          "name": "Path / Walk",
           "meaning": "path / movement",
           "position": "left"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "慮",
+          "icon": "🈳",
+          "name": "Character",
+          "meaning": "ideograph",
+          "position": "whole"
         }
       ]
     }
@@ -1098,19 +1340,27 @@ export const wordPool: PoolWord[] = [
     ],
     "radical": {
       "charIndex": 0,
-      "glyph": "灬",
+      "glyph": "灬/火",
       "icon": "🔥",
       "name": "Fire",
-      "position": "whole",
-      "breakdown": "灬 (fire)",
+      "position": "left",
+      "breakdown": "灬/火 (fire / heat) + 王 (jade / royal)",
       "parts": [
         {
           "charIndex": 0,
-          "glyph": "灬",
+          "glyph": "灬/火",
           "icon": "🔥",
           "name": "Fire",
-          "meaning": "fire",
-          "position": "whole"
+          "meaning": "fire / heat",
+          "position": "left"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "王",
+          "icon": "👑",
+          "name": "Jade / King",
+          "meaning": "jade / royal",
+          "position": "left"
         }
       ]
     }
@@ -1132,15 +1382,23 @@ export const wordPool: PoolWord[] = [
       "glyph": "亻/人",
       "icon": "🧍",
       "name": "Person",
-      "position": "whole",
-      "breakdown": "亻/人 (person)",
+      "position": "left",
+      "breakdown": "亻/人 (person / human) + 同 (ideograph)",
       "parts": [
         {
           "charIndex": 0,
           "glyph": "亻/人",
           "icon": "🧍",
           "name": "Person",
-          "meaning": "person",
+          "meaning": "person / human",
+          "position": "left"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "同",
+          "icon": "🈳",
+          "name": "Character",
+          "meaning": "ideograph",
           "position": "whole"
         }
       ]
@@ -1164,15 +1422,23 @@ export const wordPool: PoolWord[] = [
       "icon": "🌬️",
       "name": "Wind",
       "position": "whole",
-      "breakdown": "風 (wind)",
+      "breakdown": "風 (wind / air) + 阝/邑 (town / place)",
       "parts": [
         {
           "charIndex": 0,
           "glyph": "風",
           "icon": "🌬️",
           "name": "Wind",
-          "meaning": "wind",
+          "meaning": "wind / air",
           "position": "whole"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "阝/邑",
+          "icon": "🏘️",
+          "name": "City / Mound",
+          "meaning": "town / place",
+          "position": "right"
         }
       ]
     }
@@ -1195,15 +1461,23 @@ export const wordPool: PoolWord[] = [
       "icon": "🧍",
       "name": "Person",
       "position": "whole",
-      "breakdown": "人 (person)",
+      "breakdown": "人 (person / human) + 彡 (pattern / form)",
       "parts": [
         {
           "charIndex": 0,
           "glyph": "人",
           "icon": "🧍",
           "name": "Person",
-          "meaning": "person",
+          "meaning": "person / human",
           "position": "whole"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "彡",
+          "icon": "🎨",
+          "name": "Brush / Shape",
+          "meaning": "pattern / form",
+          "position": "right"
         }
       ]
     }
@@ -1221,13 +1495,21 @@ export const wordPool: PoolWord[] = [
       "A jagged branch tore right through the outer layer of _____."
     ],
     "radical": {
-      "charIndex": 1,
-      "glyph": "月",
-      "icon": "🌙",
-      "name": "Moon / Body",
-      "position": "left",
-      "breakdown": "月 (moon / body)",
+      "charIndex": 0,
+      "glyph": "皮",
+      "icon": "🧤",
+      "name": "Skin",
+      "position": "whole",
+      "breakdown": "皮 (skin / surface) + 月 (moon / body)",
       "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "皮",
+          "icon": "🧤",
+          "name": "Skin",
+          "meaning": "skin / surface",
+          "position": "whole"
+        },
         {
           "charIndex": 1,
           "glyph": "月",
@@ -1254,10 +1536,28 @@ export const wordPool: PoolWord[] = [
     "radical": {
       "charIndex": 0,
       "glyph": "是",
-      "icon": "🔍",
-      "name": "Root Form",
+      "icon": "✔️",
+      "name": "Right / True",
       "position": "whole",
-      "breakdown": "是 carries the core character meaning"
+      "breakdown": "是 (right / true) + 非 (not / wrong)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "是",
+          "icon": "✔️",
+          "name": "Right / True",
+          "meaning": "right / true",
+          "position": "whole"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "非",
+          "icon": "✖️",
+          "name": "Not / Wrong",
+          "meaning": "not / wrong",
+          "position": "whole"
+        }
+      ]
     }
   },
   {
@@ -1276,16 +1576,24 @@ export const wordPool: PoolWord[] = [
       "charIndex": 0,
       "glyph": "糸",
       "icon": "🧵",
-      "name": "Thread / Tie",
+      "name": "Thread",
       "position": "left",
-      "breakdown": "糸 (thread / tie)",
+      "breakdown": "糸 (thread / tie) + 王 (jade / royal)",
       "parts": [
         {
           "charIndex": 0,
           "glyph": "糸",
           "icon": "🧵",
-          "name": "Thread / Tie",
+          "name": "Thread",
           "meaning": "thread / tie",
+          "position": "left"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "王",
+          "icon": "👑",
+          "name": "Jade / King",
+          "meaning": "jade / royal",
           "position": "left"
         }
       ]
@@ -1309,14 +1617,22 @@ export const wordPool: PoolWord[] = [
       "icon": "❤️",
       "name": "Heart / Mind",
       "position": "whole",
-      "breakdown": "心 (heart / mind)",
+      "breakdown": "心 (heart / emotion) + 中 (middle / center)",
       "parts": [
         {
           "charIndex": 0,
           "glyph": "心",
           "icon": "❤️",
           "name": "Heart / Mind",
-          "meaning": "heart / mind",
+          "meaning": "heart / emotion",
+          "position": "whole"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "中",
+          "icon": "🎯",
+          "name": "Center",
+          "meaning": "middle / center",
           "position": "whole"
         }
       ]
@@ -1337,10 +1653,36 @@ export const wordPool: PoolWord[] = [
     "radical": {
       "charIndex": 0,
       "glyph": "八",
-      "icon": "🔍",
-      "name": "Root Form",
+      "icon": "8️⃣",
+      "name": "Eight / Divide",
       "position": "whole",
-      "breakdown": "八 carries the core character meaning"
+      "breakdown": "八 (eight / divide) + 白 (white / pure) + 屋 (house / shop)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "八",
+          "icon": "8️⃣",
+          "name": "Eight / Divide",
+          "meaning": "eight / divide",
+          "position": "whole"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "白",
+          "icon": "⬜",
+          "name": "White / Clear",
+          "meaning": "white / pure",
+          "position": "left"
+        },
+        {
+          "charIndex": 2,
+          "glyph": "屋",
+          "icon": "🏠",
+          "name": "Roof / Shop",
+          "meaning": "house / shop",
+          "position": "whole"
+        }
+      ]
     }
   },
   {
@@ -1361,14 +1703,14 @@ export const wordPool: PoolWord[] = [
       "icon": "🧍",
       "name": "Person",
       "position": "whole",
-      "breakdown": "人 (person) + 門 (gate / door)",
+      "breakdown": "人 (person / human) + 門 (gate / door)",
       "parts": [
         {
           "charIndex": 0,
           "glyph": "人",
           "icon": "🧍",
           "name": "Person",
-          "meaning": "person",
+          "meaning": "person / human",
           "position": "whole"
         },
         {
@@ -1395,20 +1737,36 @@ export const wordPool: PoolWord[] = [
       "After hearing the applause, he beamed with _____ satisfaction."
     ],
     "radical": {
-      "charIndex": 1,
-      "glyph": "忄/心",
-      "icon": "❤️",
-      "name": "Heart / Mind",
-      "position": "whole",
-      "breakdown": "忄/心 (heart / mind)",
+      "charIndex": 0,
+      "glyph": "彳",
+      "icon": "🚶",
+      "name": "Step",
+      "position": "left",
+      "breakdown": "彳 (walk / step) + 音 (sound / voice) + 心 (heart / intent)",
       "parts": [
         {
+          "charIndex": 0,
+          "glyph": "彳",
+          "icon": "🚶",
+          "name": "Step",
+          "meaning": "walk / step",
+          "position": "left"
+        },
+        {
           "charIndex": 1,
-          "glyph": "忄/心",
+          "glyph": "音",
+          "icon": "🔊",
+          "name": "Sound",
+          "meaning": "sound / voice",
+          "position": "top"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "心",
           "icon": "❤️",
-          "name": "Heart / Mind",
-          "meaning": "heart / mind",
-          "position": "whole"
+          "name": "Heart",
+          "meaning": "heart / intent",
+          "position": "bottom"
         }
       ]
     }
@@ -1429,17 +1787,25 @@ export const wordPool: PoolWord[] = [
       "charIndex": 0,
       "glyph": "糸",
       "icon": "🧵",
-      "name": "Thread / Tie",
+      "name": "Thread",
       "position": "left",
-      "breakdown": "糸 (thread / tie)",
+      "breakdown": "糸 (thread / tie) + 束 (bind / bundle)",
       "parts": [
         {
           "charIndex": 0,
           "glyph": "糸",
           "icon": "🧵",
-          "name": "Thread / Tie",
+          "name": "Thread",
           "meaning": "thread / tie",
           "position": "left"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "束",
+          "icon": "🪢",
+          "name": "Bundle",
+          "meaning": "bind / bundle",
+          "position": "whole"
         }
       ]
     }
@@ -1460,17 +1826,25 @@ export const wordPool: PoolWord[] = [
       "charIndex": 0,
       "glyph": "宀",
       "icon": "🏠",
-      "name": "Roof / House",
+      "name": "Roof / Home",
       "position": "top",
-      "breakdown": "宀 (roof / house)",
+      "breakdown": "宀 (roof / house) + 内 (inside / inner)",
       "parts": [
         {
           "charIndex": 0,
           "glyph": "宀",
           "icon": "🏠",
-          "name": "Roof / House",
+          "name": "Roof / Home",
           "meaning": "roof / house",
           "position": "top"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "内",
+          "icon": "📥",
+          "name": "Inside",
+          "meaning": "inside / inner",
+          "position": "whole"
         }
       ]
     }
@@ -1489,27 +1863,35 @@ export const wordPool: PoolWord[] = [
     ],
     "radical": {
       "charIndex": 0,
-      "glyph": "氵",
+      "glyph": "氵/水",
       "icon": "💧",
       "name": "Water",
       "position": "left",
-      "breakdown": "氵 (water) + 忄/心 (heart / mind)",
+      "breakdown": "氵/水 (water / liquid) + 音 (sound / voice) + 心 (heart / intent)",
       "parts": [
         {
           "charIndex": 0,
-          "glyph": "氵",
+          "glyph": "氵/水",
           "icon": "💧",
           "name": "Water",
-          "meaning": "water",
+          "meaning": "water / liquid",
           "position": "left"
         },
         {
           "charIndex": 1,
-          "glyph": "忄/心",
+          "glyph": "音",
+          "icon": "🔊",
+          "name": "Sound",
+          "meaning": "sound / voice",
+          "position": "top"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "心",
           "icon": "❤️",
-          "name": "Heart / Mind",
-          "meaning": "heart / mind",
-          "position": "whole"
+          "name": "Heart",
+          "meaning": "heart / intent",
+          "position": "bottom"
         }
       ]
     }
@@ -1532,14 +1914,14 @@ export const wordPool: PoolWord[] = [
       "icon": "🏃",
       "name": "Run / Move",
       "position": "left",
-      "breakdown": "走 (run / move) + 口 (mouth)",
+      "breakdown": "走 (run / movement) + 口 (mouth / voice)",
       "parts": [
         {
           "charIndex": 0,
           "glyph": "走",
           "icon": "🏃",
           "name": "Run / Move",
-          "meaning": "run / move",
+          "meaning": "run / movement",
           "position": "left"
         },
         {
@@ -1547,7 +1929,7 @@ export const wordPool: PoolWord[] = [
           "glyph": "口",
           "icon": "👄",
           "name": "Mouth",
-          "meaning": "mouth",
+          "meaning": "mouth / voice",
           "position": "left"
         }
       ]
@@ -1571,7 +1953,7 @@ export const wordPool: PoolWord[] = [
       "icon": "🌳",
       "name": "Wood / Tree",
       "position": "left",
-      "breakdown": "木 (wood / tree) + 女 (woman / mother) + 子 (child)",
+      "breakdown": "木 (wood / tree) + 女 (mother / woman) + 子 (child / fondness)",
       "parts": [
         {
           "charIndex": 0,
@@ -1586,7 +1968,7 @@ export const wordPool: PoolWord[] = [
           "glyph": "女",
           "icon": "👩",
           "name": "Woman",
-          "meaning": "woman / mother",
+          "meaning": "mother / woman",
           "position": "left"
         },
         {
@@ -1594,7 +1976,7 @@ export const wordPool: PoolWord[] = [
           "glyph": "子",
           "icon": "👶",
           "name": "Child",
-          "meaning": "child",
+          "meaning": "child / fondness",
           "position": "right"
         }
       ]
@@ -1616,17 +1998,25 @@ export const wordPool: PoolWord[] = [
       "charIndex": 0,
       "glyph": "糸",
       "icon": "🧵",
-      "name": "Thread / Tie",
+      "name": "Thread",
       "position": "left",
-      "breakdown": "糸 (thread / tie)",
+      "breakdown": "糸 (thread / tie) + 構 (ideograph)",
       "parts": [
         {
           "charIndex": 0,
           "glyph": "糸",
           "icon": "🧵",
-          "name": "Thread / Tie",
+          "name": "Thread",
           "meaning": "thread / tie",
           "position": "left"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "構",
+          "icon": "🈳",
+          "name": "Character",
+          "meaning": "ideograph",
+          "position": "whole"
         }
       ]
     }
@@ -1645,11 +2035,29 @@ export const wordPool: PoolWord[] = [
     ],
     "radical": {
       "charIndex": 0,
-      "glyph": "世",
-      "icon": "🔍",
-      "name": "Root Form",
+      "glyph": "一",
+      "icon": "1️⃣",
+      "name": "One / Horizon",
       "position": "whole",
-      "breakdown": "世 carries the core character meaning"
+      "breakdown": "一 (one / unity) + 田 (field / land)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "一",
+          "icon": "1️⃣",
+          "name": "One / Horizon",
+          "meaning": "one / unity",
+          "position": "whole"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "田",
+          "icon": "🌾",
+          "name": "Field",
+          "meaning": "field / land",
+          "position": "top"
+        }
+      ]
     }
   },
   {
@@ -1670,14 +2078,14 @@ export const wordPool: PoolWord[] = [
       "icon": "👶",
       "name": "Child",
       "position": "left",
-      "breakdown": "子 (child) + 木 (wood / building) + 交 (exchange / learn)",
+      "breakdown": "子 (child / offspring) + 木 (wood / building) + 交 (exchange / learn)",
       "parts": [
         {
           "charIndex": 0,
           "glyph": "子",
           "icon": "👶",
           "name": "Child",
-          "meaning": "child",
+          "meaning": "child / offspring",
           "position": "left"
         },
         {
@@ -1717,14 +2125,14 @@ export const wordPool: PoolWord[] = [
       "icon": "🌧️",
       "name": "Weather / Sky",
       "position": "top",
-      "breakdown": "雨 (weather / sky) + 言 (words / speech) + 舌 (tongue / speak)",
+      "breakdown": "雨 (rain / weather) + 言 (words / speech) + 舌 (tongue / speak)",
       "parts": [
         {
           "charIndex": 0,
           "glyph": "雨",
           "icon": "🌧️",
           "name": "Weather / Sky",
-          "meaning": "weather / sky",
+          "meaning": "rain / weather",
           "position": "top"
         },
         {
@@ -1800,10 +2208,28 @@ export const wordPool: PoolWord[] = [
     "radical": {
       "charIndex": 0,
       "glyph": "文",
-      "icon": "🔍",
-      "name": "Root Form",
+      "icon": "📜",
+      "name": "Writing / Culture",
       "position": "whole",
-      "breakdown": "文 carries the core character meaning"
+      "breakdown": "文 (writing / script) + 匕 (change / turn)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "文",
+          "icon": "📜",
+          "name": "Writing / Culture",
+          "meaning": "writing / script",
+          "position": "whole"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "匕",
+          "icon": "🥄",
+          "name": "Spoon / Change",
+          "meaning": "change / turn",
+          "position": "right"
+        }
+      ]
     }
   },
   {
@@ -1822,17 +2248,25 @@ export const wordPool: PoolWord[] = [
       "charIndex": 0,
       "glyph": "糸",
       "icon": "🧵",
-      "name": "Thread / Tie",
+      "name": "Thread",
       "position": "left",
-      "breakdown": "糸 (thread / tie)",
+      "breakdown": "糸 (thread / tie) + 済 (ideograph)",
       "parts": [
         {
           "charIndex": 0,
           "glyph": "糸",
           "icon": "🧵",
-          "name": "Thread / Tie",
+          "name": "Thread",
           "meaning": "thread / tie",
           "position": "left"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "済",
+          "icon": "🈳",
+          "name": "Character",
+          "meaning": "ideograph",
+          "position": "whole"
         }
       ]
     }
@@ -1855,14 +2289,14 @@ export const wordPool: PoolWord[] = [
       "icon": "⛩️",
       "name": "Sacred / Ritual",
       "position": "left",
-      "breakdown": "礻/示 (sacred / ritual) + 亻/人 (person)",
+      "breakdown": "礻/示 (altar / ritual) + 亻/人 (person / human)",
       "parts": [
         {
           "charIndex": 0,
           "glyph": "礻/示",
           "icon": "⛩️",
           "name": "Sacred / Ritual",
-          "meaning": "sacred / ritual",
+          "meaning": "altar / ritual",
           "position": "left"
         },
         {
@@ -1870,8 +2304,8 @@ export const wordPool: PoolWord[] = [
           "glyph": "亻/人",
           "icon": "🧍",
           "name": "Person",
-          "meaning": "person",
-          "position": "whole"
+          "meaning": "person / human",
+          "position": "left"
         }
       ]
     }
@@ -1889,19 +2323,27 @@ export const wordPool: PoolWord[] = [
       "Careful experiments and peer review form the backbone of _____."
     ],
     "radical": {
-      "charIndex": 1,
-      "glyph": "子",
-      "icon": "👶",
-      "name": "Child",
+      "charIndex": 0,
+      "glyph": "禾",
+      "icon": "🌱",
+      "name": "Grain Stalk",
       "position": "left",
-      "breakdown": "子 (child)",
+      "breakdown": "禾 (grain / harvest) + 子 (child / offspring)",
       "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "禾",
+          "icon": "🌱",
+          "name": "Grain Stalk",
+          "meaning": "grain / harvest",
+          "position": "left"
+        },
         {
           "charIndex": 1,
           "glyph": "子",
           "icon": "👶",
           "name": "Child",
-          "meaning": "child",
+          "meaning": "child / offspring",
           "position": "left"
         }
       ]
@@ -1922,10 +2364,28 @@ export const wordPool: PoolWord[] = [
     "radical": {
       "charIndex": 0,
       "glyph": "歴",
-      "icon": "🔍",
-      "name": "Root Form",
+      "icon": "📜",
+      "name": "History",
       "position": "whole",
-      "breakdown": "歴 carries the core character meaning"
+      "breakdown": "歴 (pass / history) + 史 (scribe / history)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "歴",
+          "icon": "📜",
+          "name": "History",
+          "meaning": "pass / history",
+          "position": "whole"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "史",
+          "icon": "📖",
+          "name": "Chronicler",
+          "meaning": "scribe / history",
+          "position": "whole"
+        }
+      ]
     }
   },
   {
@@ -1941,13 +2401,21 @@ export const wordPool: PoolWord[] = [
       "The quartet tuned their instruments before playing _____."
     ],
     "radical": {
-      "charIndex": 1,
-      "glyph": "木",
-      "icon": "🌳",
-      "name": "Wood / Tree",
-      "position": "left",
-      "breakdown": "木 (wood / tree)",
+      "charIndex": 0,
+      "glyph": "音",
+      "icon": "🎵",
+      "name": "Sound",
+      "position": "whole",
+      "breakdown": "音 (sound / music) + 木 (wood / tree)",
       "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "音",
+          "icon": "🎵",
+          "name": "Sound",
+          "meaning": "sound / music",
+          "position": "whole"
+        },
         {
           "charIndex": 1,
           "glyph": "木",
@@ -1973,11 +2441,29 @@ export const wordPool: PoolWord[] = [
     ],
     "radical": {
       "charIndex": 0,
-      "glyph": "旅",
-      "icon": "🔍",
-      "name": "Root Form",
-      "position": "whole",
-      "breakdown": "旅 carries the core character meaning"
+      "glyph": "方",
+      "icon": "🧭",
+      "name": "Direction / Square",
+      "position": "left",
+      "breakdown": "方 (direction / method) + 彳 (walk / step)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "方",
+          "icon": "🧭",
+          "name": "Direction / Square",
+          "meaning": "direction / method",
+          "position": "left"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "彳",
+          "icon": "🚶",
+          "name": "Step",
+          "meaning": "walk / step",
+          "position": "left"
+        }
+      ]
     }
   },
   {
@@ -1996,15 +2482,15 @@ export const wordPool: PoolWord[] = [
       "charIndex": 0,
       "glyph": "辶",
       "icon": "🛤️",
-      "name": "Path / Movement",
+      "name": "Path / Walk",
       "position": "left",
-      "breakdown": "辶 (path / movement) + 力 (power / effort)",
+      "breakdown": "辶 (path / movement) + 力 (strength / effort)",
       "parts": [
         {
           "charIndex": 0,
           "glyph": "辶",
           "icon": "🛤️",
-          "name": "Path / Movement",
+          "name": "Path / Walk",
           "meaning": "path / movement",
           "position": "left"
         },
@@ -2013,7 +2499,7 @@ export const wordPool: PoolWord[] = [
           "glyph": "力",
           "icon": "💪",
           "name": "Power / Effort",
-          "meaning": "power / effort",
+          "meaning": "strength / effort",
           "position": "left"
         }
       ]
@@ -2037,15 +2523,23 @@ export const wordPool: PoolWord[] = [
       "icon": "🏥",
       "name": "Sickness",
       "position": "top",
-      "breakdown": "疒 (sickness)",
+      "breakdown": "疒 (illness / care) + 院 (mound / courtyard)",
       "parts": [
         {
           "charIndex": 0,
           "glyph": "疒",
           "icon": "🏥",
           "name": "Sickness",
-          "meaning": "sickness",
+          "meaning": "illness / care",
           "position": "top"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "院",
+          "icon": "🏛️",
+          "name": "Institution / Hall",
+          "meaning": "mound / courtyard",
+          "position": "whole"
         }
       ]
     }
@@ -2064,19 +2558,27 @@ export const wordPool: PoolWord[] = [
     ],
     "radical": {
       "charIndex": 0,
-      "glyph": "言",
+      "glyph": "讠/言",
       "icon": "💬",
       "name": "Speech",
       "position": "left",
-      "breakdown": "言 (speech)",
+      "breakdown": "讠/言 (speech / words) + 察 (observe / inspect)",
       "parts": [
         {
           "charIndex": 0,
-          "glyph": "言",
+          "glyph": "讠/言",
           "icon": "💬",
           "name": "Speech",
-          "meaning": "speech",
+          "meaning": "speech / words",
           "position": "left"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "察",
+          "icon": "🔍",
+          "name": "Inspect",
+          "meaning": "observe / inspect",
+          "position": "whole"
         }
       ]
     }
@@ -2095,18 +2597,26 @@ export const wordPool: PoolWord[] = [
     ],
     "radical": {
       "charIndex": 0,
-      "glyph": "钅",
+      "glyph": "钅/金",
       "icon": "🪙",
-      "name": "Metal",
+      "name": "Metal / Gold",
       "position": "left",
-      "breakdown": "钅 (metal)",
+      "breakdown": "钅/金 (metal / coin) + 彳 (walk / step)",
       "parts": [
         {
           "charIndex": 0,
-          "glyph": "钅",
+          "glyph": "钅/金",
           "icon": "🪙",
-          "name": "Metal",
-          "meaning": "metal",
+          "name": "Metal / Gold",
+          "meaning": "metal / coin",
+          "position": "left"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "彳",
+          "icon": "🚶",
+          "name": "Step",
+          "meaning": "walk / step",
           "position": "left"
         }
       ]
@@ -2126,11 +2636,29 @@ export const wordPool: PoolWord[] = [
     ],
     "radical": {
       "charIndex": 0,
-      "glyph": "平",
-      "icon": "🔍",
-      "name": "Root Form",
+      "glyph": "干",
+      "icon": "⚖️",
+      "name": "Dry / Even",
       "position": "whole",
-      "breakdown": "平 carries the core character meaning"
+      "breakdown": "干 (even / shield) + 禾 (grain / peace)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "干",
+          "icon": "⚖️",
+          "name": "Dry / Even",
+          "meaning": "even / shield",
+          "position": "whole"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "禾",
+          "icon": "🌾",
+          "name": "Grain",
+          "meaning": "grain / peace",
+          "position": "left"
+        }
+      ]
     }
   },
   {
@@ -2146,20 +2674,28 @@ export const wordPool: PoolWord[] = [
       "Spending weekends in the woods helps you reconnect with _____."
     ],
     "radical": {
-      "charIndex": 1,
-      "glyph": "灬",
-      "icon": "🔥",
-      "name": "Fire",
+      "charIndex": 0,
+      "glyph": "自",
+      "icon": "🪞",
+      "name": "Self / Origin",
       "position": "whole",
-      "breakdown": "灬 (fire)",
+      "breakdown": "自 (self / natural) + 灬/火 (fire / heat)",
       "parts": [
         {
+          "charIndex": 0,
+          "glyph": "自",
+          "icon": "🪞",
+          "name": "Self / Origin",
+          "meaning": "self / natural",
+          "position": "whole"
+        },
+        {
           "charIndex": 1,
-          "glyph": "灬",
+          "glyph": "灬/火",
           "icon": "🔥",
           "name": "Fire",
-          "meaning": "fire",
-          "position": "whole"
+          "meaning": "fire / heat",
+          "position": "left"
         }
       ]
     }
@@ -2181,16 +2717,24 @@ export const wordPool: PoolWord[] = [
       "glyph": "忄/心",
       "icon": "❤️",
       "name": "Heart / Mind",
-      "position": "whole",
-      "breakdown": "忄/心 (heart / mind)",
+      "position": "left",
+      "breakdown": "忄/心 (heart / emotion) + 广 (shelter / hall)",
       "parts": [
         {
           "charIndex": 0,
           "glyph": "忄/心",
           "icon": "❤️",
           "name": "Heart / Mind",
-          "meaning": "heart / mind",
-          "position": "whole"
+          "meaning": "heart / emotion",
+          "position": "left"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "广",
+          "icon": "🏛️",
+          "name": "Building",
+          "meaning": "shelter / hall",
+          "position": "top"
         }
       ]
     }
@@ -2208,19 +2752,27 @@ export const wordPool: PoolWord[] = [
       "Months of late nights finally paid off with the launch’s _____."
     ],
     "radical": {
-      "charIndex": 1,
-      "glyph": "力",
-      "icon": "💪",
-      "name": "Power / Effort",
-      "position": "left",
-      "breakdown": "力 (power / effort)",
+      "charIndex": 0,
+      "glyph": "戈",
+      "icon": "⚔️",
+      "name": "Halberd / Self",
+      "position": "right",
+      "breakdown": "戈 (weapon / self) + 力 (strength / effort)",
       "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "戈",
+          "icon": "⚔️",
+          "name": "Halberd / Self",
+          "meaning": "weapon / self",
+          "position": "right"
+        },
         {
           "charIndex": 1,
           "glyph": "力",
           "icon": "💪",
           "name": "Power / Effort",
-          "meaning": "power / effort",
+          "meaning": "strength / effort",
           "position": "left"
         }
       ]
@@ -2244,15 +2796,23 @@ export const wordPool: PoolWord[] = [
       "icon": "🎋",
       "name": "Bamboo",
       "position": "top",
-      "breakdown": "竹 (bamboo)",
+      "breakdown": "竹 (bamboo / craft) + 単 (ideograph)",
       "parts": [
         {
           "charIndex": 0,
           "glyph": "竹",
           "icon": "🎋",
           "name": "Bamboo",
-          "meaning": "bamboo",
+          "meaning": "bamboo / craft",
           "position": "top"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "単",
+          "icon": "🈳",
+          "name": "Character",
+          "meaning": "ideograph",
+          "position": "whole"
         }
       ]
     }
@@ -2271,11 +2831,29 @@ export const wordPool: PoolWord[] = [
     ],
     "radical": {
       "charIndex": 0,
-      "glyph": "留",
-      "icon": "🔍",
-      "name": "Root Form",
-      "position": "whole",
-      "breakdown": "留 carries the core character meaning"
+      "glyph": "田",
+      "icon": "🌾",
+      "name": "Field",
+      "position": "top",
+      "breakdown": "田 (field / land) + 寸 (measure / hand)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "田",
+          "icon": "🌾",
+          "name": "Field",
+          "meaning": "field / land",
+          "position": "top"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "寸",
+          "icon": "📐",
+          "name": "Inch / Hand",
+          "meaning": "measure / hand",
+          "position": "right"
+        }
+      ]
     }
   },
   {
@@ -2292,18 +2870,18 @@ export const wordPool: PoolWord[] = [
     ],
     "radical": {
       "charIndex": 0,
-      "glyph": "飠",
+      "glyph": "飠/食",
       "icon": "🍜",
       "name": "Food",
       "position": "left",
-      "breakdown": "飠 (food)",
+      "breakdown": "飠/食 (food / meal)",
       "parts": [
         {
           "charIndex": 0,
-          "glyph": "飠",
+          "glyph": "飠/食",
           "icon": "🍜",
           "name": "Food",
-          "meaning": "food",
+          "meaning": "food / meal",
           "position": "left"
         }
       ]
@@ -2325,17 +2903,25 @@ export const wordPool: PoolWord[] = [
       "charIndex": 0,
       "glyph": "糸",
       "icon": "🧵",
-      "name": "Thread / Tie",
+      "name": "Thread",
       "position": "left",
-      "breakdown": "糸 (thread / tie)",
+      "breakdown": "糸 (thread / tie) + 束 (bind / bundle)",
       "parts": [
         {
           "charIndex": 0,
           "glyph": "糸",
           "icon": "🧵",
-          "name": "Thread / Tie",
+          "name": "Thread",
           "meaning": "thread / tie",
           "position": "left"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "束",
+          "icon": "🪢",
+          "name": "Bundle",
+          "meaning": "bind / bundle",
+          "position": "whole"
         }
       ]
     }
@@ -2354,26 +2940,26 @@ export const wordPool: PoolWord[] = [
     ],
     "radical": {
       "charIndex": 0,
-      "glyph": "扌",
+      "glyph": "扌/手",
       "icon": "✋",
       "name": "Hand",
       "position": "left",
-      "breakdown": "扌 (hand) + 扌 (hand)",
+      "breakdown": "扌/手 (hand / action) + 扌/手 (hand / action)",
       "parts": [
         {
           "charIndex": 0,
-          "glyph": "扌",
+          "glyph": "扌/手",
           "icon": "✋",
           "name": "Hand",
-          "meaning": "hand",
+          "meaning": "hand / action",
           "position": "left"
         },
         {
           "charIndex": 1,
-          "glyph": "扌",
+          "glyph": "扌/手",
           "icon": "✋",
           "name": "Hand",
-          "meaning": "hand",
+          "meaning": "hand / action",
           "position": "left"
         }
       ]
@@ -2397,14 +2983,22 @@ export const wordPool: PoolWord[] = [
       "icon": "🧍",
       "name": "Person",
       "position": "whole",
-      "breakdown": "人 (person)",
+      "breakdown": "人 (person / human) + 参 (ideograph)",
       "parts": [
         {
           "charIndex": 0,
           "glyph": "人",
           "icon": "🧍",
           "name": "Person",
-          "meaning": "person",
+          "meaning": "person / human",
+          "position": "whole"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "参",
+          "icon": "🈳",
+          "name": "Character",
+          "meaning": "ideograph",
           "position": "whole"
         }
       ]
@@ -2425,10 +3019,28 @@ export const wordPool: PoolWord[] = [
     "radical": {
       "charIndex": 0,
       "glyph": "大",
-      "icon": "🔍",
-      "name": "Root Form",
+      "icon": "📏",
+      "name": "Big / Person",
       "position": "whole",
-      "breakdown": "大 carries the core character meaning"
+      "breakdown": "大 (big / person) + 艮 (boundary / stay)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "大",
+          "icon": "📏",
+          "name": "Big / Person",
+          "meaning": "big / person",
+          "position": "whole"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "艮",
+          "icon": "🛑",
+          "name": "Stillness",
+          "meaning": "boundary / stay",
+          "position": "right"
+        }
+      ]
     }
   },
   {
@@ -2445,18 +3057,18 @@ export const wordPool: PoolWord[] = [
     ],
     "radical": {
       "charIndex": 0,
-      "glyph": "氵",
+      "glyph": "氵/水",
       "icon": "💧",
       "name": "Water",
       "position": "left",
-      "breakdown": "氵 (water) + 水 (water)",
+      "breakdown": "氵/水 (water / liquid) + 水 (water / liquid)",
       "parts": [
         {
           "charIndex": 0,
-          "glyph": "氵",
+          "glyph": "氵/水",
           "icon": "💧",
           "name": "Water",
-          "meaning": "water",
+          "meaning": "water / liquid",
           "position": "left"
         },
         {
@@ -2464,7 +3076,7 @@ export const wordPool: PoolWord[] = [
           "glyph": "水",
           "icon": "💧",
           "name": "Water",
-          "meaning": "water",
+          "meaning": "water / liquid",
           "position": "whole"
         }
       ]
@@ -2488,15 +3100,23 @@ export const wordPool: PoolWord[] = [
       "icon": "🪙",
       "name": "Metal / Gold",
       "position": "whole",
-      "breakdown": "金 (metal / gold)",
+      "breakdown": "金 (metal / coin) + 王 (jade / royal)",
       "parts": [
         {
           "charIndex": 0,
           "glyph": "金",
           "icon": "🪙",
           "name": "Metal / Gold",
-          "meaning": "metal / gold",
+          "meaning": "metal / coin",
           "position": "whole"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "王",
+          "icon": "👑",
+          "name": "Jade / King",
+          "meaning": "jade / royal",
+          "position": "left"
         }
       ]
     }
@@ -2515,26 +3135,26 @@ export const wordPool: PoolWord[] = [
     ],
     "radical": {
       "charIndex": 0,
-      "glyph": "灬",
+      "glyph": "灬/火",
       "icon": "🔥",
       "name": "Fire",
-      "position": "whole",
-      "breakdown": "灬 (fire) + 氵 (water)",
+      "position": "left",
+      "breakdown": "灬/火 (fire / heat) + 氵/水 (water / liquid)",
       "parts": [
         {
           "charIndex": 0,
-          "glyph": "灬",
+          "glyph": "灬/火",
           "icon": "🔥",
           "name": "Fire",
-          "meaning": "fire",
-          "position": "whole"
+          "meaning": "fire / heat",
+          "position": "left"
         },
         {
           "charIndex": 1,
-          "glyph": "氵",
+          "glyph": "氵/水",
           "icon": "💧",
           "name": "Water",
-          "meaning": "water",
+          "meaning": "water / liquid",
           "position": "left"
         }
       ]
@@ -2554,19 +3174,27 @@ export const wordPool: PoolWord[] = [
     ],
     "radical": {
       "charIndex": 0,
-      "glyph": "氵",
+      "glyph": "氵/水",
       "icon": "💧",
       "name": "Water",
       "position": "left",
-      "breakdown": "氵 (water)",
+      "breakdown": "氵/水 (water / liquid) + 斤 (axe / fresh)",
       "parts": [
         {
           "charIndex": 0,
-          "glyph": "氵",
+          "glyph": "氵/水",
           "icon": "💧",
           "name": "Water",
-          "meaning": "water",
+          "meaning": "water / liquid",
           "position": "left"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "斤",
+          "icon": "🪓",
+          "name": "Axe / Cut",
+          "meaning": "axe / fresh",
+          "position": "right"
         }
       ]
     }
@@ -2584,20 +3212,28 @@ export const wordPool: PoolWord[] = [
       "She waved across the crowded station to meet her _____."
     ],
     "radical": {
-      "charIndex": 1,
-      "glyph": "女",
-      "icon": "👩",
-      "name": "Woman / Family",
-      "position": "left",
-      "breakdown": "女 (woman / family)",
+      "charIndex": 0,
+      "glyph": "丈",
+      "icon": "🈳",
+      "name": "Character",
+      "position": "whole",
+      "breakdown": "丈 (ideograph) + 夫 (husband / man)",
       "parts": [
         {
+          "charIndex": 0,
+          "glyph": "丈",
+          "icon": "🈳",
+          "name": "Character",
+          "meaning": "ideograph",
+          "position": "whole"
+        },
+        {
           "charIndex": 1,
-          "glyph": "女",
-          "icon": "👩",
-          "name": "Woman / Family",
-          "meaning": "woman / family",
-          "position": "left"
+          "glyph": "夫",
+          "icon": "👨",
+          "name": "Husband / Man",
+          "meaning": "husband / man",
+          "position": "whole"
         }
       ]
     }
@@ -2620,22 +3256,22 @@ export const wordPool: PoolWord[] = [
       "icon": "🏥",
       "name": "Sickness",
       "position": "top",
-      "breakdown": "疒 (sickness) + 氵 (water)",
+      "breakdown": "疒 (illness / care) + 氵/水 (water / liquid)",
       "parts": [
         {
           "charIndex": 0,
           "glyph": "疒",
           "icon": "🏥",
           "name": "Sickness",
-          "meaning": "sickness",
+          "meaning": "illness / care",
           "position": "top"
         },
         {
           "charIndex": 1,
-          "glyph": "氵",
+          "glyph": "氵/水",
           "icon": "💧",
           "name": "Water",
-          "meaning": "water",
+          "meaning": "water / liquid",
           "position": "left"
         }
       ]
@@ -2655,26 +3291,26 @@ export const wordPool: PoolWord[] = [
     ],
     "radical": {
       "charIndex": 0,
-      "glyph": "火",
+      "glyph": "灬/火",
       "icon": "🔥",
       "name": "Fire",
       "position": "left",
-      "breakdown": "火 (fire) + 飠 (food)",
+      "breakdown": "灬/火 (fire / heat) + 飠/食 (food / meal)",
       "parts": [
         {
           "charIndex": 0,
-          "glyph": "火",
+          "glyph": "灬/火",
           "icon": "🔥",
           "name": "Fire",
-          "meaning": "fire",
+          "meaning": "fire / heat",
           "position": "left"
         },
         {
           "charIndex": 1,
-          "glyph": "飠",
+          "glyph": "飠/食",
           "icon": "🍜",
           "name": "Food",
-          "meaning": "food",
+          "meaning": "food / meal",
           "position": "left"
         }
       ]
@@ -2698,15 +3334,23 @@ export const wordPool: PoolWord[] = [
       "icon": "🌬️",
       "name": "Wind",
       "position": "whole",
-      "breakdown": "風 (wind)",
+      "breakdown": "風 (wind / air) + 舟 (boat / vessel)",
       "parts": [
         {
           "charIndex": 0,
           "glyph": "風",
           "icon": "🌬️",
           "name": "Wind",
-          "meaning": "wind",
+          "meaning": "wind / air",
           "position": "whole"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "舟",
+          "icon": "⛵",
+          "name": "Boat",
+          "meaning": "boat / vessel",
+          "position": "left"
         }
       ]
     }
@@ -2729,14 +3373,14 @@ export const wordPool: PoolWord[] = [
       "icon": "👄",
       "name": "Mouth",
       "position": "left",
-      "breakdown": "口 (mouth) + 口 (mouth)",
+      "breakdown": "口 (mouth / voice) + 口 (mouth / voice)",
       "parts": [
         {
           "charIndex": 0,
           "glyph": "口",
           "icon": "👄",
           "name": "Mouth",
-          "meaning": "mouth",
+          "meaning": "mouth / voice",
           "position": "left"
         },
         {
@@ -2744,7 +3388,7 @@ export const wordPool: PoolWord[] = [
           "glyph": "口",
           "icon": "👄",
           "name": "Mouth",
-          "meaning": "mouth",
+          "meaning": "mouth / voice",
           "position": "left"
         }
       ]
@@ -2768,7 +3412,7 @@ export const wordPool: PoolWord[] = [
       "icon": "🌳",
       "name": "Wood / Tree",
       "position": "left",
-      "breakdown": "木 (wood / tree)",
+      "breakdown": "木 (wood / tree) + 嫌 (ideograph)",
       "parts": [
         {
           "charIndex": 0,
@@ -2777,6 +3421,14 @@ export const wordPool: PoolWord[] = [
           "name": "Wood / Tree",
           "meaning": "wood / tree",
           "position": "left"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "嫌",
+          "icon": "🈳",
+          "name": "Character",
+          "meaning": "ideograph",
+          "position": "whole"
         }
       ]
     }
@@ -2797,24 +3449,24 @@ export const wordPool: PoolWord[] = [
       "charIndex": 0,
       "glyph": "艹",
       "icon": "🌿",
-      "name": "Plant / Herb",
+      "name": "Plant / Grass",
       "position": "top",
-      "breakdown": "艹 (plant / herb) + 忄 (heart / mind)",
+      "breakdown": "艹 (plant / herb) + 忄/心 (heart / emotion)",
       "parts": [
         {
           "charIndex": 0,
           "glyph": "艹",
           "icon": "🌿",
-          "name": "Plant / Herb",
+          "name": "Plant / Grass",
           "meaning": "plant / herb",
           "position": "top"
         },
         {
           "charIndex": 1,
-          "glyph": "忄",
+          "glyph": "忄/心",
           "icon": "❤️",
           "name": "Heart / Mind",
-          "meaning": "heart / mind",
+          "meaning": "heart / emotion",
           "position": "left"
         }
       ]
@@ -2834,19 +3486,27 @@ export const wordPool: PoolWord[] = [
     ],
     "radical": {
       "charIndex": 0,
-      "glyph": "氵",
+      "glyph": "氵/水",
       "icon": "💧",
       "name": "Water",
       "position": "left",
-      "breakdown": "氵 (water)",
+      "breakdown": "氵/水 (water / liquid) + 楚 (ideograph)",
       "parts": [
         {
           "charIndex": 0,
-          "glyph": "氵",
+          "glyph": "氵/水",
           "icon": "💧",
           "name": "Water",
-          "meaning": "water",
+          "meaning": "water / liquid",
           "position": "left"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "楚",
+          "icon": "🈳",
+          "name": "Character",
+          "meaning": "ideograph",
+          "position": "whole"
         }
       ]
     }
@@ -2866,10 +3526,28 @@ export const wordPool: PoolWord[] = [
     "radical": {
       "charIndex": 0,
       "glyph": "出",
-      "icon": "🔍",
-      "name": "Root Form",
+      "icon": "🚪",
+      "name": "Exit / Go Out",
       "position": "whole",
-      "breakdown": "出 carries the core character meaning"
+      "breakdown": "出 (sprout / exit) + 豆 (bean / vessel)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "出",
+          "icon": "🚪",
+          "name": "Exit / Go Out",
+          "meaning": "sprout / exit",
+          "position": "whole"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "豆",
+          "icon": "🫘",
+          "name": "Bean",
+          "meaning": "bean / vessel",
+          "position": "left"
+        }
+      ]
     }
   },
   {
@@ -2886,18 +3564,18 @@ export const wordPool: PoolWord[] = [
     ],
     "radical": {
       "charIndex": 0,
-      "glyph": "亻",
+      "glyph": "亻/人",
       "icon": "🧍",
       "name": "Person",
       "position": "left",
-      "breakdown": "亻 (person) + 門 (gate / door)",
+      "breakdown": "亻/人 (person / human) + 門 (gate / door)",
       "parts": [
         {
           "charIndex": 0,
-          "glyph": "亻",
+          "glyph": "亻/人",
           "icon": "🧍",
           "name": "Person",
-          "meaning": "person",
+          "meaning": "person / human",
           "position": "left"
         },
         {
@@ -2926,10 +3604,28 @@ export const wordPool: PoolWord[] = [
     "radical": {
       "charIndex": 0,
       "glyph": "写",
-      "icon": "🔍",
-      "name": "Root Form",
+      "icon": "🈳",
+      "name": "Character",
       "position": "whole",
-      "breakdown": "写 carries the core character meaning"
+      "breakdown": "写 (ideograph) + 真 (ideograph)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "写",
+          "icon": "🈳",
+          "name": "Character",
+          "meaning": "ideograph",
+          "position": "whole"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "真",
+          "icon": "🈳",
+          "name": "Character",
+          "meaning": "ideograph",
+          "position": "whole"
+        }
+      ]
     }
   },
   {
@@ -2947,10 +3643,28 @@ export const wordPool: PoolWord[] = [
     "radical": {
       "charIndex": 0,
       "glyph": "荷",
-      "icon": "🔍",
-      "name": "Root Form",
+      "icon": "🈳",
+      "name": "Character",
       "position": "whole",
-      "breakdown": "荷 carries the core character meaning"
+      "breakdown": "荷 (ideograph) + 勿 (creature / thing)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "荷",
+          "icon": "🈳",
+          "name": "Character",
+          "meaning": "ideograph",
+          "position": "whole"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "勿",
+          "icon": "🚫",
+          "name": "Do Not / Thing",
+          "meaning": "creature / thing",
+          "position": "right"
+        }
+      ]
     }
   },
   {
@@ -2969,17 +3683,25 @@ export const wordPool: PoolWord[] = [
       "charIndex": 0,
       "glyph": "宀",
       "icon": "🏠",
-      "name": "Roof / House",
+      "name": "Roof / Home",
       "position": "top",
-      "breakdown": "宀 (roof / house)",
+      "breakdown": "宀 (roof / house) + 方 (direction / method)",
       "parts": [
         {
           "charIndex": 0,
           "glyph": "宀",
           "icon": "🏠",
-          "name": "Roof / House",
+          "name": "Roof / Home",
           "meaning": "roof / house",
           "position": "top"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "方",
+          "icon": "🧭",
+          "name": "Direction / Square",
+          "meaning": "direction / method",
+          "position": "left"
         }
       ]
     }
@@ -2998,11 +3720,29 @@ export const wordPool: PoolWord[] = [
     ],
     "radical": {
       "charIndex": 0,
-      "glyph": "親",
-      "icon": "🔍",
-      "name": "Root Form",
-      "position": "whole",
-      "breakdown": "親 carries the core character meaning"
+      "glyph": "立",
+      "icon": "🧍",
+      "name": "Stand",
+      "position": "left",
+      "breakdown": "立 (stand / establish) + 友 (ideograph)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "立",
+          "icon": "🧍",
+          "name": "Stand",
+          "meaning": "stand / establish",
+          "position": "left"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "友",
+          "icon": "🈳",
+          "name": "Character",
+          "meaning": "ideograph",
+          "position": "whole"
+        }
+      ]
     }
   },
   {
@@ -3019,19 +3759,27 @@ export const wordPool: PoolWord[] = [
     ],
     "radical": {
       "charIndex": 0,
-      "glyph": "氵",
+      "glyph": "氵/水",
       "icon": "💧",
       "name": "Water",
       "position": "left",
-      "breakdown": "氵 (water)",
+      "breakdown": "氵/水 (water / liquid) + 出 (sprout / exit)",
       "parts": [
         {
           "charIndex": 0,
-          "glyph": "氵",
+          "glyph": "氵/水",
           "icon": "💧",
           "name": "Water",
-          "meaning": "water",
+          "meaning": "water / liquid",
           "position": "left"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "出",
+          "icon": "🚪",
+          "name": "Exit / Go Out",
+          "meaning": "sprout / exit",
+          "position": "whole"
         }
       ]
     }
@@ -3051,10 +3799,28 @@ export const wordPool: PoolWord[] = [
     "radical": {
       "charIndex": 0,
       "glyph": "発",
-      "icon": "🔍",
-      "name": "Root Form",
+      "icon": "🈳",
+      "name": "Character",
       "position": "whole",
-      "breakdown": "発 carries the core character meaning"
+      "breakdown": "発 (ideograph) + 表 (ideograph)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "発",
+          "icon": "🈳",
+          "name": "Character",
+          "meaning": "ideograph",
+          "position": "whole"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "表",
+          "icon": "🈳",
+          "name": "Character",
+          "meaning": "ideograph",
+          "position": "whole"
+        }
+      ]
     }
   },
   {
@@ -3070,20 +3836,28 @@ export const wordPool: PoolWord[] = [
       "A sharp _____ in altitude made the air noticeably cooler."
     ],
     "radical": {
-      "charIndex": 1,
-      "glyph": "刀",
-      "icon": "⚔️",
-      "name": "Blade / Cut",
+      "charIndex": 0,
+      "glyph": "工",
+      "icon": "🔧",
+      "name": "Work / Craft",
       "position": "left",
-      "breakdown": "刀 (blade / cut)",
+      "breakdown": "工 (work / craft) + 刂/刀 (blade / cut)",
       "parts": [
         {
+          "charIndex": 0,
+          "glyph": "工",
+          "icon": "🔧",
+          "name": "Work / Craft",
+          "meaning": "work / craft",
+          "position": "left"
+        },
+        {
           "charIndex": 1,
-          "glyph": "刀",
+          "glyph": "刂/刀",
           "icon": "⚔️",
           "name": "Blade / Cut",
           "meaning": "blade / cut",
-          "position": "left"
+          "position": "right"
         }
       ]
     }
@@ -3104,17 +3878,25 @@ export const wordPool: PoolWord[] = [
       "charIndex": 0,
       "glyph": "辶",
       "icon": "🛤️",
-      "name": "Path / Movement",
+      "name": "Path / Walk",
       "position": "left",
-      "breakdown": "辶 (path / movement)",
+      "breakdown": "辶 (path / movement) + 具 (ideograph)",
       "parts": [
         {
           "charIndex": 0,
           "glyph": "辶",
           "icon": "🛤️",
-          "name": "Path / Movement",
+          "name": "Path / Walk",
           "meaning": "path / movement",
           "position": "left"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "具",
+          "icon": "🈳",
+          "name": "Character",
+          "meaning": "ideograph",
+          "position": "whole"
         }
       ]
     }
@@ -3133,11 +3915,29 @@ export const wordPool: PoolWord[] = [
     ],
     "radical": {
       "charIndex": 0,
-      "glyph": "夢",
-      "icon": "🔍",
-      "name": "Root Form",
-      "position": "whole",
-      "breakdown": "夢 carries the core character meaning"
+      "glyph": "夕",
+      "icon": "🌆",
+      "name": "Evening / Outside",
+      "position": "left",
+      "breakdown": "夕 (evening / outer) + 中 (middle / center)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "夕",
+          "icon": "🌆",
+          "name": "Evening / Outside",
+          "meaning": "evening / outer",
+          "position": "left"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "中",
+          "icon": "🎯",
+          "name": "Center",
+          "meaning": "middle / center",
+          "position": "whole"
+        }
+      ]
     }
   },
   {
@@ -3154,19 +3954,27 @@ export const wordPool: PoolWord[] = [
     ],
     "radical": {
       "charIndex": 0,
-      "glyph": "氵",
+      "glyph": "氵/水",
       "icon": "💧",
       "name": "Water",
       "position": "left",
-      "breakdown": "氵 (water)",
+      "breakdown": "氵/水 (water / liquid) + 气 (air / energy)",
       "parts": [
         {
           "charIndex": 0,
-          "glyph": "氵",
+          "glyph": "氵/水",
           "icon": "💧",
           "name": "Water",
-          "meaning": "water",
+          "meaning": "water / liquid",
           "position": "left"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "气",
+          "icon": "💨",
+          "name": "Air / Spirit",
+          "meaning": "air / energy",
+          "position": "top"
         }
       ]
     }
@@ -3184,19 +3992,27 @@ export const wordPool: PoolWord[] = [
       "Years of reflection brought him a sudden sense of _____."
     ],
     "radical": {
-      "charIndex": 1,
-      "glyph": "忄",
-      "icon": "❤️",
-      "name": "Heart / Mind",
-      "position": "left",
-      "breakdown": "忄 (heart / mind)",
+      "charIndex": 0,
+      "glyph": "覚",
+      "icon": "🈳",
+      "name": "Character",
+      "position": "whole",
+      "breakdown": "覚 (ideograph) + 忄/心 (heart / emotion)",
       "parts": [
         {
+          "charIndex": 0,
+          "glyph": "覚",
+          "icon": "🈳",
+          "name": "Character",
+          "meaning": "ideograph",
+          "position": "whole"
+        },
+        {
           "charIndex": 1,
-          "glyph": "忄",
+          "glyph": "忄/心",
           "icon": "❤️",
           "name": "Heart / Mind",
-          "meaning": "heart / mind",
+          "meaning": "heart / emotion",
           "position": "left"
         }
       ]
@@ -3217,10 +4033,28 @@ export const wordPool: PoolWord[] = [
     "radical": {
       "charIndex": 0,
       "glyph": "交",
-      "icon": "🔍",
-      "name": "Root Form",
+      "icon": "🤝",
+      "name": "Cross / Mix",
       "position": "whole",
-      "breakdown": "交 carries the core character meaning"
+      "breakdown": "交 (intersect / exchange) + 代 (ideograph)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "交",
+          "icon": "🤝",
+          "name": "Cross / Mix",
+          "meaning": "intersect / exchange",
+          "position": "whole"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "代",
+          "icon": "🈳",
+          "name": "Character",
+          "meaning": "ideograph",
+          "position": "whole"
+        }
+      ]
     }
   },
   {
@@ -3239,17 +4073,25 @@ export const wordPool: PoolWord[] = [
       "charIndex": 0,
       "glyph": "宀",
       "icon": "🏠",
-      "name": "Roof / House",
+      "name": "Roof / Home",
       "position": "top",
-      "breakdown": "宀 (roof / house)",
+      "breakdown": "宀 (roof / house) + 頁 (head / page)",
       "parts": [
         {
           "charIndex": 0,
           "glyph": "宀",
           "icon": "🏠",
-          "name": "Roof / House",
+          "name": "Roof / Home",
           "meaning": "roof / house",
           "position": "top"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "頁",
+          "icon": "👤",
+          "name": "Head / Page",
+          "meaning": "head / page",
+          "position": "right"
         }
       ]
     }
@@ -3268,19 +4110,27 @@ export const wordPool: PoolWord[] = [
     ],
     "radical": {
       "charIndex": 0,
-      "glyph": "言",
+      "glyph": "讠/言",
       "icon": "💬",
       "name": "Speech",
       "position": "left",
-      "breakdown": "言 (speech)",
+      "breakdown": "讠/言 (speech / words) + 義 (sheep / duty)",
       "parts": [
         {
           "charIndex": 0,
-          "glyph": "言",
+          "glyph": "讠/言",
           "icon": "💬",
           "name": "Speech",
-          "meaning": "speech",
+          "meaning": "speech / words",
           "position": "left"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "義",
+          "icon": "⚖️",
+          "name": "Righteousness / In-law",
+          "meaning": "sheep / duty",
+          "position": "whole"
         }
       ]
     }
@@ -3303,7 +4153,7 @@ export const wordPool: PoolWord[] = [
       "icon": "☀️",
       "name": "Sun / Time",
       "position": "left",
-      "breakdown": "日 (sun / time)",
+      "breakdown": "日 (sun / time) + 画 (frame / drawing)",
       "parts": [
         {
           "charIndex": 0,
@@ -3312,6 +4162,14 @@ export const wordPool: PoolWord[] = [
           "name": "Sun / Time",
           "meaning": "sun / time",
           "position": "left"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "画",
+          "icon": "🖼️",
+          "name": "Picture",
+          "meaning": "frame / drawing",
+          "position": "whole"
         }
       ]
     }
@@ -3329,19 +4187,27 @@ export const wordPool: PoolWord[] = [
       "Private family matters were rarely shared with an _____."
     ],
     "radical": {
-      "charIndex": 1,
-      "glyph": "人",
-      "icon": "🧍",
-      "name": "Person",
-      "position": "whole",
-      "breakdown": "人 (person)",
+      "charIndex": 0,
+      "glyph": "夕",
+      "icon": "🌆",
+      "name": "Evening / Outside",
+      "position": "left",
+      "breakdown": "夕 (evening / outer) + 人 (person / human)",
       "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "夕",
+          "icon": "🌆",
+          "name": "Evening / Outside",
+          "meaning": "evening / outer",
+          "position": "left"
+        },
         {
           "charIndex": 1,
           "glyph": "人",
           "icon": "🧍",
           "name": "Person",
-          "meaning": "person",
+          "meaning": "person / human",
           "position": "whole"
         }
       ]
@@ -3365,15 +4231,23 @@ export const wordPool: PoolWord[] = [
       "icon": "🎋",
       "name": "Bamboo",
       "position": "top",
-      "breakdown": "竹 (bamboo)",
+      "breakdown": "竹 (bamboo / craft) + 数 (ideograph)",
       "parts": [
         {
           "charIndex": 0,
           "glyph": "竹",
           "icon": "🎋",
           "name": "Bamboo",
-          "meaning": "bamboo",
+          "meaning": "bamboo / craft",
           "position": "top"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "数",
+          "icon": "🈳",
+          "name": "Character",
+          "meaning": "ideograph",
+          "position": "whole"
         }
       ]
     }
@@ -3391,19 +4265,27 @@ export const wordPool: PoolWord[] = [
       "Priority _____ carried the signed contract overnight."
     ],
     "radical": {
-      "charIndex": 1,
-      "glyph": "亻",
-      "icon": "🧍",
-      "name": "Person",
-      "position": "left",
-      "breakdown": "亻 (person)",
+      "charIndex": 0,
+      "glyph": "郵",
+      "icon": "🈳",
+      "name": "Character",
+      "position": "whole",
+      "breakdown": "郵 (ideograph) + 亻/人 (person / human)",
       "parts": [
         {
+          "charIndex": 0,
+          "glyph": "郵",
+          "icon": "🈳",
+          "name": "Character",
+          "meaning": "ideograph",
+          "position": "whole"
+        },
+        {
           "charIndex": 1,
-          "glyph": "亻",
+          "glyph": "亻/人",
           "icon": "🧍",
           "name": "Person",
-          "meaning": "person",
+          "meaning": "person / human",
           "position": "left"
         }
       ]
@@ -3423,11 +4305,29 @@ export const wordPool: PoolWord[] = [
     ],
     "radical": {
       "charIndex": 0,
-      "glyph": "不",
-      "icon": "🔍",
-      "name": "Root Form",
+      "glyph": "一",
+      "icon": "1️⃣",
+      "name": "One / Horizon",
       "position": "whole",
-      "breakdown": "不 carries the core character meaning"
+      "breakdown": "一 (one / unity) + 審 (ideograph)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "一",
+          "icon": "1️⃣",
+          "name": "One / Horizon",
+          "meaning": "one / unity",
+          "position": "whole"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "審",
+          "icon": "🈳",
+          "name": "Character",
+          "meaning": "ideograph",
+          "position": "whole"
+        }
+      ]
     }
   },
   {
@@ -3443,19 +4343,27 @@ export const wordPool: PoolWord[] = [
       "At dawn, robed monks set out quietly for daily _____."
     ],
     "radical": {
-      "charIndex": 1,
-      "glyph": "食",
-      "icon": "🍜",
-      "name": "Food",
+      "charIndex": 0,
+      "glyph": "乞",
+      "icon": "🈳",
+      "name": "Character",
       "position": "whole",
-      "breakdown": "食 (food)",
+      "breakdown": "乞 (ideograph) + 食 (food / meal)",
       "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "乞",
+          "icon": "🈳",
+          "name": "Character",
+          "meaning": "ideograph",
+          "position": "whole"
+        },
         {
           "charIndex": 1,
           "glyph": "食",
           "icon": "🍜",
           "name": "Food",
-          "meaning": "food",
+          "meaning": "food / meal",
           "position": "whole"
         }
       ]
@@ -3474,13 +4382,21 @@ export const wordPool: PoolWord[] = [
       "Taking five minutes for honest _____ keeps small errors from repeating."
     ],
     "radical": {
-      "charIndex": 1,
-      "glyph": "目",
-      "icon": "👁️",
-      "name": "Eye / Sight",
-      "position": "left",
-      "breakdown": "目 (eye / sight)",
+      "charIndex": 0,
+      "glyph": "反",
+      "icon": "🈳",
+      "name": "Character",
+      "position": "whole",
+      "breakdown": "反 (ideograph) + 目 (eye / sight)",
       "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "反",
+          "icon": "🈳",
+          "name": "Character",
+          "meaning": "ideograph",
+          "position": "whole"
+        },
         {
           "charIndex": 1,
           "glyph": "目",
@@ -3510,7 +4426,7 @@ export const wordPool: PoolWord[] = [
       "icon": "👁️",
       "name": "Eye / Sight",
       "position": "left",
-      "breakdown": "目 (eye / sight)",
+      "breakdown": "目 (eye / sight) + 板 (ideograph)",
       "parts": [
         {
           "charIndex": 0,
@@ -3519,6 +4435,14 @@ export const wordPool: PoolWord[] = [
           "name": "Eye / Sight",
           "meaning": "eye / sight",
           "position": "left"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "板",
+          "icon": "🈳",
+          "name": "Character",
+          "meaning": "ideograph",
+          "position": "whole"
         }
       ]
     }
@@ -3536,19 +4460,27 @@ export const wordPool: PoolWord[] = [
       "They lingered by the doorway for ten minutes of casual _____."
     ],
     "radical": {
-      "charIndex": 1,
-      "glyph": "言",
-      "icon": "💬",
-      "name": "Speech",
-      "position": "left",
-      "breakdown": "言 (speech)",
+      "charIndex": 0,
+      "glyph": "雑",
+      "icon": "📚",
+      "name": "Mixed / Misc",
+      "position": "whole",
+      "breakdown": "雑 (gather / bird) + 讠/言 (speech / words)",
       "parts": [
         {
+          "charIndex": 0,
+          "glyph": "雑",
+          "icon": "📚",
+          "name": "Mixed / Misc",
+          "meaning": "gather / bird",
+          "position": "whole"
+        },
+        {
           "charIndex": 1,
-          "glyph": "言",
+          "glyph": "讠/言",
           "icon": "💬",
           "name": "Speech",
-          "meaning": "speech",
+          "meaning": "speech / words",
           "position": "left"
         }
       ]
@@ -3569,10 +4501,28 @@ export const wordPool: PoolWord[] = [
     "radical": {
       "charIndex": 0,
       "glyph": "昆",
-      "icon": "🔍",
-      "name": "Root Form",
+      "icon": "🈳",
+      "name": "Character",
       "position": "whole",
-      "breakdown": "昆 carries the core character meaning"
+      "breakdown": "昆 (ideograph) + 虫 (insect / creature)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "昆",
+          "icon": "🈳",
+          "name": "Character",
+          "meaning": "ideograph",
+          "position": "whole"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "虫",
+          "icon": "🐛",
+          "name": "Insect",
+          "meaning": "insect / creature",
+          "position": "whole"
+        }
+      ]
     }
   },
   {
@@ -3590,10 +4540,28 @@ export const wordPool: PoolWord[] = [
     "radical": {
       "charIndex": 0,
       "glyph": "植",
-      "icon": "🔍",
-      "name": "Root Form",
+      "icon": "🈳",
+      "name": "Character",
       "position": "whole",
-      "breakdown": "植 carries the core character meaning"
+      "breakdown": "植 (ideograph) + 勿 (creature / thing)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "植",
+          "icon": "🈳",
+          "name": "Character",
+          "meaning": "ideograph",
+          "position": "whole"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "勿",
+          "icon": "🚫",
+          "name": "Do Not / Thing",
+          "meaning": "creature / thing",
+          "position": "right"
+        }
+      ]
     }
   },
   {
@@ -3614,15 +4582,23 @@ export const wordPool: PoolWord[] = [
       "icon": "💪",
       "name": "Power / Effort",
       "position": "left",
-      "breakdown": "力 (power / effort)",
+      "breakdown": "力 (strength / effort) + 勿 (creature / thing)",
       "parts": [
         {
           "charIndex": 0,
           "glyph": "力",
           "icon": "💪",
           "name": "Power / Effort",
-          "meaning": "power / effort",
+          "meaning": "strength / effort",
           "position": "left"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "勿",
+          "icon": "🚫",
+          "name": "Do Not / Thing",
+          "meaning": "creature / thing",
+          "position": "right"
         }
       ]
     }
@@ -3642,10 +4618,28 @@ export const wordPool: PoolWord[] = [
     "radical": {
       "charIndex": 0,
       "glyph": "宇",
-      "icon": "🔍",
-      "name": "Root Form",
+      "icon": "🌌",
+      "name": "Eaves / Space",
       "position": "whole",
-      "breakdown": "宇 carries the core character meaning"
+      "breakdown": "宇 (roof / space) + 宙 (roof / time)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "宇",
+          "icon": "🌌",
+          "name": "Eaves / Space",
+          "meaning": "roof / space",
+          "position": "whole"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "宙",
+          "icon": "⏳",
+          "name": "Eternity / Time",
+          "meaning": "roof / time",
+          "position": "whole"
+        }
+      ]
     }
   },
   {
@@ -3662,11 +4656,29 @@ export const wordPool: PoolWord[] = [
     ],
     "radical": {
       "charIndex": 0,
-      "glyph": "太",
-      "icon": "🔍",
-      "name": "Root Form",
+      "glyph": "大",
+      "icon": "📏",
+      "name": "Big / Person",
       "position": "whole",
-      "breakdown": "太 carries the core character meaning"
+      "breakdown": "大 (big / person) + 陽 (mound / sun)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "大",
+          "icon": "📏",
+          "name": "Big / Person",
+          "meaning": "big / person",
+          "position": "whole"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "陽",
+          "icon": "☀️",
+          "name": "Sun / Yang",
+          "meaning": "mound / sun",
+          "position": "whole"
+        }
+      ]
     }
   },
   {
@@ -3685,17 +4697,25 @@ export const wordPool: PoolWord[] = [
       "charIndex": 0,
       "glyph": "土",
       "icon": "🌍",
-      "name": "Earth / Ground",
+      "name": "Earth",
       "position": "left",
-      "breakdown": "土 (earth / ground)",
+      "breakdown": "土 (earth / ground) + 震 (rain / shake)",
       "parts": [
         {
           "charIndex": 0,
           "glyph": "土",
           "icon": "🌍",
-          "name": "Earth / Ground",
+          "name": "Earth",
           "meaning": "earth / ground",
           "position": "left"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "震",
+          "icon": "⚡",
+          "name": "Quake / Thunder",
+          "meaning": "rain / shake",
+          "position": "whole"
         }
       ]
     }
@@ -3713,19 +4733,27 @@ export const wordPool: PoolWord[] = [
       "Ferry service was suspended until the _____ passed offshore."
     ],
     "radical": {
-      "charIndex": 1,
-      "glyph": "風",
-      "icon": "🌬️",
-      "name": "Wind",
+      "charIndex": 0,
+      "glyph": "台",
+      "icon": "🏛️",
+      "name": "Platform",
       "position": "whole",
-      "breakdown": "風 (wind)",
+      "breakdown": "台 (stand / platform) + 風 (wind / air)",
       "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "台",
+          "icon": "🏛️",
+          "name": "Platform",
+          "meaning": "stand / platform",
+          "position": "whole"
+        },
         {
           "charIndex": 1,
           "glyph": "風",
           "icon": "🌬️",
           "name": "Wind",
-          "meaning": "wind",
+          "meaning": "wind / air",
           "position": "whole"
         }
       ]
@@ -3745,18 +4773,26 @@ export const wordPool: PoolWord[] = [
     ],
     "radical": {
       "charIndex": 0,
-      "glyph": "氵",
+      "glyph": "氵/水",
       "icon": "💧",
       "name": "Water",
       "position": "left",
-      "breakdown": "氵 (water)",
+      "breakdown": "氵/水 (water / liquid) + 彳 (walk / step)",
       "parts": [
         {
           "charIndex": 0,
-          "glyph": "氵",
+          "glyph": "氵/水",
           "icon": "💧",
           "name": "Water",
-          "meaning": "water",
+          "meaning": "water / liquid",
+          "position": "left"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "彳",
+          "icon": "🚶",
+          "name": "Step",
+          "meaning": "walk / step",
           "position": "left"
         }
       ]
@@ -3775,19 +4811,27 @@ export const wordPool: PoolWord[] = [
       "Local elections often spark lively debates about _____."
     ],
     "radical": {
-      "charIndex": 1,
-      "glyph": "氵",
-      "icon": "💧",
-      "name": "Water",
-      "position": "left",
-      "breakdown": "氵 (water)",
+      "charIndex": 0,
+      "glyph": "政",
+      "icon": "🏛️",
+      "name": "Govern",
+      "position": "whole",
+      "breakdown": "政 (upright / govern) + 氵/水 (water / liquid)",
       "parts": [
         {
+          "charIndex": 0,
+          "glyph": "政",
+          "icon": "🏛️",
+          "name": "Govern",
+          "meaning": "upright / govern",
+          "position": "whole"
+        },
+        {
           "charIndex": 1,
-          "glyph": "氵",
+          "glyph": "氵/水",
           "icon": "💧",
           "name": "Water",
-          "meaning": "water",
+          "meaning": "water / liquid",
           "position": "left"
         }
       ]
@@ -3806,19 +4850,27 @@ export const wordPool: PoolWord[] = [
       "Seminars in _____ examine logic, ethics, and human knowledge."
     ],
     "radical": {
-      "charIndex": 1,
-      "glyph": "子",
-      "icon": "👶",
-      "name": "Child",
-      "position": "left",
-      "breakdown": "子 (child)",
+      "charIndex": 0,
+      "glyph": "哲",
+      "icon": "🧠",
+      "name": "Wisdom",
+      "position": "whole",
+      "breakdown": "哲 (wise / philosophy) + 子 (child / offspring)",
       "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "哲",
+          "icon": "🧠",
+          "name": "Wisdom",
+          "meaning": "wise / philosophy",
+          "position": "whole"
+        },
         {
           "charIndex": 1,
           "glyph": "子",
           "icon": "👶",
           "name": "Child",
-          "meaning": "child",
+          "meaning": "child / offspring",
           "position": "left"
         }
       ]
@@ -3842,15 +4894,23 @@ export const wordPool: PoolWord[] = [
       "icon": "❤️",
       "name": "Heart / Mind",
       "position": "whole",
-      "breakdown": "心 (heart / mind)",
+      "breakdown": "心 (heart / emotion) + 王 (jade / royal)",
       "parts": [
         {
           "charIndex": 0,
           "glyph": "心",
           "icon": "❤️",
           "name": "Heart / Mind",
-          "meaning": "heart / mind",
+          "meaning": "heart / emotion",
           "position": "whole"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "王",
+          "icon": "👑",
+          "name": "Jade / King",
+          "meaning": "jade / royal",
+          "position": "left"
         }
       ]
     }
@@ -3868,19 +4928,27 @@ export const wordPool: PoolWord[] = [
       "Classic novels and poetry form the heart of national _____."
     ],
     "radical": {
-      "charIndex": 1,
-      "glyph": "子",
-      "icon": "👶",
-      "name": "Child",
-      "position": "left",
-      "breakdown": "子 (child)",
+      "charIndex": 0,
+      "glyph": "文",
+      "icon": "📜",
+      "name": "Writing / Culture",
+      "position": "whole",
+      "breakdown": "文 (writing / script) + 子 (child / offspring)",
       "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "文",
+          "icon": "📜",
+          "name": "Writing / Culture",
+          "meaning": "writing / script",
+          "position": "whole"
+        },
         {
           "charIndex": 1,
           "glyph": "子",
           "icon": "👶",
           "name": "Child",
-          "meaning": "child",
+          "meaning": "child / offspring",
           "position": "left"
         }
       ]
@@ -3901,10 +4969,28 @@ export const wordPool: PoolWord[] = [
     "radical": {
       "charIndex": 0,
       "glyph": "美",
-      "icon": "🔍",
-      "name": "Root Form",
+      "icon": "🈳",
+      "name": "Character",
       "position": "whole",
-      "breakdown": "美 carries the core character meaning"
+      "breakdown": "美 (ideograph) + 術 (way / technique)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "美",
+          "icon": "🈳",
+          "name": "Character",
+          "meaning": "ideograph",
+          "position": "whole"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "術",
+          "icon": "🎭",
+          "name": "Skill / Art",
+          "meaning": "way / technique",
+          "position": "whole"
+        }
+      ]
     }
   },
   {
@@ -3922,10 +5008,28 @@ export const wordPool: PoolWord[] = [
     "radical": {
       "charIndex": 0,
       "glyph": "漫",
-      "icon": "🔍",
-      "name": "Root Form",
+      "icon": "🎨",
+      "name": "Free / Overflow",
       "position": "whole",
-      "breakdown": "漫 carries the core character meaning"
+      "breakdown": "漫 (water / freeform) + 画 (frame / drawing)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "漫",
+          "icon": "🎨",
+          "name": "Free / Overflow",
+          "meaning": "water / freeform",
+          "position": "whole"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "画",
+          "icon": "🖼️",
+          "name": "Picture",
+          "meaning": "frame / drawing",
+          "position": "whole"
+        }
+      ]
     }
   },
   {
@@ -3946,14 +5050,14 @@ export const wordPool: PoolWord[] = [
       "icon": "⛩️",
       "name": "Altar (示)",
       "position": "left",
-      "breakdown": "礻 (sacred / ritual) + 且 (ancestral tablet) + 父 (father / elder)",
+      "breakdown": "礻 (altar / ritual) + 且 (ancestral tablet) + 父 (father / elder)",
       "parts": [
         {
           "charIndex": 0,
           "glyph": "礻",
           "icon": "⛩️",
           "name": "Altar (示)",
-          "meaning": "sacred / ritual",
+          "meaning": "altar / ritual",
           "position": "left"
         },
         {
@@ -3968,7 +5072,7 @@ export const wordPool: PoolWord[] = [
           "charIndex": 1,
           "glyph": "父",
           "icon": "👨",
-          "name": "Father / Elder",
+          "name": "Father",
           "meaning": "father / elder",
           "position": "whole"
         }
@@ -3993,14 +5097,14 @@ export const wordPool: PoolWord[] = [
       "icon": "⛩️",
       "name": "Altar (示)",
       "position": "left",
-      "breakdown": "礻 (sacred / ritual) + 且 (ancestral tablet) + 父 (father / elder)",
+      "breakdown": "礻 (altar / ritual) + 且 (ancestral tablet) + 父 (father / elder)",
       "parts": [
         {
           "charIndex": 0,
           "glyph": "礻",
           "icon": "⛩️",
           "name": "Altar (示)",
-          "meaning": "sacred / ritual",
+          "meaning": "altar / ritual",
           "position": "left"
         },
         {
@@ -4015,7 +5119,7 @@ export const wordPool: PoolWord[] = [
           "charIndex": 1,
           "glyph": "父",
           "icon": "👨",
-          "name": "Father / Elder",
+          "name": "Father",
           "meaning": "father / elder",
           "position": "top"
         }
@@ -4062,7 +5166,7 @@ export const wordPool: PoolWord[] = [
           "charIndex": 1,
           "glyph": "弓",
           "icon": "🏹",
-          "name": "Bow / Lineage",
+          "name": "Bow",
           "meaning": "bow / lineage",
           "position": "left"
         }
@@ -4087,22 +5191,22 @@ export const wordPool: PoolWord[] = [
       "icon": "👩",
       "name": "Woman",
       "position": "left",
-      "breakdown": "女 (woman) + 市 (market / town) + 女 (woman) + 未 (not yet / young)",
+      "breakdown": "女 (woman / sister) + 市 (phonetic / elder) + 女 (woman / sister) + 未 (younger / not yet)",
       "parts": [
         {
           "charIndex": 0,
           "glyph": "女",
           "icon": "👩",
           "name": "Woman",
-          "meaning": "woman",
+          "meaning": "woman / sister",
           "position": "left"
         },
         {
           "charIndex": 0,
           "glyph": "市",
-          "icon": "🏪",
+          "icon": "🏙️",
           "name": "Market",
-          "meaning": "market / town",
+          "meaning": "phonetic / elder",
           "position": "right"
         },
         {
@@ -4110,7 +5214,7 @@ export const wordPool: PoolWord[] = [
           "glyph": "女",
           "icon": "👩",
           "name": "Woman",
-          "meaning": "woman",
+          "meaning": "woman / sister",
           "position": "left"
         },
         {
@@ -4118,7 +5222,7 @@ export const wordPool: PoolWord[] = [
           "glyph": "未",
           "icon": "🌱",
           "name": "Not Yet",
-          "meaning": "not yet / young",
+          "meaning": "younger / not yet",
           "position": "right"
         }
       ]
@@ -4138,27 +5242,35 @@ export const wordPool: PoolWord[] = [
     ],
     "radical": {
       "charIndex": 0,
-      "glyph": "女",
-      "icon": "👩",
-      "name": "Woman / Family",
-      "position": "left",
-      "breakdown": "女 (woman / family) + 女 (woman / family)",
+      "glyph": "夫",
+      "icon": "👨",
+      "name": "Husband / Man",
+      "position": "whole",
+      "breakdown": "夫 (husband / man) + 女 (woman / wife) + 帚 (household / broom)",
       "parts": [
         {
           "charIndex": 0,
-          "glyph": "女",
-          "icon": "👩",
-          "name": "Woman / Family",
-          "meaning": "woman / family",
-          "position": "left"
+          "glyph": "夫",
+          "icon": "👨",
+          "name": "Husband / Man",
+          "meaning": "husband / man",
+          "position": "whole"
         },
         {
           "charIndex": 1,
           "glyph": "女",
           "icon": "👩",
-          "name": "Woman / Family",
-          "meaning": "woman / family",
+          "name": "Woman",
+          "meaning": "woman / wife",
           "position": "left"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "帚",
+          "icon": "🧹",
+          "name": "Broom",
+          "meaning": "household / broom",
+          "position": "right"
         }
       ]
     }
@@ -4178,10 +5290,28 @@ export const wordPool: PoolWord[] = [
     "radical": {
       "charIndex": 0,
       "glyph": "朋",
-      "icon": "🔍",
-      "name": "Root Form",
+      "icon": "🈳",
+      "name": "Character",
       "position": "whole",
-      "breakdown": "朋 carries the core character meaning"
+      "breakdown": "朋 (ideograph) + 友 (ideograph)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "朋",
+          "icon": "🈳",
+          "name": "Character",
+          "meaning": "ideograph",
+          "position": "whole"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "友",
+          "icon": "🈳",
+          "name": "Character",
+          "meaning": "ideograph",
+          "position": "whole"
+        }
+      ]
     }
   },
   {
@@ -4199,10 +5329,28 @@ export const wordPool: PoolWord[] = [
     "radical": {
       "charIndex": 0,
       "glyph": "同",
-      "icon": "🔍",
-      "name": "Root Form",
+      "icon": "🈳",
+      "name": "Character",
       "position": "whole",
-      "breakdown": "同 carries the core character meaning"
+      "breakdown": "同 (ideograph) + 僚 (person / official)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "同",
+          "icon": "🈳",
+          "name": "Character",
+          "meaning": "ideograph",
+          "position": "whole"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "僚",
+          "icon": "🏢",
+          "name": "Colleague",
+          "meaning": "person / official",
+          "position": "whole"
+        }
+      ]
     }
   },
   {
@@ -4219,19 +5367,27 @@ export const wordPool: PoolWord[] = [
     ],
     "radical": {
       "charIndex": 0,
-      "glyph": "亻",
+      "glyph": "亻/人",
       "icon": "🧍",
       "name": "Person",
       "position": "left",
-      "breakdown": "亻 (person)",
+      "breakdown": "亻/人 (person / human) + 文 (writing / script)",
       "parts": [
         {
           "charIndex": 0,
-          "glyph": "亻",
+          "glyph": "亻/人",
           "icon": "🧍",
           "name": "Person",
-          "meaning": "person",
+          "meaning": "person / human",
           "position": "left"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "文",
+          "icon": "📜",
+          "name": "Writing / Culture",
+          "meaning": "writing / script",
+          "position": "whole"
         }
       ]
     }
@@ -4249,18 +5405,26 @@ export const wordPool: PoolWord[] = [
       "Subway lines help ease heavy downtown _____ during rush hour."
     ],
     "radical": {
-      "charIndex": 1,
-      "glyph": "辶",
-      "icon": "🛤️",
-      "name": "Path / Movement",
-      "position": "left",
-      "breakdown": "辶 (path / movement)",
+      "charIndex": 0,
+      "glyph": "交",
+      "icon": "🤝",
+      "name": "Cross / Mix",
+      "position": "whole",
+      "breakdown": "交 (intersect / exchange) + 辶 (path / movement)",
       "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "交",
+          "icon": "🤝",
+          "name": "Cross / Mix",
+          "meaning": "intersect / exchange",
+          "position": "whole"
+        },
         {
           "charIndex": 1,
           "glyph": "辶",
           "icon": "🛤️",
-          "name": "Path / Movement",
+          "name": "Path / Walk",
           "meaning": "path / movement",
           "position": "left"
         }
@@ -4282,10 +5446,28 @@ export const wordPool: PoolWord[] = [
     "radical": {
       "charIndex": 0,
       "glyph": "事",
-      "icon": "🔍",
-      "name": "Root Form",
+      "icon": "📋",
+      "name": "Matter / Affair",
       "position": "whole",
-      "breakdown": "事 carries the core character meaning"
+      "breakdown": "事 (affair / event) + 故 (old / reason)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "事",
+          "icon": "📋",
+          "name": "Matter / Affair",
+          "meaning": "affair / event",
+          "position": "whole"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "故",
+          "icon": "📜",
+          "name": "Cause / Old",
+          "meaning": "old / reason",
+          "position": "whole"
+        }
+      ]
     }
   },
   {
@@ -4302,18 +5484,18 @@ export const wordPool: PoolWord[] = [
     ],
     "radical": {
       "charIndex": 0,
-      "glyph": "言",
+      "glyph": "讠/言",
       "icon": "💬",
       "name": "Speech",
       "position": "left",
-      "breakdown": "言 (speech) + 忄/心 (heart / mind)",
+      "breakdown": "讠/言 (speech / words) + 忄/心 (heart / emotion)",
       "parts": [
         {
           "charIndex": 0,
-          "glyph": "言",
+          "glyph": "讠/言",
           "icon": "💬",
           "name": "Speech",
-          "meaning": "speech",
+          "meaning": "speech / words",
           "position": "left"
         },
         {
@@ -4321,8 +5503,8 @@ export const wordPool: PoolWord[] = [
           "glyph": "忄/心",
           "icon": "❤️",
           "name": "Heart / Mind",
-          "meaning": "heart / mind",
-          "position": "whole"
+          "meaning": "heart / emotion",
+          "position": "left"
         }
       ]
     }
@@ -4341,11 +5523,29 @@ export const wordPool: PoolWord[] = [
     ],
     "radical": {
       "charIndex": 0,
-      "glyph": "失",
-      "icon": "🔍",
-      "name": "Root Form",
+      "glyph": "大",
+      "icon": "📏",
+      "name": "Big / Person",
       "position": "whole",
-      "breakdown": "失 carries the core character meaning"
+      "breakdown": "大 (big / person) + 敗 (value / strike)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "大",
+          "icon": "📏",
+          "name": "Big / Person",
+          "meaning": "big / person",
+          "position": "whole"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "敗",
+          "icon": "📉",
+          "name": "Defeat",
+          "meaning": "value / strike",
+          "position": "whole"
+        }
+      ]
     }
   },
   {
@@ -4364,17 +5564,25 @@ export const wordPool: PoolWord[] = [
       "charIndex": 0,
       "glyph": "糸",
       "icon": "🧵",
-      "name": "Thread / Tie",
+      "name": "Thread",
       "position": "left",
-      "breakdown": "糸 (thread / tie)",
+      "breakdown": "糸 (thread / tie) + 験 (horse / verify)",
       "parts": [
         {
           "charIndex": 0,
           "glyph": "糸",
           "icon": "🧵",
-          "name": "Thread / Tie",
+          "name": "Thread",
           "meaning": "thread / tie",
           "position": "left"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "験",
+          "icon": "🔍",
+          "name": "Test / Verify",
+          "meaning": "horse / verify",
+          "position": "whole"
         }
       ]
     }
@@ -4392,20 +5600,28 @@ export const wordPool: PoolWord[] = [
       "Years of daily practice are needed to master _____."
     ],
     "radical": {
-      "charIndex": 1,
-      "glyph": "女",
-      "icon": "👩",
-      "name": "Woman / Family",
-      "position": "left",
-      "breakdown": "女 (woman / family)",
+      "charIndex": 0,
+      "glyph": "工",
+      "icon": "🔧",
+      "name": "Work / Craft",
+      "position": "whole",
+      "breakdown": "工 (work / craft) + 夫 (husband / man)",
       "parts": [
         {
+          "charIndex": 0,
+          "glyph": "工",
+          "icon": "🔧",
+          "name": "Work / Craft",
+          "meaning": "work / craft",
+          "position": "whole"
+        },
+        {
           "charIndex": 1,
-          "glyph": "女",
-          "icon": "👩",
-          "name": "Woman / Family",
-          "meaning": "woman / family",
-          "position": "left"
+          "glyph": "夫",
+          "icon": "👨",
+          "name": "Husband / Man",
+          "meaning": "husband / man",
+          "position": "whole"
         }
       ]
     }
@@ -4428,14 +5644,14 @@ export const wordPool: PoolWord[] = [
       "icon": "💪",
       "name": "Power / Effort",
       "position": "left",
-      "breakdown": "力 (power / effort) + 手 (hand)",
+      "breakdown": "力 (strength / effort) + 手 (hand / action)",
       "parts": [
         {
           "charIndex": 0,
           "glyph": "力",
           "icon": "💪",
           "name": "Power / Effort",
-          "meaning": "power / effort",
+          "meaning": "strength / effort",
           "position": "left"
         },
         {
@@ -4443,7 +5659,7 @@ export const wordPool: PoolWord[] = [
           "glyph": "手",
           "icon": "✋",
           "name": "Hand",
-          "meaning": "hand",
+          "meaning": "hand / action",
           "position": "whole"
         }
       ]
@@ -4462,19 +5678,27 @@ export const wordPool: PoolWord[] = [
       "Having a grocery store downstairs is super _____."
     ],
     "radical": {
-      "charIndex": 1,
-      "glyph": "亻",
-      "icon": "🧍",
-      "name": "Person",
-      "position": "left",
-      "breakdown": "亻 (person)",
+      "charIndex": 0,
+      "glyph": "方",
+      "icon": "🧭",
+      "name": "Direction / Square",
+      "position": "whole",
+      "breakdown": "方 (direction / method) + 亻/人 (person / human)",
       "parts": [
         {
+          "charIndex": 0,
+          "glyph": "方",
+          "icon": "🧭",
+          "name": "Direction / Square",
+          "meaning": "direction / method",
+          "position": "whole"
+        },
+        {
           "charIndex": 1,
-          "glyph": "亻",
+          "glyph": "亻/人",
           "icon": "🧍",
           "name": "Person",
-          "meaning": "person",
+          "meaning": "person / human",
           "position": "left"
         }
       ]
@@ -4494,11 +5718,29 @@ export const wordPool: PoolWord[] = [
     ],
     "radical": {
       "charIndex": 0,
-      "glyph": "我",
-      "icon": "🔍",
-      "name": "Root Form",
-      "position": "whole",
-      "breakdown": "我 carries the core character meaning"
+      "glyph": "戈",
+      "icon": "⚔️",
+      "name": "Halberd / Self",
+      "position": "right",
+      "breakdown": "戈 (weapon / self) + 慢 (ideograph)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "戈",
+          "icon": "⚔️",
+          "name": "Halberd / Self",
+          "meaning": "weapon / self",
+          "position": "right"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "慢",
+          "icon": "🈳",
+          "name": "Character",
+          "meaning": "ideograph",
+          "position": "whole"
+        }
+      ]
     }
   },
   {
@@ -4517,17 +5759,25 @@ export const wordPool: PoolWord[] = [
       "charIndex": 0,
       "glyph": "辶",
       "icon": "🛤️",
-      "name": "Path / Movement",
+      "name": "Path / Walk",
       "position": "left",
-      "breakdown": "辶 (path / movement)",
+      "breakdown": "辶 (path / movement) + 者 (old / person)",
       "parts": [
         {
           "charIndex": 0,
           "glyph": "辶",
           "icon": "🛤️",
-          "name": "Path / Movement",
+          "name": "Path / Walk",
           "meaning": "path / movement",
           "position": "left"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "者",
+          "icon": "🧍",
+          "name": "Person / One Who",
+          "meaning": "old / person",
+          "position": "whole"
         }
       ]
     }
@@ -4548,15 +5798,15 @@ export const wordPool: PoolWord[] = [
       "charIndex": 0,
       "glyph": "糸",
       "icon": "🧵",
-      "name": "Thread / Tie",
+      "name": "Thread",
       "position": "left",
-      "breakdown": "糸 (thread / tie) + 人 (person)",
+      "breakdown": "糸 (thread / tie) + 人 (person / human)",
       "parts": [
         {
           "charIndex": 0,
           "glyph": "糸",
           "icon": "🧵",
-          "name": "Thread / Tie",
+          "name": "Thread",
           "meaning": "thread / tie",
           "position": "left"
         },
@@ -4565,7 +5815,7 @@ export const wordPool: PoolWord[] = [
           "glyph": "人",
           "icon": "🧍",
           "name": "Person",
-          "meaning": "person",
+          "meaning": "person / human",
           "position": "whole"
         }
       ]
@@ -4584,19 +5834,27 @@ export const wordPool: PoolWord[] = [
       "Stories told of a solitary _____ living high in the mountains."
     ],
     "radical": {
-      "charIndex": 1,
-      "glyph": "人",
-      "icon": "🧍",
-      "name": "Person",
+      "charIndex": 0,
+      "glyph": "玄",
+      "icon": "🌑",
+      "name": "Dark / Deep",
       "position": "whole",
-      "breakdown": "人 (person)",
+      "breakdown": "玄 (mysterious / deep) + 人 (person / human)",
       "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "玄",
+          "icon": "🌑",
+          "name": "Dark / Deep",
+          "meaning": "mysterious / deep",
+          "position": "whole"
+        },
         {
           "charIndex": 1,
           "glyph": "人",
           "icon": "🧍",
           "name": "Person",
-          "meaning": "person",
+          "meaning": "person / human",
           "position": "whole"
         }
       ]
@@ -4615,13 +5873,21 @@ export const wordPool: PoolWord[] = [
       "Sentry guards the narrow mountain _____ day and night."
     ],
     "radical": {
-      "charIndex": 1,
-      "glyph": "門",
-      "icon": "🚪",
-      "name": "Gate / Door",
-      "position": "top",
-      "breakdown": "門 (gate / door)",
+      "charIndex": 0,
+      "glyph": "玄",
+      "icon": "🌑",
+      "name": "Dark / Deep",
+      "position": "whole",
+      "breakdown": "玄 (mysterious / deep) + 門 (gate / door)",
       "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "玄",
+          "icon": "🌑",
+          "name": "Dark / Deep",
+          "meaning": "mysterious / deep",
+          "position": "whole"
+        },
         {
           "charIndex": 1,
           "glyph": "門",
@@ -4647,11 +5913,29 @@ export const wordPool: PoolWord[] = [
     ],
     "radical": {
       "charIndex": 0,
-      "glyph": "部",
-      "icon": "🔍",
-      "name": "Root Form",
-      "position": "whole",
-      "breakdown": "部 carries the core character meaning"
+      "glyph": "阝/邑",
+      "icon": "🏘️",
+      "name": "City / Mound",
+      "position": "right",
+      "breakdown": "阝/邑 (town / place) + 屋 (house / shop)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "阝/邑",
+          "icon": "🏘️",
+          "name": "City / Mound",
+          "meaning": "town / place",
+          "position": "right"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "屋",
+          "icon": "🏠",
+          "name": "Roof / Shop",
+          "meaning": "house / shop",
+          "position": "whole"
+        }
+      ]
     }
   },
   {
@@ -4669,10 +5953,28 @@ export const wordPool: PoolWord[] = [
     "radical": {
       "charIndex": 0,
       "glyph": "台",
-      "icon": "🔍",
-      "name": "Root Form",
+      "icon": "🏛️",
+      "name": "Platform",
       "position": "whole",
-      "breakdown": "台 carries the core character meaning"
+      "breakdown": "台 (stand / platform) + 斤 (axe / fresh)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "台",
+          "icon": "🏛️",
+          "name": "Platform",
+          "meaning": "stand / platform",
+          "position": "whole"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "斤",
+          "icon": "🪓",
+          "name": "Axe / Cut",
+          "meaning": "axe / fresh",
+          "position": "right"
+        }
+      ]
     }
   },
   {
@@ -4693,7 +5995,7 @@ export const wordPool: PoolWord[] = [
       "icon": "☀️",
       "name": "Sun / Time",
       "position": "left",
-      "breakdown": "日 (sun / time) + 言 (speech)",
+      "breakdown": "日 (sun / time) + 讠/言 (speech / words)",
       "parts": [
         {
           "charIndex": 0,
@@ -4705,10 +6007,10 @@ export const wordPool: PoolWord[] = [
         },
         {
           "charIndex": 1,
-          "glyph": "言",
+          "glyph": "讠/言",
           "icon": "💬",
           "name": "Speech",
-          "meaning": "speech",
+          "meaning": "speech / words",
           "position": "left"
         }
       ]
@@ -4727,20 +6029,28 @@ export const wordPool: PoolWord[] = [
       "The instructor showed how to _____ cleanly in one motion."
     ],
     "radical": {
-      "charIndex": 1,
-      "glyph": "刀",
-      "icon": "⚔️",
-      "name": "Blade / Cut",
+      "charIndex": 0,
+      "glyph": "足",
+      "icon": "🦶",
+      "name": "Foot / Step",
       "position": "left",
-      "breakdown": "刀 (blade / cut)",
+      "breakdown": "足 (foot / step) + 刂/刀 (blade / cut)",
       "parts": [
         {
+          "charIndex": 0,
+          "glyph": "足",
+          "icon": "🦶",
+          "name": "Foot / Step",
+          "meaning": "foot / step",
+          "position": "left"
+        },
+        {
           "charIndex": 1,
-          "glyph": "刀",
+          "glyph": "刂/刀",
           "icon": "⚔️",
           "name": "Blade / Cut",
           "meaning": "blade / cut",
-          "position": "left"
+          "position": "right"
         }
       ]
     }
@@ -4759,19 +6069,27 @@ export const wordPool: PoolWord[] = [
     ],
     "radical": {
       "charIndex": 0,
-      "glyph": "氵",
+      "glyph": "氵/水",
       "icon": "💧",
       "name": "Water",
       "position": "left",
-      "breakdown": "氵 (water)",
+      "breakdown": "氵/水 (water / liquid) + 文 (writing / script)",
       "parts": [
         {
           "charIndex": 0,
-          "glyph": "氵",
+          "glyph": "氵/水",
           "icon": "💧",
           "name": "Water",
-          "meaning": "water",
+          "meaning": "water / liquid",
           "position": "left"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "文",
+          "icon": "📜",
+          "name": "Writing / Culture",
+          "meaning": "writing / script",
+          "position": "whole"
         }
       ]
     }
@@ -4792,17 +6110,25 @@ export const wordPool: PoolWord[] = [
       "charIndex": 0,
       "glyph": "辶",
       "icon": "🛤️",
-      "name": "Path / Movement",
+      "name": "Path / Walk",
       "position": "left",
-      "breakdown": "辶 (path / movement)",
+      "breakdown": "辶 (path / movement) + 事 (affair / event)",
       "parts": [
         {
           "charIndex": 0,
           "glyph": "辶",
           "icon": "🛤️",
-          "name": "Path / Movement",
+          "name": "Path / Walk",
           "meaning": "path / movement",
           "position": "left"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "事",
+          "icon": "📋",
+          "name": "Matter / Affair",
+          "meaning": "affair / event",
+          "position": "whole"
         }
       ]
     }
@@ -4821,18 +6147,18 @@ export const wordPool: PoolWord[] = [
     ],
     "radical": {
       "charIndex": 0,
-      "glyph": "言",
+      "glyph": "讠/言",
       "icon": "💬",
       "name": "Speech",
       "position": "left",
-      "breakdown": "言 (speech) + 亻/人 (person)",
+      "breakdown": "讠/言 (speech / words) + 亻/人 (person / human)",
       "parts": [
         {
           "charIndex": 0,
-          "glyph": "言",
+          "glyph": "讠/言",
           "icon": "💬",
           "name": "Speech",
-          "meaning": "speech",
+          "meaning": "speech / words",
           "position": "left"
         },
         {
@@ -4840,8 +6166,8 @@ export const wordPool: PoolWord[] = [
           "glyph": "亻/人",
           "icon": "🧍",
           "name": "Person",
-          "meaning": "person",
-          "position": "whole"
+          "meaning": "person / human",
+          "position": "left"
         }
       ]
     }
@@ -4859,18 +6185,26 @@ export const wordPool: PoolWord[] = [
       "Surveyors spent the afternoon trying to _____ the boundary lines."
     ],
     "radical": {
-      "charIndex": 1,
-      "glyph": "宀",
-      "icon": "🏠",
-      "name": "Roof / House",
-      "position": "top",
-      "breakdown": "宀 (roof / house)",
+      "charIndex": 0,
+      "glyph": "勘",
+      "icon": "🧮",
+      "name": "Intuition / Check",
+      "position": "whole",
+      "breakdown": "勘 (check / effort) + 宀 (roof / house)",
       "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "勘",
+          "icon": "🧮",
+          "name": "Intuition / Check",
+          "meaning": "check / effort",
+          "position": "whole"
+        },
         {
           "charIndex": 1,
           "glyph": "宀",
           "icon": "🏠",
-          "name": "Roof / House",
+          "name": "Roof / Home",
           "meaning": "roof / house",
           "position": "top"
         }
@@ -4890,20 +6224,28 @@ export const wordPool: PoolWord[] = [
       "An official decree granted _____ to the petitioners."
     ],
     "radical": {
-      "charIndex": 1,
-      "glyph": "儿",
-      "icon": "🧒",
-      "name": "Person / Legs",
-      "position": "whole",
-      "breakdown": "儿 (person / legs)",
+      "charIndex": 0,
+      "glyph": "彳",
+      "icon": "🚶",
+      "name": "Step",
+      "position": "left",
+      "breakdown": "彳 (walk / step) + 儿 (person / legs)",
       "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "彳",
+          "icon": "🚶",
+          "name": "Step",
+          "meaning": "walk / step",
+          "position": "left"
+        },
         {
           "charIndex": 1,
           "glyph": "儿",
           "icon": "🧒",
           "name": "Person / Legs",
           "meaning": "person / legs",
-          "position": "whole"
+          "position": "bottom"
         }
       ]
     }
@@ -4926,7 +6268,7 @@ export const wordPool: PoolWord[] = [
       "icon": "🌾",
       "name": "Grain / Rice",
       "position": "left",
-      "breakdown": "米 (grain / rice) + 口 (mouth)",
+      "breakdown": "米 (grain / rice) + 口 (mouth / voice)",
       "parts": [
         {
           "charIndex": 0,
@@ -4941,7 +6283,7 @@ export const wordPool: PoolWord[] = [
           "glyph": "口",
           "icon": "👄",
           "name": "Mouth",
-          "meaning": "mouth",
+          "meaning": "mouth / voice",
           "position": "left"
         }
       ]
@@ -4961,26 +6303,26 @@ export const wordPool: PoolWord[] = [
     ],
     "radical": {
       "charIndex": 0,
-      "glyph": "言",
+      "glyph": "讠/言",
       "icon": "💬",
       "name": "Speech",
       "position": "left",
-      "breakdown": "言 (speech) + 忄 (heart / mind)",
+      "breakdown": "讠/言 (speech / words) + 忄/心 (heart / emotion)",
       "parts": [
         {
           "charIndex": 0,
-          "glyph": "言",
+          "glyph": "讠/言",
           "icon": "💬",
           "name": "Speech",
-          "meaning": "speech",
+          "meaning": "speech / words",
           "position": "left"
         },
         {
           "charIndex": 1,
-          "glyph": "忄",
+          "glyph": "忄/心",
           "icon": "❤️",
           "name": "Heart / Mind",
-          "meaning": "heart / mind",
+          "meaning": "heart / emotion",
           "position": "left"
         }
       ]
@@ -5004,14 +6346,22 @@ export const wordPool: PoolWord[] = [
       "icon": "✋",
       "name": "Hand",
       "position": "whole",
-      "breakdown": "手 (hand)",
+      "breakdown": "手 (hand / action) + 当 (ideograph)",
       "parts": [
         {
           "charIndex": 0,
           "glyph": "手",
           "icon": "✋",
           "name": "Hand",
-          "meaning": "hand",
+          "meaning": "hand / action",
+          "position": "whole"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "当",
+          "icon": "🈳",
+          "name": "Character",
+          "meaning": "ideograph",
           "position": "whole"
         }
       ]
@@ -5031,25 +6381,33 @@ export const wordPool: PoolWord[] = [
     ],
     "radical": {
       "charIndex": 0,
-      "glyph": "忄/心",
-      "icon": "❤️",
-      "name": "Heart / Mind",
-      "position": "whole",
-      "breakdown": "忄/心 (heart / mind) + 土 (earth / ground)",
+      "glyph": "音",
+      "icon": "🔊",
+      "name": "Sound",
+      "position": "top",
+      "breakdown": "音 (sound / voice) + 心 (heart / intent) + 土 (earth / ground)",
       "parts": [
         {
           "charIndex": 0,
-          "glyph": "忄/心",
+          "glyph": "音",
+          "icon": "🔊",
+          "name": "Sound",
+          "meaning": "sound / voice",
+          "position": "top"
+        },
+        {
+          "charIndex": 0,
+          "glyph": "心",
           "icon": "❤️",
-          "name": "Heart / Mind",
-          "meaning": "heart / mind",
-          "position": "whole"
+          "name": "Heart",
+          "meaning": "heart / intent",
+          "position": "bottom"
         },
         {
           "charIndex": 1,
           "glyph": "土",
           "icon": "🌍",
-          "name": "Earth / Ground",
+          "name": "Earth",
           "meaning": "earth / ground",
           "position": "left"
         }
@@ -5074,14 +6432,22 @@ export const wordPool: PoolWord[] = [
       "icon": "🌬️",
       "name": "Wind",
       "position": "whole",
-      "breakdown": "風 (wind)",
+      "breakdown": "風 (wind / air) + 俗 (person / custom)",
       "parts": [
         {
           "charIndex": 0,
           "glyph": "風",
           "icon": "🌬️",
           "name": "Wind",
-          "meaning": "wind",
+          "meaning": "wind / air",
+          "position": "whole"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "俗",
+          "icon": "🎭",
+          "name": "Custom",
+          "meaning": "person / custom",
           "position": "whole"
         }
       ]
@@ -5104,15 +6470,23 @@ export const wordPool: PoolWord[] = [
       "glyph": "忄/心",
       "icon": "❤️",
       "name": "Heart / Mind",
-      "position": "whole",
-      "breakdown": "忄/心 (heart / mind)",
+      "position": "left",
+      "breakdown": "忄/心 (heart / emotion) + 須 (beard / necessary)",
       "parts": [
         {
           "charIndex": 0,
           "glyph": "忄/心",
           "icon": "❤️",
           "name": "Heart / Mind",
-          "meaning": "heart / mind",
+          "meaning": "heart / emotion",
+          "position": "left"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "須",
+          "icon": "⏰",
+          "name": "Must / Need",
+          "meaning": "beard / necessary",
           "position": "whole"
         }
       ]
@@ -5136,14 +6510,14 @@ export const wordPool: PoolWord[] = [
       "icon": "🌧️",
       "name": "Weather / Sky",
       "position": "top",
-      "breakdown": "雨 (weather / sky) + 車 (vehicle)",
+      "breakdown": "雨 (rain / weather) + 車 (vehicle / wheel)",
       "parts": [
         {
           "charIndex": 0,
           "glyph": "雨",
           "icon": "🌧️",
           "name": "Weather / Sky",
-          "meaning": "weather / sky",
+          "meaning": "rain / weather",
           "position": "top"
         },
         {
@@ -5151,7 +6525,7 @@ export const wordPool: PoolWord[] = [
           "glyph": "車",
           "icon": "🚗",
           "name": "Vehicle",
-          "meaning": "vehicle",
+          "meaning": "vehicle / wheel",
           "position": "whole"
         }
       ]
@@ -5170,18 +6544,26 @@ export const wordPool: PoolWord[] = [
       "The dentist applied a local _____ before starting the procedure."
     ],
     "radical": {
-      "charIndex": 1,
-      "glyph": "艹",
+      "charIndex": 0,
+      "glyph": "麻",
       "icon": "🌿",
-      "name": "Plant / Herb",
-      "position": "top",
-      "breakdown": "艹 (plant / herb)",
+      "name": "Hemp",
+      "position": "whole",
+      "breakdown": "麻 (hemp / numb) + 艹 (plant / herb)",
       "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "麻",
+          "icon": "🌿",
+          "name": "Hemp",
+          "meaning": "hemp / numb",
+          "position": "whole"
+        },
         {
           "charIndex": 1,
           "glyph": "艹",
           "icon": "🌿",
-          "name": "Plant / Herb",
+          "name": "Plant / Grass",
           "meaning": "plant / herb",
           "position": "top"
         }
@@ -5206,7 +6588,7 @@ export const wordPool: PoolWord[] = [
       "icon": "🌾",
       "name": "Grain / Rice",
       "position": "left",
-      "breakdown": "米 (grain / rice)",
+      "breakdown": "米 (grain / rice) + 王 (jade / royal)",
       "parts": [
         {
           "charIndex": 0,
@@ -5214,6 +6596,14 @@ export const wordPool: PoolWord[] = [
           "icon": "🌾",
           "name": "Grain / Rice",
           "meaning": "grain / rice",
+          "position": "left"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "王",
+          "icon": "👑",
+          "name": "Jade / King",
+          "meaning": "jade / royal",
           "position": "left"
         }
       ]
@@ -5237,14 +6627,14 @@ export const wordPool: PoolWord[] = [
       "icon": "👄",
       "name": "Mouth",
       "position": "left",
-      "breakdown": "口 (mouth) + 口 (mouth)",
+      "breakdown": "口 (mouth / voice) + 口 (mouth / voice)",
       "parts": [
         {
           "charIndex": 0,
           "glyph": "口",
           "icon": "👄",
           "name": "Mouth",
-          "meaning": "mouth",
+          "meaning": "mouth / voice",
           "position": "left"
         },
         {
@@ -5252,7 +6642,7 @@ export const wordPool: PoolWord[] = [
           "glyph": "口",
           "icon": "👄",
           "name": "Mouth",
-          "meaning": "mouth",
+          "meaning": "mouth / voice",
           "position": "left"
         }
       ]
@@ -5272,25 +6662,25 @@ export const wordPool: PoolWord[] = [
     ],
     "radical": {
       "charIndex": 0,
-      "glyph": "火",
+      "glyph": "灬/火",
       "icon": "🔥",
       "name": "Fire",
       "position": "left",
-      "breakdown": "火 (fire) + 艹 (plant / herb)",
+      "breakdown": "灬/火 (fire / heat) + 艹 (plant / herb)",
       "parts": [
         {
           "charIndex": 0,
-          "glyph": "火",
+          "glyph": "灬/火",
           "icon": "🔥",
           "name": "Fire",
-          "meaning": "fire",
+          "meaning": "fire / heat",
           "position": "left"
         },
         {
           "charIndex": 1,
           "glyph": "艹",
           "icon": "🌿",
-          "name": "Plant / Herb",
+          "name": "Plant / Grass",
           "meaning": "plant / herb",
           "position": "top"
         }
@@ -5311,26 +6701,26 @@ export const wordPool: PoolWord[] = [
     ],
     "radical": {
       "charIndex": 0,
-      "glyph": "亻",
+      "glyph": "亻/人",
       "icon": "🧍",
       "name": "Person",
       "position": "left",
-      "breakdown": "亻 (person) + 亻 (person)",
+      "breakdown": "亻/人 (person / human) + 亻/人 (person / human)",
       "parts": [
         {
           "charIndex": 0,
-          "glyph": "亻",
+          "glyph": "亻/人",
           "icon": "🧍",
           "name": "Person",
-          "meaning": "person",
+          "meaning": "person / human",
           "position": "left"
         },
         {
           "charIndex": 1,
-          "glyph": "亻",
+          "glyph": "亻/人",
           "icon": "🧍",
           "name": "Person",
-          "meaning": "person",
+          "meaning": "person / human",
           "position": "left"
         }
       ]
@@ -5350,11 +6740,29 @@ export const wordPool: PoolWord[] = [
     ],
     "radical": {
       "charIndex": 0,
-      "glyph": "監",
-      "icon": "🔍",
-      "name": "Root Form",
-      "position": "whole",
-      "breakdown": "監 carries the core character meaning"
+      "glyph": "皿",
+      "icon": "🥣",
+      "name": "Dish / Vessel",
+      "position": "bottom",
+      "breakdown": "皿 (bowl / dish) + 督 (uncle / eye)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "皿",
+          "icon": "🥣",
+          "name": "Dish / Vessel",
+          "meaning": "bowl / dish",
+          "position": "bottom"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "督",
+          "icon": "👁️",
+          "name": "Supervise",
+          "meaning": "uncle / eye",
+          "position": "whole"
+        }
+      ]
     }
   },
   {
@@ -5371,19 +6779,27 @@ export const wordPool: PoolWord[] = [
     ],
     "radical": {
       "charIndex": 0,
-      "glyph": "言",
+      "glyph": "讠/言",
       "icon": "💬",
       "name": "Speech",
       "position": "left",
-      "breakdown": "言 (speech)",
+      "breakdown": "讠/言 (speech / words) + 験 (horse / verify)",
       "parts": [
         {
           "charIndex": 0,
-          "glyph": "言",
+          "glyph": "讠/言",
           "icon": "💬",
           "name": "Speech",
-          "meaning": "speech",
+          "meaning": "speech / words",
           "position": "left"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "験",
+          "icon": "🔍",
+          "name": "Test / Verify",
+          "meaning": "horse / verify",
+          "position": "whole"
         }
       ]
     }
@@ -5404,16 +6820,16 @@ export const wordPool: PoolWord[] = [
       "charIndex": 0,
       "glyph": "貝",
       "icon": "💰",
-      "name": "Value / Wealth",
+      "name": "Wealth / Value",
       "position": "left",
-      "breakdown": "貝 (value / wealth) + 口 (mouth)",
+      "breakdown": "貝 (value / trade) + 口 (mouth / voice)",
       "parts": [
         {
           "charIndex": 0,
           "glyph": "貝",
           "icon": "💰",
-          "name": "Value / Wealth",
-          "meaning": "value / wealth",
+          "name": "Wealth / Value",
+          "meaning": "value / trade",
           "position": "left"
         },
         {
@@ -5421,7 +6837,7 @@ export const wordPool: PoolWord[] = [
           "glyph": "口",
           "icon": "👄",
           "name": "Mouth",
-          "meaning": "mouth",
+          "meaning": "mouth / voice",
           "position": "left"
         }
       ]
@@ -5445,7 +6861,7 @@ export const wordPool: PoolWord[] = [
       "icon": "👁️",
       "name": "Eye / Sight",
       "position": "left",
-      "breakdown": "目 (eye / sight) + 言 (speech)",
+      "breakdown": "目 (eye / sight) + 讠/言 (speech / words)",
       "parts": [
         {
           "charIndex": 0,
@@ -5457,10 +6873,10 @@ export const wordPool: PoolWord[] = [
         },
         {
           "charIndex": 1,
-          "glyph": "言",
+          "glyph": "讠/言",
           "icon": "💬",
           "name": "Speech",
-          "meaning": "speech",
+          "meaning": "speech / words",
           "position": "left"
         }
       ]
@@ -5481,10 +6897,28 @@ export const wordPool: PoolWord[] = [
     "radical": {
       "charIndex": 0,
       "glyph": "辞",
-      "icon": "🔍",
-      "name": "Root Form",
+      "icon": "📖",
+      "name": "Word / Resign",
       "position": "whole",
-      "breakdown": "辞 carries the core character meaning"
+      "breakdown": "辞 (tongue / spicy) + 書 (brush / book)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "辞",
+          "icon": "📖",
+          "name": "Word / Resign",
+          "meaning": "tongue / spicy",
+          "position": "whole"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "書",
+          "icon": "📚",
+          "name": "Book / Write",
+          "meaning": "brush / book",
+          "position": "whole"
+        }
+      ]
     }
   },
   {
@@ -5500,19 +6934,35 @@ export const wordPool: PoolWord[] = [
       "Collectors admired the vintage _____ displayed in the case."
     ],
     "radical": {
-      "charIndex": 2,
-      "glyph": "竹",
-      "icon": "🎋",
-      "name": "Bamboo",
-      "position": "top",
-      "breakdown": "竹 (bamboo)",
+      "charIndex": 0,
+      "glyph": "一",
+      "icon": "1️⃣",
+      "name": "One / Horizon",
+      "position": "whole",
+      "breakdown": "一 (one / unity) + 干 (even / shield) + 竹 (bamboo / craft)",
       "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "一",
+          "icon": "1️⃣",
+          "name": "One / Horizon",
+          "meaning": "one / unity",
+          "position": "whole"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "干",
+          "icon": "⚖️",
+          "name": "Dry / Even",
+          "meaning": "even / shield",
+          "position": "whole"
+        },
         {
           "charIndex": 2,
           "glyph": "竹",
           "icon": "🎋",
           "name": "Bamboo",
-          "meaning": "bamboo",
+          "meaning": "bamboo / craft",
           "position": "top"
         }
       ]
@@ -5532,11 +6982,21 @@ export const wordPool: PoolWord[] = [
     ],
     "radical": {
       "charIndex": 0,
-      "glyph": "駅",
-      "icon": "🔍",
-      "name": "Root Form",
-      "position": "whole",
-      "breakdown": "駅 carries the core character meaning"
+      "glyph": "馬",
+      "icon": "🐎",
+      "name": "Horse",
+      "position": "left",
+      "breakdown": "馬 (horse / transit)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "馬",
+          "icon": "🐎",
+          "name": "Horse",
+          "meaning": "horse / transit",
+          "position": "left"
+        }
+      ]
     }
   },
   {
@@ -5553,18 +7013,26 @@ export const wordPool: PoolWord[] = [
     ],
     "radical": {
       "charIndex": 0,
-      "glyph": "灬",
+      "glyph": "灬/火",
       "icon": "🔥",
       "name": "Fire",
-      "position": "whole",
-      "breakdown": "灬 (fire)",
+      "position": "left",
+      "breakdown": "灬/火 (fire / heat) + 事 (affair / event)",
       "parts": [
         {
           "charIndex": 0,
-          "glyph": "灬",
+          "glyph": "灬/火",
           "icon": "🔥",
           "name": "Fire",
-          "meaning": "fire",
+          "meaning": "fire / heat",
+          "position": "left"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "事",
+          "icon": "📋",
+          "name": "Matter / Affair",
+          "meaning": "affair / event",
           "position": "whole"
         }
       ]
@@ -5584,11 +7052,29 @@ export const wordPool: PoolWord[] = [
     ],
     "radical": {
       "charIndex": 0,
-      "glyph": "左",
-      "icon": "🔍",
-      "name": "Root Form",
-      "position": "whole",
-      "breakdown": "左 carries the core character meaning"
+      "glyph": "工",
+      "icon": "🔧",
+      "name": "Work / Craft",
+      "position": "left",
+      "breakdown": "工 (work / craft) + 右 (mouth / hand)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "工",
+          "icon": "🔧",
+          "name": "Work / Craft",
+          "meaning": "work / craft",
+          "position": "left"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "右",
+          "icon": "👉",
+          "name": "Right Side",
+          "meaning": "mouth / hand",
+          "position": "whole"
+        }
+      ]
     }
   },
   {
@@ -5606,10 +7092,28 @@ export const wordPool: PoolWord[] = [
     "radical": {
       "charIndex": 0,
       "glyph": "必",
-      "icon": "🔍",
-      "name": "Root Form",
+      "icon": "❗",
+      "name": "Must / Certain",
       "position": "whole",
-      "breakdown": "必 carries the core character meaning"
+      "breakdown": "必 (heart / certain) + 死 (bones / end)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "必",
+          "icon": "❗",
+          "name": "Must / Certain",
+          "meaning": "heart / certain",
+          "position": "whole"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "死",
+          "icon": "💀",
+          "name": "Death",
+          "meaning": "bones / end",
+          "position": "whole"
+        }
+      ]
     }
   },
   {
@@ -5629,16 +7133,24 @@ export const wordPool: PoolWord[] = [
       "glyph": "忄/心",
       "icon": "❤️",
       "name": "Heart / Mind",
-      "position": "whole",
-      "breakdown": "忄/心 (heart / mind)",
+      "position": "left",
+      "breakdown": "忄/心 (heart / emotion) + 豆 (bean / vessel)",
       "parts": [
         {
           "charIndex": 0,
           "glyph": "忄/心",
           "icon": "❤️",
           "name": "Heart / Mind",
-          "meaning": "heart / mind",
-          "position": "whole"
+          "meaning": "heart / emotion",
+          "position": "left"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "豆",
+          "icon": "🫘",
+          "name": "Bean",
+          "meaning": "bean / vessel",
+          "position": "left"
         }
       ]
     }
@@ -5657,18 +7169,18 @@ export const wordPool: PoolWord[] = [
     ],
     "radical": {
       "charIndex": 0,
-      "glyph": "钅",
+      "glyph": "钅/金",
       "icon": "🪙",
-      "name": "Metal",
+      "name": "Metal / Gold",
       "position": "left",
-      "breakdown": "钅 (metal) + 竹 (bamboo)",
+      "breakdown": "钅/金 (metal / coin) + 竹 (bamboo / craft)",
       "parts": [
         {
           "charIndex": 0,
-          "glyph": "钅",
+          "glyph": "钅/金",
           "icon": "🪙",
-          "name": "Metal",
-          "meaning": "metal",
+          "name": "Metal / Gold",
+          "meaning": "metal / coin",
           "position": "left"
         },
         {
@@ -5676,7 +7188,7 @@ export const wordPool: PoolWord[] = [
           "glyph": "竹",
           "icon": "🎋",
           "name": "Bamboo",
-          "meaning": "bamboo",
+          "meaning": "bamboo / craft",
           "position": "top"
         }
       ]
@@ -5697,10 +7209,28 @@ export const wordPool: PoolWord[] = [
     "radical": {
       "charIndex": 0,
       "glyph": "雑",
-      "icon": "🔍",
-      "name": "Root Form",
+      "icon": "📚",
+      "name": "Mixed / Misc",
       "position": "whole",
-      "breakdown": "雑 carries the core character meaning"
+      "breakdown": "雑 (gather / bird) + 誌 (speech / record)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "雑",
+          "icon": "📚",
+          "name": "Mixed / Misc",
+          "meaning": "gather / bird",
+          "position": "whole"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "誌",
+          "icon": "📝",
+          "name": "Record / Magazine",
+          "meaning": "speech / record",
+          "position": "whole"
+        }
+      ]
     }
   },
   {
@@ -5716,19 +7246,27 @@ export const wordPool: PoolWord[] = [
       "He stayed up past midnight to finish the final chapter of the _____."
     ],
     "radical": {
-      "charIndex": 1,
-      "glyph": "言",
-      "icon": "💬",
-      "name": "Speech",
-      "position": "left",
-      "breakdown": "言 (speech)",
+      "charIndex": 0,
+      "glyph": "小",
+      "icon": "🔹",
+      "name": "Small",
+      "position": "whole",
+      "breakdown": "小 (small / fine) + 讠/言 (speech / words)",
       "parts": [
         {
+          "charIndex": 0,
+          "glyph": "小",
+          "icon": "🔹",
+          "name": "Small",
+          "meaning": "small / fine",
+          "position": "whole"
+        },
+        {
           "charIndex": 1,
-          "glyph": "言",
+          "glyph": "讠/言",
           "icon": "💬",
           "name": "Speech",
-          "meaning": "speech",
+          "meaning": "speech / words",
           "position": "left"
         }
       ]
@@ -5748,18 +7286,18 @@ export const wordPool: PoolWord[] = [
     ],
     "radical": {
       "charIndex": 0,
-      "glyph": "言",
+      "glyph": "讠/言",
       "icon": "💬",
       "name": "Speech",
       "position": "left",
-      "breakdown": "言 (speech) + 人 (person)",
+      "breakdown": "讠/言 (speech / words) + 人 (person / human)",
       "parts": [
         {
           "charIndex": 0,
-          "glyph": "言",
+          "glyph": "讠/言",
           "icon": "💬",
           "name": "Speech",
-          "meaning": "speech",
+          "meaning": "speech / words",
           "position": "left"
         },
         {
@@ -5767,7 +7305,7 @@ export const wordPool: PoolWord[] = [
           "glyph": "人",
           "icon": "🧍",
           "name": "Person",
-          "meaning": "person",
+          "meaning": "person / human",
           "position": "whole"
         }
       ]
@@ -5786,18 +7324,26 @@ export const wordPool: PoolWord[] = [
       "Turpentine and linseed oil scented the _____’s studio."
     ],
     "radical": {
-      "charIndex": 1,
-      "glyph": "宀",
-      "icon": "🏠",
-      "name": "Roof / House",
-      "position": "top",
-      "breakdown": "宀 (roof / house)",
+      "charIndex": 0,
+      "glyph": "画",
+      "icon": "🖼️",
+      "name": "Picture",
+      "position": "whole",
+      "breakdown": "画 (frame / drawing) + 宀 (roof / house)",
       "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "画",
+          "icon": "🖼️",
+          "name": "Picture",
+          "meaning": "frame / drawing",
+          "position": "whole"
+        },
         {
           "charIndex": 1,
           "glyph": "宀",
           "icon": "🏠",
-          "name": "Roof / House",
+          "name": "Roof / Home",
           "meaning": "roof / house",
           "position": "top"
         }
@@ -5817,19 +7363,35 @@ export const wordPool: PoolWord[] = [
       "The _____ adjusted the microphone stand before the encore."
     ],
     "radical": {
-      "charIndex": 1,
-      "glyph": "手",
-      "icon": "✋",
-      "name": "Hand",
-      "position": "whole",
-      "breakdown": "手 (hand)",
+      "charIndex": 0,
+      "glyph": "哥",
+      "icon": "🗣️",
+      "name": "Chant",
+      "position": "left",
+      "breakdown": "哥 (chant / melody) + 欠 (breath / sing) + 手 (hand / action)",
       "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "哥",
+          "icon": "🗣️",
+          "name": "Chant",
+          "meaning": "chant / melody",
+          "position": "left"
+        },
+        {
+          "charIndex": 0,
+          "glyph": "欠",
+          "icon": "🌬️",
+          "name": "Breath",
+          "meaning": "breath / sing",
+          "position": "right"
+        },
         {
           "charIndex": 1,
           "glyph": "手",
           "icon": "✋",
           "name": "Hand",
-          "meaning": "hand",
+          "meaning": "hand / action",
           "position": "whole"
         }
       ]
@@ -5851,15 +7413,15 @@ export const wordPool: PoolWord[] = [
       "charIndex": 0,
       "glyph": "辶",
       "icon": "🛤️",
-      "name": "Path / Movement",
+      "name": "Path / Walk",
       "position": "left",
-      "breakdown": "辶 (path / movement) + 手 (hand)",
+      "breakdown": "辶 (path / movement) + 手 (hand / action)",
       "parts": [
         {
           "charIndex": 0,
           "glyph": "辶",
           "icon": "🛤️",
-          "name": "Path / Movement",
+          "name": "Path / Walk",
           "meaning": "path / movement",
           "position": "left"
         },
@@ -5868,7 +7430,7 @@ export const wordPool: PoolWord[] = [
           "glyph": "手",
           "icon": "✋",
           "name": "Hand",
-          "meaning": "hand",
+          "meaning": "hand / action",
           "position": "whole"
         }
       ]
@@ -5890,17 +7452,25 @@ export const wordPool: PoolWord[] = [
       "charIndex": 0,
       "glyph": "糸",
       "icon": "🧵",
-      "name": "Thread / Tie",
+      "name": "Thread",
       "position": "left",
-      "breakdown": "糸 (thread / tie)",
+      "breakdown": "糸 (thread / tie) + 習 (feathers / practice)",
       "parts": [
         {
           "charIndex": 0,
           "glyph": "糸",
           "icon": "🧵",
-          "name": "Thread / Tie",
+          "name": "Thread",
           "meaning": "thread / tie",
           "position": "left"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "習",
+          "icon": "🪶",
+          "name": "Learn / Practice",
+          "meaning": "feathers / practice",
+          "position": "whole"
         }
       ]
     }
@@ -5920,10 +7490,28 @@ export const wordPool: PoolWord[] = [
     "radical": {
       "charIndex": 0,
       "glyph": "予",
-      "icon": "🔍",
-      "name": "Root Form",
+      "icon": "📅",
+      "name": "Beforehand",
       "position": "whole",
-      "breakdown": "予 carries the core character meaning"
+      "breakdown": "予 (advance / give) + 習 (feathers / practice)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "予",
+          "icon": "📅",
+          "name": "Beforehand",
+          "meaning": "advance / give",
+          "position": "whole"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "習",
+          "icon": "🪶",
+          "name": "Learn / Practice",
+          "meaning": "feathers / practice",
+          "position": "whole"
+        }
+      ]
     }
   },
   {
@@ -5941,10 +7529,28 @@ export const wordPool: PoolWord[] = [
     "radical": {
       "charIndex": 0,
       "glyph": "復",
-      "icon": "🔍",
-      "name": "Root Form",
+      "icon": "🔙",
+      "name": "Return / Repeat",
       "position": "whole",
-      "breakdown": "復 carries the core character meaning"
+      "breakdown": "復 (step / return) + 習 (feathers / practice)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "復",
+          "icon": "🔙",
+          "name": "Return / Repeat",
+          "meaning": "step / return",
+          "position": "whole"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "習",
+          "icon": "🪶",
+          "name": "Learn / Practice",
+          "meaning": "feathers / practice",
+          "position": "whole"
+        }
+      ]
     }
   },
   {
@@ -5962,10 +7568,28 @@ export const wordPool: PoolWord[] = [
     "radical": {
       "charIndex": 0,
       "glyph": "連",
-      "icon": "🔍",
-      "name": "Root Form",
+      "icon": "🔗",
+      "name": "Link / Connect",
       "position": "whole",
-      "breakdown": "連 carries the core character meaning"
+      "breakdown": "連 (path / vehicle) + 絡 (thread / each)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "連",
+          "icon": "🔗",
+          "name": "Link / Connect",
+          "meaning": "path / vehicle",
+          "position": "whole"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "絡",
+          "icon": "🕸️",
+          "name": "Entwine / Contact",
+          "meaning": "thread / each",
+          "position": "whole"
+        }
+      ]
     }
   },
   {
@@ -5981,20 +7605,28 @@ export const wordPool: PoolWord[] = [
       "Everyone agreed to _____ by the fountain ten minutes early."
     ],
     "radical": {
-      "charIndex": 1,
-      "glyph": "亻/人",
-      "icon": "🧍",
-      "name": "Person",
+      "charIndex": 0,
+      "glyph": "集",
+      "icon": "🎯",
+      "name": "Gather",
       "position": "whole",
-      "breakdown": "亻/人 (person)",
+      "breakdown": "集 (birds / tree) + 亻/人 (person / human)",
       "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "集",
+          "icon": "🎯",
+          "name": "Gather",
+          "meaning": "birds / tree",
+          "position": "whole"
+        },
         {
           "charIndex": 1,
           "glyph": "亻/人",
           "icon": "🧍",
           "name": "Person",
-          "meaning": "person",
-          "position": "whole"
+          "meaning": "person / human",
+          "position": "left"
         }
       ]
     }
@@ -6013,11 +7645,29 @@ export const wordPool: PoolWord[] = [
     ],
     "radical": {
       "charIndex": 0,
-      "glyph": "解",
-      "icon": "🔍",
-      "name": "Root Form",
-      "position": "whole",
-      "breakdown": "解 carries the core character meaning"
+      "glyph": "角",
+      "icon": "📐",
+      "name": "Angle / Horn",
+      "position": "left",
+      "breakdown": "角 (corner / horn) + 散 (strike / scatter)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "角",
+          "icon": "📐",
+          "name": "Angle / Horn",
+          "meaning": "corner / horn",
+          "position": "left"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "散",
+          "icon": "🍃",
+          "name": "Scatter",
+          "meaning": "strike / scatter",
+          "position": "whole"
+        }
+      ]
     }
   },
   {
@@ -6033,18 +7683,26 @@ export const wordPool: PoolWord[] = [
       "Tables fill up on weekends unless you call ahead for a _____."
     ],
     "radical": {
-      "charIndex": 1,
-      "glyph": "糸",
-      "icon": "🧵",
-      "name": "Thread / Tie",
-      "position": "left",
-      "breakdown": "糸 (thread / tie)",
+      "charIndex": 0,
+      "glyph": "予",
+      "icon": "📅",
+      "name": "Beforehand",
+      "position": "whole",
+      "breakdown": "予 (advance / give) + 糸 (thread / tie)",
       "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "予",
+          "icon": "📅",
+          "name": "Beforehand",
+          "meaning": "advance / give",
+          "position": "whole"
+        },
         {
           "charIndex": 1,
           "glyph": "糸",
           "icon": "🧵",
-          "name": "Thread / Tie",
+          "name": "Thread",
           "meaning": "thread / tie",
           "position": "left"
         }
@@ -6069,14 +7727,22 @@ export const wordPool: PoolWord[] = [
       "icon": "🍜",
       "name": "Food",
       "position": "whole",
-      "breakdown": "食 (food)",
+      "breakdown": "食 (food / meal) + 事 (affair / event)",
       "parts": [
         {
           "charIndex": 0,
           "glyph": "食",
           "icon": "🍜",
           "name": "Food",
-          "meaning": "food",
+          "meaning": "food / meal",
+          "position": "whole"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "事",
+          "icon": "📋",
+          "name": "Matter / Affair",
+          "meaning": "affair / event",
           "position": "whole"
         }
       ]
@@ -6097,10 +7763,28 @@ export const wordPool: PoolWord[] = [
     "radical": {
       "charIndex": 0,
       "glyph": "乾",
-      "icon": "🔍",
-      "name": "Root Form",
+      "icon": "🏜️",
+      "name": "Dry / Toast",
       "position": "whole",
-      "breakdown": "乾 carries the core character meaning"
+      "breakdown": "乾 (mist / dry) + 杯 (wood / cup)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "乾",
+          "icon": "🏜️",
+          "name": "Dry / Toast",
+          "meaning": "mist / dry",
+          "position": "whole"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "杯",
+          "icon": "🍶",
+          "name": "Cup",
+          "meaning": "wood / cup",
+          "position": "whole"
+        }
+      ]
     }
   },
   {
@@ -6117,11 +7801,29 @@ export const wordPool: PoolWord[] = [
     ],
     "radical": {
       "charIndex": 0,
-      "glyph": "砂",
-      "icon": "🔍",
-      "name": "Root Form",
-      "position": "whole",
-      "breakdown": "砂 carries the core character meaning"
+      "glyph": "石",
+      "icon": "🪨",
+      "name": "Stone",
+      "position": "left",
+      "breakdown": "石 (stone / mineral) + 糖 (rice / sweet)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "石",
+          "icon": "🪨",
+          "name": "Stone",
+          "meaning": "stone / mineral",
+          "position": "left"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "糖",
+          "icon": "🍬",
+          "name": "Sugar",
+          "meaning": "rice / sweet",
+          "position": "whole"
+        }
+      ]
     }
   },
   {
@@ -6137,19 +7839,27 @@ export const wordPool: PoolWord[] = [
       "A splash of _____ darkened the broth and added savory depth."
     ],
     "radical": {
-      "charIndex": 1,
-      "glyph": "氵",
-      "icon": "💧",
-      "name": "Water",
-      "position": "left",
-      "breakdown": "氵 (water)",
+      "charIndex": 0,
+      "glyph": "醤",
+      "icon": "🍶",
+      "name": "Sauce / Paste",
+      "position": "whole",
+      "breakdown": "醤 (ferment / paste) + 氵/水 (water / liquid)",
       "parts": [
         {
+          "charIndex": 0,
+          "glyph": "醤",
+          "icon": "🍶",
+          "name": "Sauce / Paste",
+          "meaning": "ferment / paste",
+          "position": "whole"
+        },
+        {
           "charIndex": 1,
-          "glyph": "氵",
+          "glyph": "氵/水",
           "icon": "💧",
           "name": "Water",
-          "meaning": "water",
+          "meaning": "water / liquid",
           "position": "left"
         }
       ]
@@ -6171,17 +7881,25 @@ export const wordPool: PoolWord[] = [
       "charIndex": 0,
       "glyph": "土",
       "icon": "🌍",
-      "name": "Earth / Ground",
+      "name": "Earth",
       "position": "left",
-      "breakdown": "土 (earth / ground)",
+      "breakdown": "土 (earth / ground) + 図 (enclosure / plan)",
       "parts": [
         {
           "charIndex": 0,
           "glyph": "土",
           "icon": "🌍",
-          "name": "Earth / Ground",
+          "name": "Earth",
           "meaning": "earth / ground",
           "position": "left"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "図",
+          "icon": "🗺️",
+          "name": "Diagram / Map",
+          "meaning": "enclosure / plan",
+          "position": "whole"
         }
       ]
     }
@@ -6199,20 +7917,44 @@ export const wordPool: PoolWord[] = [
       "Shuttles run every ten minutes between downtown and the _____."
     ],
     "radical": {
-      "charIndex": 1,
-      "glyph": "氵",
-      "icon": "💧",
-      "name": "Water",
-      "position": "left",
-      "breakdown": "氵 (water)",
+      "charIndex": 0,
+      "glyph": "穴",
+      "icon": "🕳️",
+      "name": "Cave / Space",
+      "position": "top",
+      "breakdown": "穴 (hollow / sky) + 工 (work / craft) + 氵 (water / sea) + 巷 (channel / harbor)",
       "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "穴",
+          "icon": "🕳️",
+          "name": "Cave / Space",
+          "meaning": "hollow / sky",
+          "position": "top"
+        },
+        {
+          "charIndex": 0,
+          "glyph": "工",
+          "icon": "🔧",
+          "name": "Work",
+          "meaning": "work / craft",
+          "position": "bottom"
+        },
         {
           "charIndex": 1,
           "glyph": "氵",
           "icon": "💧",
           "name": "Water",
-          "meaning": "water",
+          "meaning": "water / sea",
           "position": "left"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "巷",
+          "icon": "🛤️",
+          "name": "Lane",
+          "meaning": "channel / harbor",
+          "position": "right"
         }
       ]
     }
@@ -6235,14 +7977,14 @@ export const wordPool: PoolWord[] = [
       "icon": "💧",
       "name": "Water",
       "position": "whole",
-      "breakdown": "水 (water) + 目 (eye / sight)",
+      "breakdown": "水 (water / liquid) + 目 (eye / sight)",
       "parts": [
         {
           "charIndex": 0,
           "glyph": "水",
           "icon": "💧",
           "name": "Water",
-          "meaning": "water",
+          "meaning": "water / liquid",
           "position": "whole"
         },
         {
@@ -6274,7 +8016,7 @@ export const wordPool: PoolWord[] = [
       "icon": "💧",
       "name": "Water (水)",
       "position": "left",
-      "breakdown": "氵 (water) + 昜 (heat / warmth)",
+      "breakdown": "氵 (water) + 昜 (heat / warmth) + 气 (air / energy)",
       "parts": [
         {
           "charIndex": 0,
@@ -6291,6 +8033,14 @@ export const wordPool: PoolWord[] = [
           "name": "Sun / Heat",
           "meaning": "heat / warmth",
           "position": "right"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "气",
+          "icon": "💨",
+          "name": "Air / Spirit",
+          "meaning": "air / energy",
+          "position": "top"
         }
       ]
     }
@@ -6313,14 +8063,22 @@ export const wordPool: PoolWord[] = [
       "icon": "🐦",
       "name": "Bird",
       "position": "whole",
-      "breakdown": "鳥 (bird)",
+      "breakdown": "鳥 (bird / avian) + 居 (corpse / old)",
       "parts": [
         {
           "charIndex": 0,
           "glyph": "鳥",
           "icon": "🐦",
           "name": "Bird",
-          "meaning": "bird",
+          "meaning": "bird / avian",
+          "position": "whole"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "居",
+          "icon": "🏠",
+          "name": "Reside",
+          "meaning": "corpse / old",
           "position": "whole"
         }
       ]
@@ -6341,10 +8099,28 @@ export const wordPool: PoolWord[] = [
     "radical": {
       "charIndex": 0,
       "glyph": "為",
-      "icon": "🔍",
-      "name": "Root Form",
+      "icon": "🤝",
+      "name": "Do / For",
       "position": "whole",
-      "breakdown": "為 carries the core character meaning"
+      "breakdown": "為 (claw / act) + 替 (husbands / sun)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "為",
+          "icon": "🤝",
+          "name": "Do / For",
+          "meaning": "claw / act",
+          "position": "whole"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "替",
+          "icon": "🔄",
+          "name": "Replace / Exchange",
+          "meaning": "husbands / sun",
+          "position": "whole"
+        }
+      ]
     }
   },
   {
@@ -6365,7 +8141,7 @@ export const wordPool: PoolWord[] = [
       "icon": "👁️",
       "name": "Eye / Sight",
       "position": "left",
-      "breakdown": "目 (eye / sight)",
+      "breakdown": "目 (eye / sight) + 勿 (creature / thing)",
       "parts": [
         {
           "charIndex": 0,
@@ -6374,6 +8150,14 @@ export const wordPool: PoolWord[] = [
           "name": "Eye / Sight",
           "meaning": "eye / sight",
           "position": "left"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "勿",
+          "icon": "🚫",
+          "name": "Do Not / Thing",
+          "meaning": "creature / thing",
+          "position": "right"
         }
       ]
     }
@@ -6392,11 +8176,29 @@ export const wordPool: PoolWord[] = [
     ],
     "radical": {
       "charIndex": 0,
-      "glyph": "襖",
-      "icon": "🔍",
-      "name": "Root Form",
-      "position": "whole",
-      "breakdown": "襖 carries the core character meaning"
+      "glyph": "衤",
+      "icon": "👘",
+      "name": "Clothing (衣)",
+      "position": "left",
+      "breakdown": "衤 (fabric / garment) + 奥 (inner room / lining)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "衤",
+          "icon": "👘",
+          "name": "Clothing (衣)",
+          "meaning": "fabric / garment",
+          "position": "left"
+        },
+        {
+          "charIndex": 0,
+          "glyph": "奥",
+          "icon": "🏠",
+          "name": "Inner",
+          "meaning": "inner room / lining",
+          "position": "right"
+        }
+      ]
     }
   },
   {
@@ -6414,10 +8216,28 @@ export const wordPool: PoolWord[] = [
     "radical": {
       "charIndex": 0,
       "glyph": "羊",
-      "icon": "🔍",
-      "name": "Root Form",
+      "icon": "🐑",
+      "name": "Sheep",
       "position": "whole",
-      "breakdown": "羊 carries the core character meaning"
+      "breakdown": "羊 (sheep / ram) + 羹 (lamb / broth)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "羊",
+          "icon": "🐑",
+          "name": "Sheep",
+          "meaning": "sheep / ram",
+          "position": "whole"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "羹",
+          "icon": "🍲",
+          "name": "Thick Soup",
+          "meaning": "lamb / broth",
+          "position": "whole"
+        }
+      ]
     }
   },
   {
@@ -6434,18 +8254,18 @@ export const wordPool: PoolWord[] = [
     ],
     "radical": {
       "charIndex": 0,
-      "glyph": "钅",
+      "glyph": "钅/金",
       "icon": "🪙",
-      "name": "Metal",
+      "name": "Metal / Gold",
       "position": "left",
-      "breakdown": "钅 (metal) + 氵 (water) + 昜 (heat / warmth)",
+      "breakdown": "钅/金 (metal / coin) + 氵 (water) + 昜 (heat / warmth)",
       "parts": [
         {
           "charIndex": 0,
-          "glyph": "钅",
+          "glyph": "钅/金",
           "icon": "🪙",
-          "name": "Metal",
-          "meaning": "metal",
+          "name": "Metal / Gold",
+          "meaning": "metal / coin",
           "position": "left"
         },
         {
@@ -6481,19 +8301,27 @@ export const wordPool: PoolWord[] = [
     ],
     "radical": {
       "charIndex": 0,
-      "glyph": "氵",
+      "glyph": "氵/水",
       "icon": "💧",
       "name": "Water",
       "position": "left",
-      "breakdown": "氵 (water)",
+      "breakdown": "氵/水 (water / liquid) + 勿 (creature / thing)",
       "parts": [
         {
           "charIndex": 0,
-          "glyph": "氵",
+          "glyph": "氵/水",
           "icon": "💧",
           "name": "Water",
-          "meaning": "water",
+          "meaning": "water / liquid",
           "position": "left"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "勿",
+          "icon": "🚫",
+          "name": "Do Not / Thing",
+          "meaning": "creature / thing",
+          "position": "right"
         }
       ]
     }
@@ -6513,10 +8341,28 @@ export const wordPool: PoolWord[] = [
     "radical": {
       "charIndex": 0,
       "glyph": "佃",
-      "icon": "🔍",
-      "name": "Root Form",
+      "icon": "🌾",
+      "name": "Cultivate",
       "position": "whole",
-      "breakdown": "佃 carries the core character meaning"
+      "breakdown": "佃 (person / field) + 煮 (person / fire)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "佃",
+          "icon": "🌾",
+          "name": "Cultivate",
+          "meaning": "person / field",
+          "position": "whole"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "煮",
+          "icon": "🍲",
+          "name": "Boil / Simmer",
+          "meaning": "person / fire",
+          "position": "whole"
+        }
+      ]
     }
   },
   {
@@ -6535,17 +8381,25 @@ export const wordPool: PoolWord[] = [
       "charIndex": 0,
       "glyph": "貝",
       "icon": "💰",
-      "name": "Value / Wealth",
+      "name": "Wealth / Value",
       "position": "left",
-      "breakdown": "貝 (value / wealth)",
+      "breakdown": "貝 (value / trade) + 屋 (house / shop)",
       "parts": [
         {
           "charIndex": 0,
           "glyph": "貝",
           "icon": "💰",
-          "name": "Value / Wealth",
-          "meaning": "value / wealth",
+          "name": "Wealth / Value",
+          "meaning": "value / trade",
           "position": "left"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "屋",
+          "icon": "🏠",
+          "name": "Roof / Shop",
+          "meaning": "house / shop",
+          "position": "whole"
         }
       ]
     }
@@ -6565,10 +8419,28 @@ export const wordPool: PoolWord[] = [
     "radical": {
       "charIndex": 0,
       "glyph": "寄",
-      "icon": "🔍",
-      "name": "Root Form",
+      "icon": "🎁",
+      "name": "Send / Lodge",
       "position": "whole",
-      "breakdown": "寄 carries the core character meaning"
+      "breakdown": "寄 (roof / strange) + 付 (person / inch)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "寄",
+          "icon": "🎁",
+          "name": "Send / Lodge",
+          "meaning": "roof / strange",
+          "position": "whole"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "付",
+          "icon": "📎",
+          "name": "Attach / Give",
+          "meaning": "person / inch",
+          "position": "whole"
+        }
+      ]
     }
   },
   {
@@ -6588,22 +8460,22 @@ export const wordPool: PoolWord[] = [
       "glyph": "忄/心",
       "icon": "❤️",
       "name": "Heart / Mind",
-      "position": "whole",
-      "breakdown": "忄/心 (heart / mind) + 宀 (roof / house)",
+      "position": "left",
+      "breakdown": "忄/心 (heart / emotion) + 宀 (roof / house)",
       "parts": [
         {
           "charIndex": 0,
           "glyph": "忄/心",
           "icon": "❤️",
           "name": "Heart / Mind",
-          "meaning": "heart / mind",
-          "position": "whole"
+          "meaning": "heart / emotion",
+          "position": "left"
         },
         {
           "charIndex": 1,
           "glyph": "宀",
           "icon": "🏠",
-          "name": "Roof / House",
+          "name": "Roof / Home",
           "meaning": "roof / house",
           "position": "top"
         }
@@ -6624,18 +8496,18 @@ export const wordPool: PoolWord[] = [
     ],
     "radical": {
       "charIndex": 0,
-      "glyph": "氵",
+      "glyph": "氵/水",
       "icon": "💧",
       "name": "Water",
       "position": "left",
-      "breakdown": "氵 (water) + 水 (water)",
+      "breakdown": "氵/水 (water / liquid) + 水 (water / liquid)",
       "parts": [
         {
           "charIndex": 0,
-          "glyph": "氵",
+          "glyph": "氵/水",
           "icon": "💧",
           "name": "Water",
-          "meaning": "water",
+          "meaning": "water / liquid",
           "position": "left"
         },
         {
@@ -6643,7 +8515,7 @@ export const wordPool: PoolWord[] = [
           "glyph": "水",
           "icon": "💧",
           "name": "Water",
-          "meaning": "water",
+          "meaning": "water / liquid",
           "position": "whole"
         }
       ]
@@ -6664,10 +8536,28 @@ export const wordPool: PoolWord[] = [
     "radical": {
       "charIndex": 0,
       "glyph": "有",
-      "icon": "🔍",
-      "name": "Root Form",
+      "icon": "🤝",
+      "name": "Have / Exist",
       "position": "whole",
-      "breakdown": "有 carries the core character meaning"
+      "breakdown": "有 (hand / meat) + 為 (claw / act)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "有",
+          "icon": "🤝",
+          "name": "Have / Exist",
+          "meaning": "hand / meat",
+          "position": "whole"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "為",
+          "icon": "🤝",
+          "name": "Do / For",
+          "meaning": "claw / act",
+          "position": "whole"
+        }
+      ]
     }
   },
   {
@@ -6688,15 +8578,23 @@ export const wordPool: PoolWord[] = [
       "icon": "🎋",
       "name": "Bamboo",
       "position": "top",
-      "breakdown": "竹 (bamboo)",
+      "breakdown": "竹 (bamboo / craft) + 皿 (bowl / dish)",
       "parts": [
         {
           "charIndex": 0,
           "glyph": "竹",
           "icon": "🎋",
           "name": "Bamboo",
-          "meaning": "bamboo",
+          "meaning": "bamboo / craft",
           "position": "top"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "皿",
+          "icon": "🥣",
+          "name": "Dish / Vessel",
+          "meaning": "bowl / dish",
+          "position": "bottom"
         }
       ]
     }
@@ -6714,19 +8612,35 @@ export const wordPool: PoolWord[] = [
       "He arrived at the doorstep completely _____."
     ],
     "radical": {
-      "charIndex": 1,
-      "glyph": "手",
-      "icon": "✋",
-      "name": "Hand",
-      "position": "whole",
-      "breakdown": "手 (hand)",
+      "charIndex": 0,
+      "glyph": "穴",
+      "icon": "🕳️",
+      "name": "Cave / Space",
+      "position": "top",
+      "breakdown": "穴 (hollow / sky) + 工 (work / craft) + 手 (hand / action)",
       "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "穴",
+          "icon": "🕳️",
+          "name": "Cave / Space",
+          "meaning": "hollow / sky",
+          "position": "top"
+        },
+        {
+          "charIndex": 0,
+          "glyph": "工",
+          "icon": "🔧",
+          "name": "Work",
+          "meaning": "work / craft",
+          "position": "bottom"
+        },
         {
           "charIndex": 1,
           "glyph": "手",
           "icon": "✋",
           "name": "Hand",
-          "meaning": "hand",
+          "meaning": "hand / action",
           "position": "whole"
         }
       ]
@@ -6748,17 +8662,25 @@ export const wordPool: PoolWord[] = [
       "charIndex": 0,
       "glyph": "艹",
       "icon": "🌿",
-      "name": "Plant / Herb",
+      "name": "Plant / Grass",
       "position": "top",
-      "breakdown": "艹 (plant / herb)",
+      "breakdown": "艹 (plant / herb) + 者 (old / person)",
       "parts": [
         {
           "charIndex": 0,
           "glyph": "艹",
           "icon": "🌿",
-          "name": "Plant / Herb",
+          "name": "Plant / Grass",
           "meaning": "plant / herb",
           "position": "top"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "者",
+          "icon": "🧍",
+          "name": "Person / One Who",
+          "meaning": "old / person",
+          "position": "whole"
         }
       ]
     }
@@ -6778,10 +8700,28 @@ export const wordPool: PoolWord[] = [
     "radical": {
       "charIndex": 0,
       "glyph": "忍",
-      "icon": "🔍",
-      "name": "Root Form",
+      "icon": "🗡️",
+      "name": "Endure / Conceal",
       "position": "whole",
-      "breakdown": "忍 carries the core character meaning"
+      "breakdown": "忍 (blade / heart) + 者 (old / person)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "忍",
+          "icon": "🗡️",
+          "name": "Endure / Conceal",
+          "meaning": "blade / heart",
+          "position": "whole"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "者",
+          "icon": "🧍",
+          "name": "Person / One Who",
+          "meaning": "old / person",
+          "position": "whole"
+        }
+      ]
     }
   },
   {
@@ -6798,18 +8738,18 @@ export const wordPool: PoolWord[] = [
     ],
     "radical": {
       "charIndex": 0,
-      "glyph": "亻",
+      "glyph": "亻/人",
       "icon": "🧍",
       "name": "Person",
       "position": "left",
-      "breakdown": "亻 (person)",
+      "breakdown": "亻/人 (person / human)",
       "parts": [
         {
           "charIndex": 0,
-          "glyph": "亻",
+          "glyph": "亻/人",
           "icon": "🧍",
           "name": "Person",
-          "meaning": "person",
+          "meaning": "person / human",
           "position": "left"
         }
       ]
@@ -6828,19 +8768,27 @@ export const wordPool: PoolWord[] = [
       "One clever move put the opponent’s piece in _____."
     ],
     "radical": {
-      "charIndex": 1,
-      "glyph": "車",
-      "icon": "🚗",
-      "name": "Vehicle",
-      "position": "left",
-      "breakdown": "車 (vehicle)",
+      "charIndex": 0,
+      "glyph": "将",
+      "icon": "🎖️",
+      "name": "General / Lead",
+      "position": "whole",
+      "breakdown": "将 (inch / leader) + 車 (vehicle / wheel)",
       "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "将",
+          "icon": "🎖️",
+          "name": "General / Lead",
+          "meaning": "inch / leader",
+          "position": "whole"
+        },
         {
           "charIndex": 1,
           "glyph": "車",
           "icon": "🚗",
           "name": "Vehicle",
-          "meaning": "vehicle",
+          "meaning": "vehicle / wheel",
           "position": "left"
         }
       ]
@@ -6860,18 +8808,18 @@ export const wordPool: PoolWord[] = [
     ],
     "radical": {
       "charIndex": 0,
-      "glyph": "氵",
+      "glyph": "氵/水",
       "icon": "💧",
       "name": "Water",
       "position": "left",
-      "breakdown": "氵 (water) + 人 (person)",
+      "breakdown": "氵/水 (water / liquid) + 人 (person / human)",
       "parts": [
         {
           "charIndex": 0,
-          "glyph": "氵",
+          "glyph": "氵/水",
           "icon": "💧",
           "name": "Water",
-          "meaning": "water",
+          "meaning": "water / liquid",
           "position": "left"
         },
         {
@@ -6879,7 +8827,7 @@ export const wordPool: PoolWord[] = [
           "glyph": "人",
           "icon": "🧍",
           "name": "Person",
-          "meaning": "person",
+          "meaning": "person / human",
           "position": "whole"
         }
       ]
@@ -6903,14 +8851,14 @@ export const wordPool: PoolWord[] = [
       "icon": "🐦",
       "name": "Bird",
       "position": "whole",
-      "breakdown": "鳥 (bird) + 月 (moon / body)",
+      "breakdown": "鳥 (bird / avian) + 月 (moon / body)",
       "parts": [
         {
           "charIndex": 0,
           "glyph": "鳥",
           "icon": "🐦",
           "name": "Bird",
-          "meaning": "bird",
+          "meaning": "bird / avian",
           "position": "whole"
         },
         {
@@ -6937,18 +8885,26 @@ export const wordPool: PoolWord[] = [
       "A single pressed _____ lay between the pages of the book."
     ],
     "radical": {
-      "charIndex": 1,
-      "glyph": "艹",
-      "icon": "🌿",
-      "name": "Plant / Herb",
-      "position": "top",
-      "breakdown": "艹 (plant / herb)",
+      "charIndex": 0,
+      "glyph": "紅",
+      "icon": "🌺",
+      "name": "Crimson / Red",
+      "position": "whole",
+      "breakdown": "紅 (silk / red) + 艹 (plant / herb)",
       "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "紅",
+          "icon": "🌺",
+          "name": "Crimson / Red",
+          "meaning": "silk / red",
+          "position": "whole"
+        },
         {
           "charIndex": 1,
           "glyph": "艹",
           "icon": "🌿",
-          "name": "Plant / Herb",
+          "name": "Plant / Grass",
           "meaning": "plant / herb",
           "position": "top"
         }
@@ -6968,19 +8924,27 @@ export const wordPool: PoolWord[] = [
       "She wrapped herself in a thick terry _____ after the shower."
     ],
     "radical": {
-      "charIndex": 1,
-      "glyph": "衣",
-      "icon": "👘",
-      "name": "Clothing",
+      "charIndex": 0,
+      "glyph": "浴",
+      "icon": "🛁",
+      "name": "Bathe",
       "position": "whole",
-      "breakdown": "衣 (clothing)",
+      "breakdown": "浴 (water / valley) + 衣 (clothing / fabric)",
       "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "浴",
+          "icon": "🛁",
+          "name": "Bathe",
+          "meaning": "water / valley",
+          "position": "whole"
+        },
         {
           "charIndex": 1,
           "glyph": "衣",
           "icon": "👘",
           "name": "Clothing",
-          "meaning": "clothing",
+          "meaning": "clothing / fabric",
           "position": "whole"
         }
       ]
@@ -7000,11 +8964,29 @@ export const wordPool: PoolWord[] = [
     ],
     "radical": {
       "charIndex": 0,
-      "glyph": "下",
-      "icon": "🔍",
-      "name": "Root Form",
+      "glyph": "一",
+      "icon": "1️⃣",
+      "name": "One / Horizon",
       "position": "whole",
-      "breakdown": "下 carries the core character meaning"
+      "breakdown": "一 (one / unity) + 駄 (horse / big)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "一",
+          "icon": "1️⃣",
+          "name": "One / Horizon",
+          "meaning": "one / unity",
+          "position": "whole"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "駄",
+          "icon": "🐴",
+          "name": "Load / Clog",
+          "meaning": "horse / big",
+          "position": "whole"
+        }
+      ]
     }
   },
   {
@@ -7021,11 +9003,21 @@ export const wordPool: PoolWord[] = [
     ],
     "radical": {
       "charIndex": 0,
-      "glyph": "畳",
-      "icon": "🔍",
-      "name": "Root Form",
-      "position": "whole",
-      "breakdown": "畳 carries the core character meaning"
+      "glyph": "田",
+      "icon": "🌾",
+      "name": "Field",
+      "position": "top",
+      "breakdown": "田 (field / land)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "田",
+          "icon": "🌾",
+          "name": "Field",
+          "meaning": "field / land",
+          "position": "top"
+        }
+      ]
     }
   },
   {
@@ -7041,19 +9033,27 @@ export const wordPool: PoolWord[] = [
       "They set up a folding _____ to shield the corner from drafts."
     ],
     "radical": {
-      "charIndex": 1,
-      "glyph": "子",
-      "icon": "👶",
-      "name": "Child",
+      "charIndex": 0,
+      "glyph": "障",
+      "icon": "🛑",
+      "name": "Screen / Barrier",
       "position": "whole",
-      "breakdown": "子 (child)",
+      "breakdown": "障 (mound / chapter) + 子 (child / offspring)",
       "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "障",
+          "icon": "🛑",
+          "name": "Screen / Barrier",
+          "meaning": "mound / chapter",
+          "position": "whole"
+        },
         {
           "charIndex": 1,
           "glyph": "子",
           "icon": "👶",
           "name": "Child",
-          "meaning": "child",
+          "meaning": "child / offspring",
           "position": "whole"
         }
       ]
@@ -7077,7 +9077,7 @@ export const wordPool: PoolWord[] = [
       "icon": "☀️",
       "name": "Sun / Time",
       "position": "left",
-      "breakdown": "日 (sun / time)",
+      "breakdown": "日 (sun / time) + 簾 (bamboo / curtain)",
       "parts": [
         {
           "charIndex": 0,
@@ -7086,6 +9086,14 @@ export const wordPool: PoolWord[] = [
           "name": "Sun / Time",
           "meaning": "sun / time",
           "position": "left"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "簾",
+          "icon": "🎋",
+          "name": "Bamboo Screen",
+          "meaning": "bamboo / curtain",
+          "position": "whole"
         }
       ]
     }
@@ -7104,26 +9112,26 @@ export const wordPool: PoolWord[] = [
     ],
     "radical": {
       "charIndex": 0,
-      "glyph": "扌",
+      "glyph": "扌/手",
       "icon": "✋",
       "name": "Hand",
       "position": "left",
-      "breakdown": "扌 (hand) + 火 (fire)",
+      "breakdown": "扌/手 (hand / action) + 灬/火 (fire / heat)",
       "parts": [
         {
           "charIndex": 0,
-          "glyph": "扌",
+          "glyph": "扌/手",
           "icon": "✋",
           "name": "Hand",
-          "meaning": "hand",
+          "meaning": "hand / action",
           "position": "left"
         },
         {
           "charIndex": 1,
-          "glyph": "火",
+          "glyph": "灬/火",
           "icon": "🔥",
           "name": "Fire",
-          "meaning": "fire",
+          "meaning": "fire / heat",
           "position": "left"
         }
       ]
@@ -7143,26 +9151,26 @@ export const wordPool: PoolWord[] = [
     ],
     "radical": {
       "charIndex": 0,
-      "glyph": "灬",
+      "glyph": "灬/火",
       "icon": "🔥",
       "name": "Fire",
-      "position": "whole",
-      "breakdown": "灬 (fire) + 飠 (food)",
+      "position": "left",
+      "breakdown": "灬/火 (fire / heat) + 飠/食 (food / meal)",
       "parts": [
         {
           "charIndex": 0,
-          "glyph": "灬",
+          "glyph": "灬/火",
           "icon": "🔥",
           "name": "Fire",
-          "meaning": "fire",
-          "position": "whole"
+          "meaning": "fire / heat",
+          "position": "left"
         },
         {
           "charIndex": 1,
-          "glyph": "飠",
+          "glyph": "飠/食",
           "icon": "🍜",
           "name": "Food",
-          "meaning": "food",
+          "meaning": "food / meal",
           "position": "left"
         }
       ]
@@ -7183,10 +9191,28 @@ export const wordPool: PoolWord[] = [
     "radical": {
       "charIndex": 0,
       "glyph": "刺",
-      "icon": "🔍",
-      "name": "Root Form",
+      "icon": "📍",
+      "name": "Pierce / Slice",
       "position": "whole",
-      "breakdown": "刺 carries the core character meaning"
+      "breakdown": "刺 (thorn / blade) + 身 (body / person)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "刺",
+          "icon": "📍",
+          "name": "Pierce / Slice",
+          "meaning": "thorn / blade",
+          "position": "whole"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "身",
+          "icon": "🧍",
+          "name": "Body / Self",
+          "meaning": "body / person",
+          "position": "whole"
+        }
+      ]
     }
   },
   {
@@ -7207,15 +9233,23 @@ export const wordPool: PoolWord[] = [
       "icon": "👄",
       "name": "Mouth",
       "position": "left",
-      "breakdown": "口 (mouth)",
+      "breakdown": "口 (mouth / voice) + 噌 (ideograph)",
       "parts": [
         {
           "charIndex": 0,
           "glyph": "口",
           "icon": "👄",
           "name": "Mouth",
-          "meaning": "mouth",
+          "meaning": "mouth / voice",
           "position": "left"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "噌",
+          "icon": "🈳",
+          "name": "Character",
+          "meaning": "ideograph",
+          "position": "whole"
         }
       ]
     }
@@ -7233,20 +9267,36 @@ export const wordPool: PoolWord[] = [
       "Lanterns lit up the alley outside the bustling neighborhood _____."
     ],
     "radical": {
-      "charIndex": 1,
-      "glyph": "氵",
-      "icon": "💧",
-      "name": "Water",
-      "position": "left",
-      "breakdown": "氵 (water)",
+      "charIndex": 0,
+      "glyph": "居",
+      "icon": "🏠",
+      "name": "Reside",
+      "position": "whole",
+      "breakdown": "居 (corpse / old) + 氵/水 (water / liquid) + 屋 (house / shop)",
       "parts": [
         {
+          "charIndex": 0,
+          "glyph": "居",
+          "icon": "🏠",
+          "name": "Reside",
+          "meaning": "corpse / old",
+          "position": "whole"
+        },
+        {
           "charIndex": 1,
-          "glyph": "氵",
+          "glyph": "氵/水",
           "icon": "💧",
           "name": "Water",
-          "meaning": "water",
+          "meaning": "water / liquid",
           "position": "left"
+        },
+        {
+          "charIndex": 2,
+          "glyph": "屋",
+          "icon": "🏠",
+          "name": "Roof / Shop",
+          "meaning": "house / shop",
+          "position": "whole"
         }
       ]
     }
@@ -7266,10 +9316,28 @@ export const wordPool: PoolWord[] = [
     "radical": {
       "charIndex": 0,
       "glyph": "屋",
-      "icon": "🔍",
-      "name": "Root Form",
+      "icon": "🏠",
+      "name": "Roof / Shop",
       "position": "whole",
-      "breakdown": "屋 carries the core character meaning"
+      "breakdown": "屋 (house / shop) + 台 (stand / platform)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "屋",
+          "icon": "🏠",
+          "name": "Roof / Shop",
+          "meaning": "house / shop",
+          "position": "whole"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "台",
+          "icon": "🏛️",
+          "name": "Platform",
+          "meaning": "stand / platform",
+          "position": "whole"
+        }
+      ]
     }
   },
   {
@@ -7285,19 +9353,27 @@ export const wordPool: PoolWord[] = [
       "Travelers checked into a quiet downtown _____ for the night."
     ],
     "radical": {
-      "charIndex": 1,
-      "glyph": "飠",
-      "icon": "🍜",
-      "name": "Food",
+      "charIndex": 0,
+      "glyph": "方",
+      "icon": "🧭",
+      "name": "Direction / Square",
       "position": "left",
-      "breakdown": "飠 (food)",
+      "breakdown": "方 (direction / method) + 飠/食 (food / meal)",
       "parts": [
         {
+          "charIndex": 0,
+          "glyph": "方",
+          "icon": "🧭",
+          "name": "Direction / Square",
+          "meaning": "direction / method",
+          "position": "left"
+        },
+        {
           "charIndex": 1,
-          "glyph": "飠",
+          "glyph": "飠/食",
           "icon": "🍜",
           "name": "Food",
-          "meaning": "food",
+          "meaning": "food / meal",
           "position": "left"
         }
       ]
@@ -7321,7 +9397,7 @@ export const wordPool: PoolWord[] = [
       "icon": "🌾",
       "name": "Grain / Rice",
       "position": "left",
-      "breakdown": "米 (grain / rice)",
+      "breakdown": "米 (grain / rice) + 亭 (tall / pavilion)",
       "parts": [
         {
           "charIndex": 0,
@@ -7330,6 +9406,14 @@ export const wordPool: PoolWord[] = [
           "name": "Grain / Rice",
           "meaning": "grain / rice",
           "position": "left"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "亭",
+          "icon": "🏛️",
+          "name": "Pavilion",
+          "meaning": "tall / pavilion",
+          "position": "whole"
         }
       ]
     }
@@ -7348,26 +9432,26 @@ export const wordPool: PoolWord[] = [
     ],
     "radical": {
       "charIndex": 0,
-      "glyph": "亻",
+      "glyph": "亻/人",
       "icon": "🧍",
       "name": "Person",
       "position": "left",
-      "breakdown": "亻 (person) + 飠 (food)",
+      "breakdown": "亻/人 (person / human) + 飠/食 (food / meal)",
       "parts": [
         {
           "charIndex": 0,
-          "glyph": "亻",
+          "glyph": "亻/人",
           "icon": "🧍",
           "name": "Person",
-          "meaning": "person",
+          "meaning": "person / human",
           "position": "left"
         },
         {
           "charIndex": 1,
-          "glyph": "飠",
+          "glyph": "飠/食",
           "icon": "🍜",
           "name": "Food",
-          "meaning": "food",
+          "meaning": "food / meal",
           "position": "left"
         }
       ]
@@ -7387,11 +9471,37 @@ export const wordPool: PoolWord[] = [
     ],
     "radical": {
       "charIndex": 0,
-      "glyph": "市",
-      "icon": "🔍",
-      "name": "Root Form",
-      "position": "whole",
-      "breakdown": "市 carries the core character meaning"
+      "glyph": "巾",
+      "icon": "🧣",
+      "name": "Cloth",
+      "position": "left",
+      "breakdown": "巾 (cloth / curtain) + 役 (step / weapon) + 斤 (axe / fresh)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "巾",
+          "icon": "🧣",
+          "name": "Cloth",
+          "meaning": "cloth / curtain",
+          "position": "left"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "役",
+          "icon": "🛡️",
+          "name": "Duty / Service",
+          "meaning": "step / weapon",
+          "position": "whole"
+        },
+        {
+          "charIndex": 2,
+          "glyph": "斤",
+          "icon": "🪓",
+          "name": "Axe / Cut",
+          "meaning": "axe / fresh",
+          "position": "right"
+        }
+      ]
     }
   },
   {
@@ -7407,20 +9517,36 @@ export const wordPool: PoolWord[] = [
       "Players checked the bracket posted at the _____."
     ],
     "radical": {
-      "charIndex": 1,
-      "glyph": "刀",
-      "icon": "⚔️",
-      "name": "Blade / Cut",
-      "position": "left",
-      "breakdown": "刀 (blade / cut)",
+      "charIndex": 0,
+      "glyph": "裁",
+      "icon": "⚖️",
+      "name": "Judge / Cut",
+      "position": "whole",
+      "breakdown": "裁 (clothing / halberd) + 刂/刀 (blade / cut) + 斤 (axe / fresh)",
       "parts": [
         {
+          "charIndex": 0,
+          "glyph": "裁",
+          "icon": "⚖️",
+          "name": "Judge / Cut",
+          "meaning": "clothing / halberd",
+          "position": "whole"
+        },
+        {
           "charIndex": 1,
-          "glyph": "刀",
+          "glyph": "刂/刀",
           "icon": "⚔️",
           "name": "Blade / Cut",
           "meaning": "blade / cut",
-          "position": "left"
+          "position": "right"
+        },
+        {
+          "charIndex": 2,
+          "glyph": "斤",
+          "icon": "🪓",
+          "name": "Axe / Cut",
+          "meaning": "axe / fresh",
+          "position": "right"
         }
       ]
     }
@@ -7438,20 +9564,28 @@ export const wordPool: PoolWord[] = [
       "The _____ raised a flag to signal an infraction on the field."
     ],
     "radical": {
-      "charIndex": 1,
-      "glyph": "刀",
-      "icon": "⚔️",
-      "name": "Blade / Cut",
-      "position": "left",
-      "breakdown": "刀 (blade / cut)",
+      "charIndex": 0,
+      "glyph": "裁",
+      "icon": "⚖️",
+      "name": "Judge / Cut",
+      "position": "whole",
+      "breakdown": "裁 (clothing / halberd) + 刂/刀 (blade / cut)",
       "parts": [
         {
+          "charIndex": 0,
+          "glyph": "裁",
+          "icon": "⚖️",
+          "name": "Judge / Cut",
+          "meaning": "clothing / halberd",
+          "position": "whole"
+        },
+        {
           "charIndex": 1,
-          "glyph": "刀",
+          "glyph": "刂/刀",
           "icon": "⚔️",
           "name": "Blade / Cut",
           "meaning": "blade / cut",
-          "position": "left"
+          "position": "right"
         }
       ]
     }
@@ -7471,10 +9605,36 @@ export const wordPool: PoolWord[] = [
     "radical": {
       "charIndex": 0,
       "glyph": "大",
-      "icon": "🔍",
-      "name": "Root Form",
+      "icon": "📏",
+      "name": "Big / Person",
       "position": "whole",
-      "breakdown": "大 carries the core character meaning"
+      "breakdown": "大 (big / person) + 統 (silk / unite) + 領 (order / head)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "大",
+          "icon": "📏",
+          "name": "Big / Person",
+          "meaning": "big / person",
+          "position": "whole"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "統",
+          "icon": "🤝",
+          "name": "Unify / Rule",
+          "meaning": "silk / unite",
+          "position": "whole"
+        },
+        {
+          "charIndex": 2,
+          "glyph": "領",
+          "icon": "🎯",
+          "name": "Lead / Territory",
+          "meaning": "order / head",
+          "position": "whole"
+        }
+      ]
     }
   },
   {
@@ -7526,7 +9686,7 @@ export const wordPool: PoolWord[] = [
       "icon": "🌳",
       "name": "Wood / Tree",
       "position": "left",
-      "breakdown": "木 (wood / tree)",
+      "breakdown": "木 (wood / tree) + 式 (dart / form)",
       "parts": [
         {
           "charIndex": 0,
@@ -7535,6 +9695,14 @@ export const wordPool: PoolWord[] = [
           "name": "Wood / Tree",
           "meaning": "wood / tree",
           "position": "left"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "式",
+          "icon": "📐",
+          "name": "Style / Right",
+          "meaning": "dart / form",
+          "position": "whole"
         }
       ]
     }
@@ -7553,18 +9721,18 @@ export const wordPool: PoolWord[] = [
     ],
     "radical": {
       "charIndex": 0,
-      "glyph": "亻",
+      "glyph": "亻/人",
       "icon": "🧍",
       "name": "Person",
       "position": "left",
-      "breakdown": "亻 (person) + 金 (metal / gold)",
+      "breakdown": "亻/人 (person / human) + 金 (metal / coin)",
       "parts": [
         {
           "charIndex": 0,
-          "glyph": "亻",
+          "glyph": "亻/人",
           "icon": "🧍",
           "name": "Person",
-          "meaning": "person",
+          "meaning": "person / human",
           "position": "left"
         },
         {
@@ -7572,7 +9740,7 @@ export const wordPool: PoolWord[] = [
           "glyph": "金",
           "icon": "🪙",
           "name": "Metal / Gold",
-          "meaning": "metal / gold",
+          "meaning": "metal / coin",
           "position": "whole"
         }
       ]
@@ -7593,10 +9761,28 @@ export const wordPool: PoolWord[] = [
     "radical": {
       "charIndex": 0,
       "glyph": "給",
-      "icon": "🔍",
-      "name": "Root Form",
+      "icon": "🈳",
+      "name": "Character",
       "position": "whole",
-      "breakdown": "給 carries the core character meaning"
+      "breakdown": "給 (ideograph) + 与 (give / grant)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "給",
+          "icon": "🈳",
+          "name": "Character",
+          "meaning": "ideograph",
+          "position": "whole"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "与",
+          "icon": "🎁",
+          "name": "Bestow / Give",
+          "meaning": "give / grant",
+          "position": "whole"
+        }
+      ]
     }
   },
   {
@@ -7612,13 +9798,21 @@ export const wordPool: PoolWord[] = [
       "Year-end deadlines meant several evenings of _____."
     ],
     "radical": {
-      "charIndex": 1,
-      "glyph": "木",
-      "icon": "🌳",
-      "name": "Wood / Tree",
-      "position": "left",
-      "breakdown": "木 (wood / tree)",
+      "charIndex": 0,
+      "glyph": "残",
+      "icon": "⏳",
+      "name": "Remain",
+      "position": "whole",
+      "breakdown": "残 (bones / remain) + 木 (wood / tree)",
       "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "残",
+          "icon": "⏳",
+          "name": "Remain",
+          "meaning": "bones / remain",
+          "position": "whole"
+        },
         {
           "charIndex": 1,
           "glyph": "木",
@@ -7643,18 +9837,26 @@ export const wordPool: PoolWord[] = [
       "He packed a carry-on bag for a two-day _____ to Osaka."
     ],
     "radical": {
-      "charIndex": 1,
-      "glyph": "弓",
-      "icon": "🏹",
-      "name": "Bow / Lineage",
-      "position": "left",
-      "breakdown": "弓 (bow / lineage)",
+      "charIndex": 0,
+      "glyph": "出",
+      "icon": "🚪",
+      "name": "Exit / Go Out",
+      "position": "whole",
+      "breakdown": "出 (sprout / exit) + 弓 (bow / lineage)",
       "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "出",
+          "icon": "🚪",
+          "name": "Exit / Go Out",
+          "meaning": "sprout / exit",
+          "position": "whole"
+        },
         {
           "charIndex": 1,
           "glyph": "弓",
           "icon": "🏹",
-          "name": "Bow / Lineage",
+          "name": "Bow",
           "meaning": "bow / lineage",
           "position": "left"
         }
@@ -7677,15 +9879,15 @@ export const wordPool: PoolWord[] = [
       "charIndex": 0,
       "glyph": "糸",
       "icon": "🧵",
-      "name": "Thread / Tie",
+      "name": "Thread",
       "position": "left",
-      "breakdown": "糸 (thread / tie) + 亻/人 (person)",
+      "breakdown": "糸 (thread / tie) + 亻/人 (person / human)",
       "parts": [
         {
           "charIndex": 0,
           "glyph": "糸",
           "icon": "🧵",
-          "name": "Thread / Tie",
+          "name": "Thread",
           "meaning": "thread / tie",
           "position": "left"
         },
@@ -7694,8 +9896,8 @@ export const wordPool: PoolWord[] = [
           "glyph": "亻/人",
           "icon": "🧍",
           "name": "Person",
-          "meaning": "person",
-          "position": "whole"
+          "meaning": "person / human",
+          "position": "left"
         }
       ]
     }
@@ -7717,23 +9919,23 @@ export const wordPool: PoolWord[] = [
       "glyph": "亻/人",
       "icon": "🧍",
       "name": "Person",
-      "position": "whole",
-      "breakdown": "亻/人 (person) + 礻/示 (sacred / ritual)",
+      "position": "left",
+      "breakdown": "亻/人 (person / human) + 礻/示 (altar / ritual)",
       "parts": [
         {
           "charIndex": 0,
           "glyph": "亻/人",
           "icon": "🧍",
           "name": "Person",
-          "meaning": "person",
-          "position": "whole"
+          "meaning": "person / human",
+          "position": "left"
         },
         {
           "charIndex": 1,
           "glyph": "礻/示",
           "icon": "⛩️",
           "name": "Sacred / Ritual",
-          "meaning": "sacred / ritual",
+          "meaning": "altar / ritual",
           "position": "left"
         }
       ]
@@ -7757,15 +9959,23 @@ export const wordPool: PoolWord[] = [
       "icon": "⛩️",
       "name": "Sacred / Ritual",
       "position": "left",
-      "breakdown": "礻/示 (sacred / ritual)",
+      "breakdown": "礻/示 (altar / ritual) + 長 (long / leader)",
       "parts": [
         {
           "charIndex": 0,
           "glyph": "礻/示",
           "icon": "⛩️",
           "name": "Sacred / Ritual",
-          "meaning": "sacred / ritual",
+          "meaning": "altar / ritual",
           "position": "left"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "長",
+          "icon": "📏",
+          "name": "Chief / Long",
+          "meaning": "long / leader",
+          "position": "whole"
         }
       ]
     }
@@ -7784,11 +9994,29 @@ export const wordPool: PoolWord[] = [
     ],
     "radical": {
       "charIndex": 0,
-      "glyph": "部",
-      "icon": "🔍",
-      "name": "Root Form",
-      "position": "whole",
-      "breakdown": "部 carries the core character meaning"
+      "glyph": "阝/邑",
+      "icon": "🏘️",
+      "name": "City / Mound",
+      "position": "right",
+      "breakdown": "阝/邑 (town / place) + 長 (long / leader)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "阝/邑",
+          "icon": "🏘️",
+          "name": "City / Mound",
+          "meaning": "town / place",
+          "position": "right"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "長",
+          "icon": "📏",
+          "name": "Chief / Long",
+          "meaning": "long / leader",
+          "position": "whole"
+        }
+      ]
     }
   },
   {
@@ -7804,19 +10032,27 @@ export const wordPool: PoolWord[] = [
       "The envoy requested a private _____ with the minister."
     ],
     "radical": {
-      "charIndex": 1,
-      "glyph": "扌",
-      "icon": "✋",
-      "name": "Hand",
-      "position": "left",
-      "breakdown": "扌 (hand)",
+      "charIndex": 0,
+      "glyph": "面",
+      "icon": "👤",
+      "name": "Face / Surface",
+      "position": "whole",
+      "breakdown": "面 (face / surface) + 扌/手 (hand / action)",
       "parts": [
         {
+          "charIndex": 0,
+          "glyph": "面",
+          "icon": "👤",
+          "name": "Face / Surface",
+          "meaning": "face / surface",
+          "position": "whole"
+        },
+        {
           "charIndex": 1,
-          "glyph": "扌",
+          "glyph": "扌/手",
           "icon": "✋",
           "name": "Hand",
-          "meaning": "hand",
+          "meaning": "hand / action",
           "position": "left"
         }
       ]
@@ -7840,21 +10076,21 @@ export const wordPool: PoolWord[] = [
       "icon": "👄",
       "name": "Mouth",
       "position": "left",
-      "breakdown": "口 (mouth) + 辶 (path / movement)",
+      "breakdown": "口 (mouth / voice) + 辶 (path / movement)",
       "parts": [
         {
           "charIndex": 0,
           "glyph": "口",
           "icon": "👄",
           "name": "Mouth",
-          "meaning": "mouth",
+          "meaning": "mouth / voice",
           "position": "left"
         },
         {
           "charIndex": 1,
           "glyph": "辶",
           "icon": "🛤️",
-          "name": "Path / Movement",
+          "name": "Path / Walk",
           "meaning": "path / movement",
           "position": "left"
         }
@@ -7877,7 +10113,7 @@ export const wordPool: PoolWord[] = [
       "charIndex": 0,
       "glyph": "艹",
       "icon": "🌿",
-      "name": "Plant / Herb",
+      "name": "Plant / Grass",
       "position": "top",
       "breakdown": "艹 (plant / herb) + 辶 (path / movement)",
       "parts": [
@@ -7885,7 +10121,7 @@ export const wordPool: PoolWord[] = [
           "charIndex": 0,
           "glyph": "艹",
           "icon": "🌿",
-          "name": "Plant / Herb",
+          "name": "Plant / Grass",
           "meaning": "plant / herb",
           "position": "top"
         },
@@ -7893,7 +10129,7 @@ export const wordPool: PoolWord[] = [
           "charIndex": 1,
           "glyph": "辶",
           "icon": "🛤️",
-          "name": "Path / Movement",
+          "name": "Path / Walk",
           "meaning": "path / movement",
           "position": "left"
         }
@@ -7913,18 +10149,26 @@ export const wordPool: PoolWord[] = [
       "A clean hip throw earned the winning point in _____."
     ],
     "radical": {
-      "charIndex": 1,
-      "glyph": "辶",
-      "icon": "🛤️",
-      "name": "Path / Movement",
-      "position": "left",
-      "breakdown": "辶 (path / movement)",
+      "charIndex": 0,
+      "glyph": "柔",
+      "icon": "🤸",
+      "name": "Soft / Gentle",
+      "position": "whole",
+      "breakdown": "柔 (spear / tree) + 辶 (path / movement)",
       "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "柔",
+          "icon": "🤸",
+          "name": "Soft / Gentle",
+          "meaning": "spear / tree",
+          "position": "whole"
+        },
         {
           "charIndex": 1,
           "glyph": "辶",
           "icon": "🛤️",
-          "name": "Path / Movement",
+          "name": "Path / Walk",
           "meaning": "path / movement",
           "position": "left"
         }
@@ -7945,25 +10189,25 @@ export const wordPool: PoolWord[] = [
     ],
     "radical": {
       "charIndex": 0,
-      "glyph": "钅",
+      "glyph": "钅/金",
       "icon": "🪙",
-      "name": "Metal",
+      "name": "Metal / Gold",
       "position": "left",
-      "breakdown": "钅 (metal) + 辶 (path / movement)",
+      "breakdown": "钅/金 (metal / coin) + 辶 (path / movement)",
       "parts": [
         {
           "charIndex": 0,
-          "glyph": "钅",
+          "glyph": "钅/金",
           "icon": "🪙",
-          "name": "Metal",
-          "meaning": "metal",
+          "name": "Metal / Gold",
+          "meaning": "metal / coin",
           "position": "left"
         },
         {
           "charIndex": 1,
           "glyph": "辶",
           "icon": "🛤️",
-          "name": "Path / Movement",
+          "name": "Path / Walk",
           "meaning": "path / movement",
           "position": "left"
         }
@@ -7984,11 +10228,45 @@ export const wordPool: PoolWord[] = [
     ],
     "radical": {
       "charIndex": 0,
-      "glyph": "歌",
-      "icon": "🔍",
-      "name": "Root Form",
-      "position": "whole",
-      "breakdown": "歌 carries the core character meaning"
+      "glyph": "哥",
+      "icon": "🗣️",
+      "name": "Chant",
+      "position": "left",
+      "breakdown": "哥 (chant / melody) + 欠 (breath / sing) + 舞 (dance / feet) + 伎 (person / craft)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "哥",
+          "icon": "🗣️",
+          "name": "Chant",
+          "meaning": "chant / melody",
+          "position": "left"
+        },
+        {
+          "charIndex": 0,
+          "glyph": "欠",
+          "icon": "🌬️",
+          "name": "Breath",
+          "meaning": "breath / sing",
+          "position": "right"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "舞",
+          "icon": "💃",
+          "name": "Dance",
+          "meaning": "dance / feet",
+          "position": "whole"
+        },
+        {
+          "charIndex": 2,
+          "glyph": "伎",
+          "icon": "🎭",
+          "name": "Skill / Perform",
+          "meaning": "person / craft",
+          "position": "whole"
+        }
+      ]
     }
   },
   {
@@ -8004,19 +10282,27 @@ export const wordPool: PoolWord[] = [
       "Edo served as the administrative capital under the _____."
     ],
     "radical": {
-      "charIndex": 1,
-      "glyph": "广",
-      "icon": "🏛️",
-      "name": "Building",
-      "position": "top",
-      "breakdown": "广 (building)",
+      "charIndex": 0,
+      "glyph": "巾",
+      "icon": "🧣",
+      "name": "Cloth",
+      "position": "left",
+      "breakdown": "巾 (cloth / curtain) + 广 (shelter / hall)",
       "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "巾",
+          "icon": "🧣",
+          "name": "Cloth",
+          "meaning": "cloth / curtain",
+          "position": "left"
+        },
         {
           "charIndex": 1,
           "glyph": "广",
           "icon": "🏛️",
           "name": "Building",
-          "meaning": "building",
+          "meaning": "shelter / hall",
           "position": "top"
         }
       ]
@@ -8040,14 +10326,14 @@ export const wordPool: PoolWord[] = [
       "icon": "🪙",
       "name": "Metal / Gold",
       "position": "whole",
-      "breakdown": "金 (metal / gold) + 魚 (fish)",
+      "breakdown": "金 (metal / coin) + 魚 (fish / aquatic)",
       "parts": [
         {
           "charIndex": 0,
           "glyph": "金",
           "icon": "🪙",
           "name": "Metal / Gold",
-          "meaning": "metal / gold",
+          "meaning": "metal / coin",
           "position": "whole"
         },
         {
@@ -8055,7 +10341,7 @@ export const wordPool: PoolWord[] = [
           "glyph": "魚",
           "icon": "🐟",
           "name": "Fish",
-          "meaning": "fish",
+          "meaning": "fish / aquatic",
           "position": "whole"
         }
       ]
@@ -8079,14 +10365,14 @@ export const wordPool: PoolWord[] = [
       "icon": "🐟",
       "name": "Fish",
       "position": "left",
-      "breakdown": "魚 (fish)",
+      "breakdown": "魚 (fish / aquatic)",
       "parts": [
         {
           "charIndex": 0,
           "glyph": "魚",
           "icon": "🐟",
           "name": "Fish",
-          "meaning": "fish",
+          "meaning": "fish / aquatic",
           "position": "left"
         }
       ]
@@ -8137,11 +10423,29 @@ export const wordPool: PoolWord[] = [
     ],
     "radical": {
       "charIndex": 0,
-      "glyph": "盆",
-      "icon": "🔍",
-      "name": "Root Form",
-      "position": "whole",
-      "breakdown": "盆 carries the core character meaning"
+      "glyph": "皿",
+      "icon": "🥣",
+      "name": "Dish / Vessel",
+      "position": "bottom",
+      "breakdown": "皿 (bowl / dish) + 栽 (plant / halberd)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "皿",
+          "icon": "🥣",
+          "name": "Dish / Vessel",
+          "meaning": "bowl / dish",
+          "position": "bottom"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "栽",
+          "icon": "🌱",
+          "name": "Plant / Cultivate",
+          "meaning": "plant / halberd",
+          "position": "whole"
+        }
+      ]
     }
   },
   {
@@ -8162,15 +10466,23 @@ export const wordPool: PoolWord[] = [
       "icon": "🏛️",
       "name": "Building",
       "position": "top",
-      "breakdown": "广 (building)",
+      "breakdown": "广 (shelter / hall) + 園 (enclosure / garden)",
       "parts": [
         {
           "charIndex": 0,
           "glyph": "广",
           "icon": "🏛️",
           "name": "Building",
-          "meaning": "building",
+          "meaning": "shelter / hall",
           "position": "top"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "園",
+          "icon": "🏡",
+          "name": "Garden / Park",
+          "meaning": "enclosure / garden",
+          "position": "whole"
         }
       ]
     }
@@ -8189,26 +10501,26 @@ export const wordPool: PoolWord[] = [
     ],
     "radical": {
       "charIndex": 0,
-      "glyph": "氵",
+      "glyph": "氵/水",
       "icon": "💧",
       "name": "Water",
       "position": "left",
-      "breakdown": "氵 (water) + 氵 (water)",
+      "breakdown": "氵/水 (water / liquid) + 氵/水 (water / liquid)",
       "parts": [
         {
           "charIndex": 0,
-          "glyph": "氵",
+          "glyph": "氵/水",
           "icon": "💧",
           "name": "Water",
-          "meaning": "water",
+          "meaning": "water / liquid",
           "position": "left"
         },
         {
           "charIndex": 1,
-          "glyph": "氵",
+          "glyph": "氵/水",
           "icon": "💧",
           "name": "Water",
-          "meaning": "water",
+          "meaning": "water / liquid",
           "position": "left"
         }
       ]
@@ -8229,10 +10541,28 @@ export const wordPool: PoolWord[] = [
     "radical": {
       "charIndex": 0,
       "glyph": "団",
-      "icon": "🔍",
-      "name": "Root Form",
+      "icon": "🎯",
+      "name": "Group / Round",
       "position": "whole",
-      "breakdown": "団 carries the core character meaning"
+      "breakdown": "団 (enclosure / round) + 扇 (door / feathers)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "団",
+          "icon": "🎯",
+          "name": "Group / Round",
+          "meaning": "enclosure / round",
+          "position": "whole"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "扇",
+          "icon": "🪭",
+          "name": "Fan",
+          "meaning": "door / feathers",
+          "position": "whole"
+        }
+      ]
     }
   },
   {
@@ -8248,19 +10578,27 @@ export const wordPool: PoolWord[] = [
       "He tucked a slim folding _____ into his sleeve."
     ],
     "radical": {
-      "charIndex": 1,
-      "glyph": "子",
-      "icon": "👶",
-      "name": "Child",
+      "charIndex": 0,
+      "glyph": "扇",
+      "icon": "🪭",
+      "name": "Fan",
       "position": "whole",
-      "breakdown": "子 (child)",
+      "breakdown": "扇 (door / feathers) + 子 (child / offspring)",
       "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "扇",
+          "icon": "🪭",
+          "name": "Fan",
+          "meaning": "door / feathers",
+          "position": "whole"
+        },
         {
           "charIndex": 1,
           "glyph": "子",
           "icon": "👶",
           "name": "Child",
-          "meaning": "child",
+          "meaning": "child / offspring",
           "position": "whole"
         }
       ]
@@ -8280,25 +10618,25 @@ export const wordPool: PoolWord[] = [
     ],
     "radical": {
       "charIndex": 0,
-      "glyph": "扌",
+      "glyph": "扌/手",
       "icon": "✋",
       "name": "Hand",
       "position": "left",
-      "breakdown": "扌 (hand) + 糸 (thread / tie)",
+      "breakdown": "扌/手 (hand / action) + 糸 (thread / tie)",
       "parts": [
         {
           "charIndex": 0,
-          "glyph": "扌",
+          "glyph": "扌/手",
           "icon": "✋",
           "name": "Hand",
-          "meaning": "hand",
+          "meaning": "hand / action",
           "position": "left"
         },
         {
           "charIndex": 1,
           "glyph": "糸",
           "icon": "🧵",
-          "name": "Thread / Tie",
+          "name": "Thread",
           "meaning": "thread / tie",
           "position": "left"
         }
@@ -8318,19 +10656,27 @@ export const wordPool: PoolWord[] = [
       "Polished red-and-black _____ bowls gleamed on the tray."
     ],
     "radical": {
-      "charIndex": 1,
-      "glyph": "口",
-      "icon": "👄",
-      "name": "Mouth",
-      "position": "left",
-      "breakdown": "口 (mouth)",
+      "charIndex": 0,
+      "glyph": "漆",
+      "icon": "🎨",
+      "name": "Lacquer",
+      "position": "whole",
+      "breakdown": "漆 (water / lacquer) + 口 (mouth / voice)",
       "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "漆",
+          "icon": "🎨",
+          "name": "Lacquer",
+          "meaning": "water / lacquer",
+          "position": "whole"
+        },
         {
           "charIndex": 1,
           "glyph": "口",
           "icon": "👄",
           "name": "Mouth",
-          "meaning": "mouth",
+          "meaning": "mouth / voice",
           "position": "left"
         }
       ]
@@ -8349,19 +10695,27 @@ export const wordPool: PoolWord[] = [
       "Glazed _____ mugs cooled beside the brick kiln."
     ],
     "radical": {
-      "charIndex": 1,
-      "glyph": "口",
-      "icon": "👄",
-      "name": "Mouth",
-      "position": "left",
-      "breakdown": "口 (mouth)",
+      "charIndex": 0,
+      "glyph": "陶",
+      "icon": "🏺",
+      "name": "Pottery",
+      "position": "whole",
+      "breakdown": "陶 (mound / kiln) + 口 (mouth / voice)",
       "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "陶",
+          "icon": "🏺",
+          "name": "Pottery",
+          "meaning": "mound / kiln",
+          "position": "whole"
+        },
         {
           "charIndex": 1,
           "glyph": "口",
           "icon": "👄",
           "name": "Mouth",
-          "meaning": "mouth",
+          "meaning": "mouth / voice",
           "position": "left"
         }
       ]
@@ -8380,19 +10734,27 @@ export const wordPool: PoolWord[] = [
       "Light shone faintly through the thin walls of the _____ cup."
     ],
     "radical": {
-      "charIndex": 1,
-      "glyph": "口",
-      "icon": "👄",
-      "name": "Mouth",
+      "charIndex": 0,
+      "glyph": "石",
+      "icon": "🪨",
+      "name": "Stone",
       "position": "left",
-      "breakdown": "口 (mouth)",
+      "breakdown": "石 (stone / mineral) + 口 (mouth / voice)",
       "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "石",
+          "icon": "🪨",
+          "name": "Stone",
+          "meaning": "stone / mineral",
+          "position": "left"
+        },
         {
           "charIndex": 1,
           "glyph": "口",
           "icon": "👄",
           "name": "Mouth",
-          "meaning": "mouth",
+          "meaning": "mouth / voice",
           "position": "left"
         }
       ]
@@ -8412,11 +10774,29 @@ export const wordPool: PoolWord[] = [
     ],
     "radical": {
       "charIndex": 0,
-      "glyph": "蚊",
-      "icon": "🔍",
-      "name": "Root Form",
-      "position": "whole",
-      "breakdown": "蚊 carries the core character meaning"
+      "glyph": "虫",
+      "icon": "🐛",
+      "name": "Insect",
+      "position": "left",
+      "breakdown": "虫 (insect / creature) + 巾 (cloth / curtain)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "虫",
+          "icon": "🐛",
+          "name": "Insect",
+          "meaning": "insect / creature",
+          "position": "left"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "巾",
+          "icon": "🧣",
+          "name": "Cloth",
+          "meaning": "cloth / curtain",
+          "position": "left"
+        }
+      ]
     }
   },
   {
@@ -8432,19 +10812,27 @@ export const wordPool: PoolWord[] = [
       "Three chewy _____ on a bamboo skewer were brushed with sweet glaze."
     ],
     "radical": {
-      "charIndex": 1,
-      "glyph": "子",
-      "icon": "👶",
-      "name": "Child",
+      "charIndex": 0,
+      "glyph": "団",
+      "icon": "🎯",
+      "name": "Group / Round",
       "position": "whole",
-      "breakdown": "子 (child)",
+      "breakdown": "団 (enclosure / round) + 子 (child / offspring)",
       "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "団",
+          "icon": "🎯",
+          "name": "Group / Round",
+          "meaning": "enclosure / round",
+          "position": "whole"
+        },
         {
           "charIndex": 1,
           "glyph": "子",
           "icon": "👶",
           "name": "Child",
-          "meaning": "child",
+          "meaning": "child / offspring",
           "position": "whole"
         }
       ]
@@ -8465,10 +10853,28 @@ export const wordPool: PoolWord[] = [
     "radical": {
       "charIndex": 0,
       "glyph": "寿",
-      "icon": "🔍",
-      "name": "Root Form",
+      "icon": "🎍",
+      "name": "Longevity",
       "position": "whole",
-      "breakdown": "寿 carries the core character meaning"
+      "breakdown": "寿 (long life) + 司 (govern / direct)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "寿",
+          "icon": "🎍",
+          "name": "Longevity",
+          "meaning": "long life",
+          "position": "whole"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "司",
+          "icon": "📜",
+          "name": "Administer",
+          "meaning": "govern / direct",
+          "position": "whole"
+        }
+      ]
     }
   },
   {
@@ -8486,10 +10892,28 @@ export const wordPool: PoolWord[] = [
     "radical": {
       "charIndex": 0,
       "glyph": "納",
-      "icon": "🔍",
-      "name": "Root Form",
+      "icon": "📦",
+      "name": "Offer / Store",
       "position": "whole",
-      "breakdown": "納 carries the core character meaning"
+      "breakdown": "納 (silk / inside) + 豆 (bean / vessel)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "納",
+          "icon": "📦",
+          "name": "Offer / Store",
+          "meaning": "silk / inside",
+          "position": "whole"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "豆",
+          "icon": "🫘",
+          "name": "Bean",
+          "meaning": "bean / vessel",
+          "position": "whole"
+        }
+      ]
     }
   },
   {
@@ -8507,10 +10931,28 @@ export const wordPool: PoolWord[] = [
     "radical": {
       "charIndex": 0,
       "glyph": "豆",
-      "icon": "🔍",
-      "name": "Root Form",
+      "icon": "🫘",
+      "name": "Bean",
       "position": "whole",
-      "breakdown": "豆 carries the core character meaning"
+      "breakdown": "豆 (bean / vessel) + 腐 (shelter / meat)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "豆",
+          "icon": "🫘",
+          "name": "Bean",
+          "meaning": "bean / vessel",
+          "position": "whole"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "腐",
+          "icon": "🏮",
+          "name": "Ferment / Rot",
+          "meaning": "shelter / meat",
+          "position": "whole"
+        }
+      ]
     }
   },
   {
@@ -8527,11 +10969,29 @@ export const wordPool: PoolWord[] = [
     ],
     "radical": {
       "charIndex": 0,
-      "glyph": "蕎",
-      "icon": "🔍",
-      "name": "Root Form",
-      "position": "whole",
-      "breakdown": "蕎 carries the core character meaning"
+      "glyph": "艹",
+      "icon": "🌿",
+      "name": "Plant / Grass",
+      "position": "top",
+      "breakdown": "艹 (plant / herb) + 麦 (grain / wheat)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "艹",
+          "icon": "🌿",
+          "name": "Plant / Grass",
+          "meaning": "plant / herb",
+          "position": "top"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "麦",
+          "icon": "🌾",
+          "name": "Wheat / Barley",
+          "meaning": "grain / wheat",
+          "position": "whole"
+        }
+      ]
     }
   },
   {
@@ -8548,11 +11008,29 @@ export const wordPool: PoolWord[] = [
     ],
     "radical": {
       "charIndex": 0,
-      "glyph": "烏",
-      "icon": "🔍",
-      "name": "Root Form",
-      "position": "whole",
-      "breakdown": "烏 carries the core character meaning"
+      "glyph": "鳥",
+      "icon": "🐦",
+      "name": "Bird",
+      "position": "right",
+      "breakdown": "鳥 (bird / avian) + 冬 (winter / chill)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "鳥",
+          "icon": "🐦",
+          "name": "Bird",
+          "meaning": "bird / avian",
+          "position": "right"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "冬",
+          "icon": "❄️",
+          "name": "Winter",
+          "meaning": "winter / chill",
+          "position": "whole"
+        }
+      ]
     }
   },
   {
@@ -8568,19 +11046,27 @@ export const wordPool: PoolWord[] = [
       "A frothy green layer formed as she whisked the _____."
     ],
     "radical": {
-      "charIndex": 1,
-      "glyph": "口",
-      "icon": "👄",
-      "name": "Mouth",
-      "position": "left",
-      "breakdown": "口 (mouth)",
+      "charIndex": 0,
+      "glyph": "抹",
+      "icon": "🍵",
+      "name": "Rub / Grind",
+      "position": "whole",
+      "breakdown": "抹 (hand / powder) + 口 (mouth / voice)",
       "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "抹",
+          "icon": "🍵",
+          "name": "Rub / Grind",
+          "meaning": "hand / powder",
+          "position": "whole"
+        },
         {
           "charIndex": 1,
           "glyph": "口",
           "icon": "👄",
           "name": "Mouth",
-          "meaning": "mouth",
+          "meaning": "mouth / voice",
           "position": "left"
         }
       ]
@@ -8599,19 +11085,27 @@ export const wordPool: PoolWord[] = [
       "Low-temperature water brought out the sweet umami of _____."
     ],
     "radical": {
-      "charIndex": 1,
-      "glyph": "雨",
-      "icon": "🌧️",
-      "name": "Weather / Sky",
-      "position": "top",
-      "breakdown": "雨 (weather / sky)",
+      "charIndex": 0,
+      "glyph": "王",
+      "icon": "👑",
+      "name": "Jade / King",
+      "position": "left",
+      "breakdown": "王 (jade / royal) + 雨 (rain / weather)",
       "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "王",
+          "icon": "👑",
+          "name": "Jade / King",
+          "meaning": "jade / royal",
+          "position": "left"
+        },
         {
           "charIndex": 1,
           "glyph": "雨",
           "icon": "🌧️",
           "name": "Weather / Sky",
-          "meaning": "weather / sky",
+          "meaning": "rain / weather",
           "position": "top"
         }
       ]
@@ -8631,26 +11125,26 @@ export const wordPool: PoolWord[] = [
     ],
     "radical": {
       "charIndex": 0,
-      "glyph": "氵",
+      "glyph": "氵/水",
       "icon": "💧",
       "name": "Water",
       "position": "left",
-      "breakdown": "氵 (water) + 氵 (water)",
+      "breakdown": "氵/水 (water / liquid) + 氵/水 (water / liquid)",
       "parts": [
         {
           "charIndex": 0,
-          "glyph": "氵",
+          "glyph": "氵/水",
           "icon": "💧",
           "name": "Water",
-          "meaning": "water",
+          "meaning": "water / liquid",
           "position": "left"
         },
         {
           "charIndex": 1,
-          "glyph": "氵",
+          "glyph": "氵/水",
           "icon": "💧",
           "name": "Water",
-          "meaning": "water",
+          "meaning": "water / liquid",
           "position": "left"
         }
       ]
@@ -8670,19 +11164,27 @@ export const wordPool: PoolWord[] = [
     ],
     "radical": {
       "charIndex": 0,
-      "glyph": "火",
+      "glyph": "灬/火",
       "icon": "🔥",
       "name": "Fire",
       "position": "left",
-      "breakdown": "火 (fire)",
+      "breakdown": "灬/火 (fire / heat) + 酎 (ferment / liquor)",
       "parts": [
         {
           "charIndex": 0,
-          "glyph": "火",
+          "glyph": "灬/火",
           "icon": "🔥",
           "name": "Fire",
-          "meaning": "fire",
+          "meaning": "fire / heat",
           "position": "left"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "酎",
+          "icon": "🍶",
+          "name": "Distilled Liquor",
+          "meaning": "ferment / liquor",
+          "position": "whole"
         }
       ]
     }
@@ -8705,15 +11207,23 @@ export const wordPool: PoolWord[] = [
       "icon": "🌧️",
       "name": "Weather / Sky",
       "position": "top",
-      "breakdown": "雨 (weather / sky)",
+      "breakdown": "雨 (rain / weather) + 大 (big / person)",
       "parts": [
         {
           "charIndex": 0,
           "glyph": "雨",
           "icon": "🌧️",
           "name": "Weather / Sky",
-          "meaning": "weather / sky",
+          "meaning": "rain / weather",
           "position": "top"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "大",
+          "icon": "📏",
+          "name": "Big / Person",
+          "meaning": "big / person",
+          "position": "whole"
         }
       ]
     }
@@ -8736,14 +11246,14 @@ export const wordPool: PoolWord[] = [
       "icon": "⛩️",
       "name": "Sacred / Ritual",
       "position": "left",
-      "breakdown": "礻/示 (sacred / ritual) + 礻/示 (sacred / ritual)",
+      "breakdown": "礻/示 (altar / ritual) + 礻/示 (altar / ritual)",
       "parts": [
         {
           "charIndex": 0,
           "glyph": "礻/示",
           "icon": "⛩️",
           "name": "Sacred / Ritual",
-          "meaning": "sacred / ritual",
+          "meaning": "altar / ritual",
           "position": "left"
         },
         {
@@ -8751,7 +11261,7 @@ export const wordPool: PoolWord[] = [
           "glyph": "礻/示",
           "icon": "⛩️",
           "name": "Sacred / Ritual",
-          "meaning": "sacred / ritual",
+          "meaning": "altar / ritual",
           "position": "left"
         }
       ]
@@ -8771,11 +11281,29 @@ export const wordPool: PoolWord[] = [
     ],
     "radical": {
       "charIndex": 0,
-      "glyph": "寺",
-      "icon": "🔍",
-      "name": "Root Form",
-      "position": "whole",
-      "breakdown": "寺 carries the core character meaning"
+      "glyph": "寸",
+      "icon": "📐",
+      "name": "Inch / Hand",
+      "position": "right",
+      "breakdown": "寸 (measure / hand) + 院 (mound / courtyard)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "寸",
+          "icon": "📐",
+          "name": "Inch / Hand",
+          "meaning": "measure / hand",
+          "position": "right"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "院",
+          "icon": "🏛️",
+          "name": "Institution / Hall",
+          "meaning": "mound / courtyard",
+          "position": "whole"
+        }
+      ]
     }
   },
   {
@@ -8792,19 +11320,27 @@ export const wordPool: PoolWord[] = [
     ],
     "radical": {
       "charIndex": 0,
-      "glyph": "亻",
+      "glyph": "亻/人",
       "icon": "🧍",
       "name": "Person",
       "position": "left",
-      "breakdown": "亻 (person)",
+      "breakdown": "亻/人 (person / human) + 侶 (person / companion)",
       "parts": [
         {
           "charIndex": 0,
-          "glyph": "亻",
+          "glyph": "亻/人",
           "icon": "🧍",
           "name": "Person",
-          "meaning": "person",
+          "meaning": "person / human",
           "position": "left"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "侶",
+          "icon": "👥",
+          "name": "Companion",
+          "meaning": "person / companion",
+          "position": "whole"
         }
       ]
     }
@@ -8824,10 +11360,28 @@ export const wordPool: PoolWord[] = [
     "radical": {
       "charIndex": 0,
       "glyph": "菩",
-      "icon": "🔍",
-      "name": "Root Form",
+      "icon": "🪷",
+      "name": "Enlightenment",
       "position": "whole",
-      "breakdown": "菩 carries the core character meaning"
+      "breakdown": "菩 (grass / bodhi) + 薩 (grass / sage)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "菩",
+          "icon": "🪷",
+          "name": "Enlightenment",
+          "meaning": "grass / bodhi",
+          "position": "whole"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "薩",
+          "icon": "🙏",
+          "name": "Bodhisattva",
+          "meaning": "grass / sage",
+          "position": "whole"
+        }
+      ]
     }
   },
   {
@@ -8845,10 +11399,28 @@ export const wordPool: PoolWord[] = [
     "radical": {
       "charIndex": 0,
       "glyph": "観",
-      "icon": "🔍",
-      "name": "Root Form",
+      "icon": "👁️",
+      "name": "Observe",
       "position": "whole",
-      "breakdown": "観 carries the core character meaning"
+      "breakdown": "観 (see / observe) + 音 (sound / music)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "観",
+          "icon": "👁️",
+          "name": "Observe",
+          "meaning": "see / observe",
+          "position": "whole"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "音",
+          "icon": "🎵",
+          "name": "Sound",
+          "meaning": "sound / music",
+          "position": "whole"
+        }
+      ]
     }
   },
   {
@@ -8864,13 +11436,21 @@ export const wordPool: PoolWord[] = [
       "Old murals depicted _____ weighing deeds on a bronze scale."
     ],
     "radical": {
-      "charIndex": 1,
-      "glyph": "鬼",
+      "charIndex": 0,
+      "glyph": "閻",
       "icon": "👹",
-      "name": "Spirit / Demon",
-      "position": "left",
-      "breakdown": "鬼 (spirit / demon)",
+      "name": "Gate / Yama",
+      "position": "whole",
+      "breakdown": "閻 (gate / judge) + 鬼 (spirit / demon)",
       "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "閻",
+          "icon": "👹",
+          "name": "Gate / Yama",
+          "meaning": "gate / judge",
+          "position": "whole"
+        },
         {
           "charIndex": 1,
           "glyph": "鬼",
@@ -8895,13 +11475,21 @@ export const wordPool: PoolWord[] = [
       "Scrolls illustrated _____ with lotus ponds and golden pavilions."
     ],
     "radical": {
-      "charIndex": 1,
-      "glyph": "木",
-      "icon": "🌳",
-      "name": "Wood / Tree",
-      "position": "left",
-      "breakdown": "木 (wood / tree)",
+      "charIndex": 0,
+      "glyph": "極",
+      "icon": "🏔️",
+      "name": "Extreme / Utmost",
+      "position": "whole",
+      "breakdown": "極 (wood / peak) + 木 (wood / tree)",
       "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "極",
+          "icon": "🏔️",
+          "name": "Extreme / Utmost",
+          "meaning": "wood / peak",
+          "position": "whole"
+        },
         {
           "charIndex": 1,
           "glyph": "木",
@@ -8929,17 +11517,25 @@ export const wordPool: PoolWord[] = [
       "charIndex": 0,
       "glyph": "土",
       "icon": "🌍",
-      "name": "Earth / Ground",
+      "name": "Earth",
       "position": "left",
-      "breakdown": "土 (earth / ground)",
+      "breakdown": "土 (earth / ground) + 獄 (dog / speech)",
       "parts": [
         {
           "charIndex": 0,
           "glyph": "土",
           "icon": "🌍",
-          "name": "Earth / Ground",
+          "name": "Earth",
           "meaning": "earth / ground",
           "position": "left"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "獄",
+          "icon": "⛓️",
+          "name": "Prison / Hell",
+          "meaning": "dog / speech",
+          "position": "whole"
         }
       ]
     }
@@ -8962,15 +11558,23 @@ export const wordPool: PoolWord[] = [
       "icon": "🚗",
       "name": "Vehicle",
       "position": "left",
-      "breakdown": "車 (vehicle)",
+      "breakdown": "車 (vehicle / wheel) + 廻 (stride / turn)",
       "parts": [
         {
           "charIndex": 0,
           "glyph": "車",
           "icon": "🚗",
           "name": "Vehicle",
-          "meaning": "vehicle",
+          "meaning": "vehicle / wheel",
           "position": "left"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "廻",
+          "icon": "🔄",
+          "name": "Revolve / Turn",
+          "meaning": "stride / turn",
+          "position": "whole"
         }
       ]
     }
@@ -8990,10 +11594,28 @@ export const wordPool: PoolWord[] = [
     "radical": {
       "charIndex": 0,
       "glyph": "涅",
-      "icon": "🔍",
-      "name": "Root Form",
+      "icon": "🖤",
+      "name": "Black Mud / Nirvana",
       "position": "whole",
-      "breakdown": "涅 carries the core character meaning"
+      "breakdown": "涅 (water / nirvana) + 槃 (wood / dish)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "涅",
+          "icon": "🖤",
+          "name": "Black Mud / Nirvana",
+          "meaning": "water / nirvana",
+          "position": "whole"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "槃",
+          "icon": "🏺",
+          "name": "Tray / Nirvana",
+          "meaning": "wood / dish",
+          "position": "whole"
+        }
+      ]
     }
   },
   {
@@ -9012,7 +11634,7 @@ export const wordPool: PoolWord[] = [
       "charIndex": 0,
       "glyph": "土",
       "icon": "🌍",
-      "name": "Earth / Ground",
+      "name": "Earth",
       "position": "left",
       "breakdown": "土 (earth / ground) + 土 (earth / ground)",
       "parts": [
@@ -9020,7 +11642,7 @@ export const wordPool: PoolWord[] = [
           "charIndex": 0,
           "glyph": "土",
           "icon": "🌍",
-          "name": "Earth / Ground",
+          "name": "Earth",
           "meaning": "earth / ground",
           "position": "left"
         },
@@ -9028,7 +11650,7 @@ export const wordPool: PoolWord[] = [
           "charIndex": 1,
           "glyph": "土",
           "icon": "🌍",
-          "name": "Earth / Ground",
+          "name": "Earth",
           "meaning": "earth / ground",
           "position": "left"
         }
@@ -9050,10 +11672,28 @@ export const wordPool: PoolWord[] = [
     "radical": {
       "charIndex": 0,
       "glyph": "遺",
-      "icon": "🔍",
-      "name": "Root Form",
+      "icon": "🎁",
+      "name": "Bequeath / Leave",
       "position": "whole",
-      "breakdown": "遺 carries the core character meaning"
+      "breakdown": "遺 (path / leave behind) + 言 (speech / words)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "遺",
+          "icon": "🎁",
+          "name": "Bequeath / Leave",
+          "meaning": "path / leave behind",
+          "position": "whole"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "言",
+          "icon": "💬",
+          "name": "Speech",
+          "meaning": "speech / words",
+          "position": "whole"
+        }
+      ]
     }
   },
   {
@@ -9071,10 +11711,28 @@ export const wordPool: PoolWord[] = [
     "radical": {
       "charIndex": 0,
       "glyph": "遺",
-      "icon": "🔍",
-      "name": "Root Form",
+      "icon": "🎁",
+      "name": "Bequeath / Leave",
       "position": "whole",
-      "breakdown": "遺 carries the core character meaning"
+      "breakdown": "遺 (path / leave behind) + 産 (birth / property)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "遺",
+          "icon": "🎁",
+          "name": "Bequeath / Leave",
+          "meaning": "path / leave behind",
+          "position": "whole"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "産",
+          "icon": "🏭",
+          "name": "Produce / Estate",
+          "meaning": "birth / property",
+          "position": "whole"
+        }
+      ]
     }
   },
   {
@@ -9095,14 +11753,14 @@ export const wordPool: PoolWord[] = [
       "icon": "⛩️",
       "name": "Altar (示)",
       "position": "left",
-      "breakdown": "礻 (sacred / ritual) + 且 (ancestral tablet) + 儿 (person / legs)",
+      "breakdown": "礻 (altar / ritual) + 且 (ancestral tablet) + 儿 (person / legs)",
       "parts": [
         {
           "charIndex": 0,
           "glyph": "礻",
           "icon": "⛩️",
           "name": "Altar (示)",
-          "meaning": "sacred / ritual",
+          "meaning": "altar / ritual",
           "position": "left"
         },
         {
@@ -9119,7 +11777,7 @@ export const wordPool: PoolWord[] = [
           "icon": "🧒",
           "name": "Person / Legs",
           "meaning": "person / legs",
-          "position": "whole"
+          "position": "bottom"
         }
       ]
     }
@@ -9142,14 +11800,14 @@ export const wordPool: PoolWord[] = [
       "icon": "👶",
       "name": "Child",
       "position": "whole",
-      "breakdown": "子 (child) + 子 (child)",
+      "breakdown": "子 (child / offspring) + 子 (child / offspring)",
       "parts": [
         {
           "charIndex": 0,
           "glyph": "子",
           "icon": "👶",
           "name": "Child",
-          "meaning": "child",
+          "meaning": "child / offspring",
           "position": "whole"
         },
         {
@@ -9157,7 +11815,7 @@ export const wordPool: PoolWord[] = [
           "glyph": "子",
           "icon": "👶",
           "name": "Child",
-          "meaning": "child",
+          "meaning": "child / offspring",
           "position": "left"
         }
       ]
@@ -9177,11 +11835,29 @@ export const wordPool: PoolWord[] = [
     ],
     "radical": {
       "charIndex": 0,
-      "glyph": "親",
-      "icon": "🔍",
-      "name": "Root Form",
-      "position": "whole",
-      "breakdown": "親 carries the core character meaning"
+      "glyph": "立",
+      "icon": "🧍",
+      "name": "Stand",
+      "position": "left",
+      "breakdown": "立 (stand / establish) + 戚 (halberd / kin)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "立",
+          "icon": "🧍",
+          "name": "Stand",
+          "meaning": "stand / establish",
+          "position": "left"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "戚",
+          "icon": "🎭",
+          "name": "Relative / Kin",
+          "meaning": "halberd / kin",
+          "position": "whole"
+        }
+      ]
     }
   },
   {
@@ -9197,18 +11873,26 @@ export const wordPool: PoolWord[] = [
       "We always looked forward to summer visits from my _____."
     ],
     "radical": {
-      "charIndex": 1,
-      "glyph": "父",
-      "icon": "👨",
-      "name": "Father / Elder",
+      "charIndex": 0,
+      "glyph": "伯",
+      "icon": "👴",
+      "name": "Elder Uncle",
       "position": "whole",
-      "breakdown": "父 (father / elder)",
+      "breakdown": "伯 (person / senior) + 父 (father / elder)",
       "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "伯",
+          "icon": "👴",
+          "name": "Elder Uncle",
+          "meaning": "person / senior",
+          "position": "whole"
+        },
         {
           "charIndex": 1,
           "glyph": "父",
           "icon": "👨",
-          "name": "Father / Elder",
+          "name": "Father",
           "meaning": "father / elder",
           "position": "whole"
         }
@@ -9228,18 +11912,26 @@ export const wordPool: PoolWord[] = [
       "Postcards from abroad arrived regularly from my _____."
     ],
     "radical": {
-      "charIndex": 1,
-      "glyph": "父",
-      "icon": "👨",
-      "name": "Father / Elder",
-      "position": "top",
-      "breakdown": "父 (father / elder)",
+      "charIndex": 0,
+      "glyph": "伯",
+      "icon": "👴",
+      "name": "Elder Uncle",
+      "position": "whole",
+      "breakdown": "伯 (person / senior) + 父 (father / elder)",
       "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "伯",
+          "icon": "👴",
+          "name": "Elder Uncle",
+          "meaning": "person / senior",
+          "position": "whole"
+        },
         {
           "charIndex": 1,
           "glyph": "父",
           "icon": "👨",
-          "name": "Father / Elder",
+          "name": "Father",
           "meaning": "father / elder",
           "position": "top"
         }
@@ -9259,18 +11951,26 @@ export const wordPool: PoolWord[] = [
       "My _____ taught me how to skip stones across the lake."
     ],
     "radical": {
-      "charIndex": 1,
-      "glyph": "父",
+      "charIndex": 0,
+      "glyph": "叔",
       "icon": "👨",
-      "name": "Father / Elder",
+      "name": "Younger Uncle",
       "position": "whole",
-      "breakdown": "父 (father / elder)",
+      "breakdown": "叔 (uncle / junior) + 父 (father / elder)",
       "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "叔",
+          "icon": "👨",
+          "name": "Younger Uncle",
+          "meaning": "uncle / junior",
+          "position": "whole"
+        },
         {
           "charIndex": 1,
           "glyph": "父",
           "icon": "👨",
-          "name": "Father / Elder",
+          "name": "Father",
           "meaning": "father / elder",
           "position": "whole"
         }
@@ -9290,18 +11990,26 @@ export const wordPool: PoolWord[] = [
       "We stopped by my _____’s house on the way back from school."
     ],
     "radical": {
-      "charIndex": 1,
-      "glyph": "父",
+      "charIndex": 0,
+      "glyph": "叔",
       "icon": "👨",
-      "name": "Father / Elder",
-      "position": "top",
-      "breakdown": "父 (father / elder)",
+      "name": "Younger Uncle",
+      "position": "whole",
+      "breakdown": "叔 (uncle / junior) + 父 (father / elder)",
       "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "叔",
+          "icon": "👨",
+          "name": "Younger Uncle",
+          "meaning": "uncle / junior",
+          "position": "whole"
+        },
         {
           "charIndex": 1,
           "glyph": "父",
           "icon": "👨",
-          "name": "Father / Elder",
+          "name": "Father",
           "meaning": "father / elder",
           "position": "top"
         }
@@ -9321,13 +12029,21 @@ export const wordPool: PoolWord[] = [
       "All the _____ teamed up for a backyard match at the reunion."
     ],
     "radical": {
-      "charIndex": 1,
-      "glyph": "口",
-      "icon": "👄",
-      "name": "Mouth",
-      "position": "top",
-      "breakdown": "口 (mouth / speaking) + 儿 (person / legs) + 弓 (bow / lineage)",
+      "charIndex": 0,
+      "glyph": "従",
+      "icon": "🤝",
+      "name": "Follow / Cousin",
+      "position": "whole",
+      "breakdown": "従 (step / follow) + 口 (mouth / speaking) + 儿 (person / legs) + 弓 (bow / lineage)",
       "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "従",
+          "icon": "🤝",
+          "name": "Follow / Cousin",
+          "meaning": "step / follow",
+          "position": "whole"
+        },
         {
           "charIndex": 1,
           "glyph": "口",
@@ -9348,7 +12064,7 @@ export const wordPool: PoolWord[] = [
           "charIndex": 2,
           "glyph": "弓",
           "icon": "🏹",
-          "name": "Bow / Lineage",
+          "name": "Bow",
           "meaning": "bow / lineage",
           "position": "left"
         }
@@ -9368,27 +12084,35 @@ export const wordPool: PoolWord[] = [
       "The _____ stayed up late trading stories during the holiday."
     ],
     "radical": {
-      "charIndex": 1,
-      "glyph": "女",
-      "icon": "👩",
-      "name": "Woman",
-      "position": "left",
-      "breakdown": "女 (woman) + 市 (market / town) + 女 (woman) + 未 (not yet / young)",
+      "charIndex": 0,
+      "glyph": "従",
+      "icon": "🤝",
+      "name": "Follow / Cousin",
+      "position": "whole",
+      "breakdown": "従 (step / follow) + 女 (woman / sister) + 市 (phonetic / elder) + 女 (woman / sister) + 未 (younger / not yet)",
       "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "従",
+          "icon": "🤝",
+          "name": "Follow / Cousin",
+          "meaning": "step / follow",
+          "position": "whole"
+        },
         {
           "charIndex": 1,
           "glyph": "女",
           "icon": "👩",
           "name": "Woman",
-          "meaning": "woman",
+          "meaning": "woman / sister",
           "position": "left"
         },
         {
           "charIndex": 1,
           "glyph": "市",
-          "icon": "🏪",
+          "icon": "🏙️",
           "name": "Market",
-          "meaning": "market / town",
+          "meaning": "phonetic / elder",
           "position": "right"
         },
         {
@@ -9396,7 +12120,7 @@ export const wordPool: PoolWord[] = [
           "glyph": "女",
           "icon": "👩",
           "name": "Woman",
-          "meaning": "woman",
+          "meaning": "woman / sister",
           "position": "left"
         },
         {
@@ -9404,7 +12128,7 @@ export const wordPool: PoolWord[] = [
           "glyph": "未",
           "icon": "🌱",
           "name": "Not Yet",
-          "meaning": "not yet / young",
+          "meaning": "younger / not yet",
           "position": "right"
         }
       ]
@@ -9423,18 +12147,26 @@ export const wordPool: PoolWord[] = [
       "He helped his _____ fix the garden fence after the wedding."
     ],
     "radical": {
-      "charIndex": 1,
-      "glyph": "父",
-      "icon": "👨",
-      "name": "Father / Elder",
+      "charIndex": 0,
+      "glyph": "義",
+      "icon": "⚖️",
+      "name": "Righteousness / In-law",
       "position": "whole",
-      "breakdown": "父 (father / elder)",
+      "breakdown": "義 (sheep / duty) + 父 (father / elder)",
       "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "義",
+          "icon": "⚖️",
+          "name": "Righteousness / In-law",
+          "meaning": "sheep / duty",
+          "position": "whole"
+        },
         {
           "charIndex": 1,
           "glyph": "父",
           "icon": "👨",
-          "name": "Father / Elder",
+          "name": "Father",
           "meaning": "father / elder",
           "position": "whole"
         }
@@ -9454,18 +12186,26 @@ export const wordPool: PoolWord[] = [
       "She exchanged handwritten recipes with her _____."
     ],
     "radical": {
-      "charIndex": 1,
-      "glyph": "父",
-      "icon": "👨",
-      "name": "Father / Elder",
-      "position": "top",
-      "breakdown": "父 (father / elder)",
+      "charIndex": 0,
+      "glyph": "義",
+      "icon": "⚖️",
+      "name": "Righteousness / In-law",
+      "position": "whole",
+      "breakdown": "義 (sheep / duty) + 父 (father / elder)",
       "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "義",
+          "icon": "⚖️",
+          "name": "Righteousness / In-law",
+          "meaning": "sheep / duty",
+          "position": "whole"
+        },
         {
           "charIndex": 1,
           "glyph": "父",
           "icon": "👨",
-          "name": "Father / Elder",
+          "name": "Father",
           "meaning": "father / elder",
           "position": "top"
         }
@@ -9486,18 +12226,18 @@ export const wordPool: PoolWord[] = [
     ],
     "radical": {
       "charIndex": 0,
-      "glyph": "飠",
+      "glyph": "飠/食",
       "icon": "🍜",
       "name": "Food",
       "position": "left",
-      "breakdown": "飠 (food) + 子 (child)",
+      "breakdown": "飠/食 (food / meal) + 子 (child / offspring)",
       "parts": [
         {
           "charIndex": 0,
-          "glyph": "飠",
+          "glyph": "飠/食",
           "icon": "🍜",
           "name": "Food",
-          "meaning": "food",
+          "meaning": "food / meal",
           "position": "left"
         },
         {
@@ -9505,7 +12245,7 @@ export const wordPool: PoolWord[] = [
           "glyph": "子",
           "icon": "👶",
           "name": "Child",
-          "meaning": "child",
+          "meaning": "child / offspring",
           "position": "whole"
         }
       ]
