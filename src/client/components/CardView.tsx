@@ -26,33 +26,6 @@ interface CardViewProps {
   directionMode: "zh2ja" | "ja2zh" | "en";
 }
 
-const RELATION_LABELS = {
-  true: { label: "True Friend", color: "bg-emerald/20 text-emerald border-emerald/30" },
-  false: { label: "False Friend", color: "bg-rose-500/20 text-rose-500 border-rose-500/30" },
-  partial: { label: "Half Friend", color: "bg-amber-500/20 text-amber-500 border-amber-500/30" },
-} as const;
-
-type RelationKey = keyof typeof RELATION_LABELS;
-
-function getRelation(relation: RelationKey) {
-  return RELATION_LABELS[relation] ?? RELATION_LABELS.partial;
-}
-
-function calculateWorth(
-  basePoints: number,
-  canFiftyFifty: boolean,
-  canXRay: boolean,
-  canTwentyQuestions: boolean,
-  canAskSubreddit: boolean
-): number {
-  let worth = basePoints;
-  if (!canFiftyFifty) worth -= 20;
-  if (!canXRay) worth -= 20;
-  if (!canTwentyQuestions) worth -= 15;
-  if (!canAskSubreddit) worth -= 20;
-  return Math.max(0, worth);
-}
-
 export function CardView({
   card,
   direction,
@@ -73,71 +46,74 @@ export function CardView({
   directionMode,
 }: CardViewProps) {
   const displayDir = direction === "en" ? "zh2ja" : direction;
-  // For "en" (Visual Detective) mode, display as zh2ja (show Chinese, guess Japanese)
   const targetWord = displayDir === "zh2ja" ? card.word.form : card.word.zhForm;
   const totalVotes = communityStats ? Object.values(communityStats).reduce((a, b) => a + b, 0) : 0;
 
-  const relation = getRelation(card.word.relation);
   const isEnMode = directionMode === "en";
   const isFalseFriend = card.word.relation === "false";
-
-  const shouldShowRadical = isEnMode && card.word.radical && !showRadicalOverlay;
-  const radical = showRadicalOverlay ? card.word.radical : (shouldShowRadical ? card.word.radical : null);
-
-  const BASE_POINTS = 100;
-  const worthFiftyFifty = calculateWorth(BASE_POINTS, false, canXRay, canTwentyQuestions, canAskSubreddit);
-  const worthXRay = calculateWorth(BASE_POINTS, canFiftyFifty, false, canTwentyQuestions, canAskSubreddit);
-  const worthTwentyQuestions = calculateWorth(BASE_POINTS, canFiftyFifty, canXRay, false, canAskSubreddit);
-  const worthAskSubreddit = calculateWorth(BASE_POINTS, canFiftyFifty, canXRay, canTwentyQuestions, false);
+  const radical = card.word.radical;
 
   return (
     <div className="flex flex-col items-center gap-2 w-full max-w-md">
-      <div className="flex items-center justify-end gap-2 mb-2">
-        <button
-          onClick={onToggleTimer}
-          className={`timer-ring ${timer <= 5 && timer > 0 ? "timer-ring-warning" : ""}`}
-          aria-label={timerEnabled ? "Disable timer" : "Enable timer"}
-          aria-pressed={timerEnabled}
+      {/* Timer readout + Android toggle switch with hover tooltip */}
+      <div className="flex items-center justify-center gap-2.5 mb-1">
+        <span
+          className={`text-xs sm:text-sm font-bold px-3 py-1 rounded-full bg-black/45 border border-white/15 ${
+            timerEnabled && timer <= 5 && timer > 0 ? "text-red-400 animate-pulse" : "text-white"
+          }`}
         >
           {timerEnabled ? `⏱️ ${timer}s` : "⏱️ OFF"}
-        </button>
+        </span>
+
+        <div className="relative group">
+          <button
+            type="button"
+            role="switch"
+            aria-checked={timerEnabled}
+            aria-label={timerEnabled ? "Disable timer" : "Enable timer"}
+            onClick={onToggleTimer}
+            className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-primary ${
+              timerEnabled ? "bg-emerald-500" : "bg-zinc-600"
+            }`}
+          >
+            <span
+              className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow-md transition duration-200 ${
+                timerEnabled ? "translate-x-5" : "translate-x-0"
+              }`}
+            />
+          </button>
+
+          <div
+            role="tooltip"
+            className="pointer-events-none opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity duration-150 absolute left-1/2 -translate-x-1/2 top-full mt-1.5 z-50 whitespace-nowrap rounded-lg bg-zinc-900 text-white text-[11px] font-medium px-2.5 py-1 shadow-lg border border-white/15"
+          >
+            {timerEnabled ? "Timer enabled — click to turn off" : "Timer disabled — click to turn on"}
+          </div>
+        </div>
       </div>
 
-      <div className="w-full paper-card p-4 sm:p-6 relative" data-testid="question-card">
-        {/* Relation badge - hidden during question */}
-        <div className="flex items-center justify-between mb-3">
-          <span className={`text-xs font-semibold px-2 py-1 rounded-full ${relation.color} opacity-0 pointer-events-none`}>
-            {relation.label}
-          </span>
-        </div>
-
-        {/* Target Language Prompt Pill */}
+      <div className="w-full paper-card rounded-2xl p-3.5 sm:p-5 relative" data-testid="question-card">
         <TargetLanguagePrompt direction={direction} directionMode={directionMode} />
 
-        {/* Word display with radical glow overlay */}
-        <div className="flex items-center justify-center mb-4 relative">
+        <div className="flex items-center justify-center mb-3 relative">
           <KanjiRadicalDisplay
-            word={card.word.radical ? { form: targetWord, radical: card.word.radical } : { form: targetWord }}
+            word={radical ? { form: targetWord, radical } : { form: targetWord }}
             {...(radical ? { radical } : {})}
             showOverlay={showRadicalOverlay}
-            className="font-[Noto_Serif_JP] text-4xl sm:text-5xl md:text-6xl"
+            className="font-[Noto_Serif_JP] text-4xl sm:text-5xl"
           />
         </div>
 
-        {/* 50/50 Trap badge for en mode on false friends */}
         <TrapBadge isEnMode={isEnMode} isFalseFriend={isFalseFriend} />
 
-        {/* 20-Q Clues */}
         <CluesDisplay clues={showClues} />
 
-        {/* Community stats (Ask the Subreddit lifeline) */}
         <CommunityStatsDisplay
           options={card.options}
           stats={communityStats}
           totalVotes={totalVotes}
         />
 
-        {/* Compact Glass Lifelines Tray */}
         <LifelineBar
           canFiftyFifty={canFiftyFifty}
           canXRay={canXRay}
@@ -147,10 +123,10 @@ export function CardView({
           onXRay={onXRay}
           onTwentyQuestions={onTwentyQuestions}
           onAskSubreddit={onAskSubreddit}
-          worthFiftyFifty={worthFiftyFifty}
-          worthXRay={worthXRay}
-          worthTwentyQuestions={worthTwentyQuestions}
-          worthAskSubreddit={worthAskSubreddit}
+          worthFiftyFifty={80}
+          worthXRay={80}
+          worthTwentyQuestions={85}
+          worthAskSubreddit={80}
         />
       </div>
     </div>

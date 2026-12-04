@@ -22,58 +22,71 @@ export function LifelineBar({
   onXRay,
   onTwentyQuestions,
   onAskSubreddit,
-  worthFiftyFifty,
-  worthXRay,
-  worthTwentyQuestions,
-  worthAskSubreddit,
 }: LifelineBarProps) {
+  const items = [
+    {
+      id: "lifeline-5050",
+      icon: "✂️",
+      name: "50/50",
+      cost: "-20",
+      enabled: canFiftyFifty,
+      onClick: onFiftyFifty,
+    },
+    {
+      id: "lifeline-xray",
+      icon: "🔬",
+      name: "X-Ray",
+      cost: "-20",
+      enabled: canXRay,
+      onClick: onXRay,
+    },
+    {
+      id: "lifeline-20q",
+      icon: "💡",
+      name: "Hint",
+      cost: "-15",
+      enabled: canTwentyQuestions,
+      onClick: onTwentyQuestions,
+    },
+    {
+      id: "lifeline-poll",
+      icon: "📊",
+      name: "Poll",
+      cost: "-20",
+      enabled: canAskSubreddit,
+      onClick: onAskSubreddit,
+    },
+  ];
+
   return (
-    <div className="flex flex-wrap items-center justify-center gap-2 mb-3 relative z-20">
-      <button
-        onClick={onFiftyFifty}
-        disabled={!canFiftyFifty}
-        className={`lifeline-pill ${!canFiftyFifty ? "opacity-40 cursor-not-allowed" : ""}`}
-        aria-disabled={!canFiftyFifty}
-        data-testid="lifeline-5050"
-      >
-        <span>✂️ 50/50</span>
-        <span className="lifeline-worth">−20</span>
-        <span className="lifeline-worth">Worth {worthFiftyFifty}</span>
-      </button>
-      <button
-        onClick={onXRay}
-        disabled={!canXRay}
-        className={`lifeline-pill ${!canXRay ? "opacity-40 cursor-not-allowed" : ""}`}
-        aria-disabled={!canXRay}
-        data-testid="lifeline-xray"
-      >
-        <span>🔍</span>
-        <span>X-Ray</span>
-        <span className="lifeline-worth">−20</span>
-        <span className="lifeline-worth">Worth {worthXRay}</span>
-      </button>
-      <button
-        onClick={onTwentyQuestions}
-        disabled={!canTwentyQuestions}
-        className={`lifeline-pill ${!canTwentyQuestions ? "opacity-40 cursor-not-allowed" : ""}`}
-        aria-disabled={!canTwentyQuestions}
-        data-testid="lifeline-20q"
-      >
-        <span>🎭 20-Q</span>
-        <span className="lifeline-worth">−15</span>
-        <span className="lifeline-worth">Worth {worthTwentyQuestions}</span>
-      </button>
-      <button
-        onClick={onAskSubreddit}
-        disabled={!canAskSubreddit}
-        className={`lifeline-pill ${!canAskSubreddit ? "opacity-40 cursor-not-allowed" : ""}`}
-        aria-disabled={!canAskSubreddit}
-        data-testid="lifeline-poll"
-      >
-        <span>📊 Poll</span>
-        <span className="lifeline-worth">−20</span>
-        <span className="lifeline-worth">Worth {worthAskSubreddit}</span>
-      </button>
+    <div className="mt-2 pt-2 border-t border-paper-ink/15 flex flex-col items-center gap-1.5 relative z-20">
+      <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-paper-ink/55">
+        Lifelines
+      </span>
+      <div className="flex items-center justify-center gap-2">
+        {items.map((item) => (
+          <div key={item.id} className="relative group">
+            <button
+              type="button"
+              onClick={item.onClick}
+              disabled={!item.enabled}
+              aria-label={item.name}
+              data-testid={item.id}
+              className="inline-flex items-center gap-1 rounded-full border border-paper-ink/20 bg-white/80 px-2.5 py-1 text-xs font-semibold text-paper-ink shadow-xs transition hover:bg-primary/20 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+            >
+              <span className="text-base leading-none">{item.icon}</span>
+              <span className="text-[11px] font-bold text-rose-700">{item.cost}</span>
+            </button>
+
+            <div
+              role="tooltip"
+              className="pointer-events-none opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity duration-150 absolute left-1/2 -translate-x-1/2 bottom-full mb-1.5 z-50 whitespace-nowrap rounded-md bg-zinc-900 text-white text-[11px] font-medium px-2 py-0.5 shadow-md"
+            >
+              {item.name} ({item.cost})
+            </div>
+          </div>
+        ))}
+      </div>
     </div>
   );
 }

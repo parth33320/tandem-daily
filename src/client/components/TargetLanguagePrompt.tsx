@@ -11,10 +11,10 @@ const labels: Record<"zh2ja" | "ja2zh" | "en", string> = {
 
 export function TargetLanguagePrompt({ direction, directionMode }: TargetLanguagePromptProps) {
   const label = labels[directionMode] || labels[direction];
-  
+
   return (
-    <div className="mb-3">
-      <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/10 border border-primary/30 text-primary text-sm font-semibold font-sans uppercase tracking-wide">
+    <div className="mb-3 flex justify-center w-full text-center">
+      <span className="inline-flex items-center justify-center px-3.5 py-1.5 rounded-full bg-primary/15 border border-primary/30 text-amber-900 text-xs sm:text-sm font-semibold font-sans uppercase tracking-wide">
         {label}
       </span>
     </div>

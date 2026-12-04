@@ -1,4 +1,4 @@
-import { motion, Variants, Transition } from "framer-motion";
+import { motion } from "framer-motion";
 import type { RoundContent } from "../../shared/game/content";
 
 interface ChoiceButtonsProps {
@@ -9,25 +9,6 @@ interface ChoiceButtonsProps {
   disabled: boolean;
   stats?: { [choice: string]: number } | undefined;
 }
-
-const containerVariants: Variants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: { staggerChildren: 0.08 } as Transition,
-  },
-};
-
-const itemVariants: Variants = {
-  hidden: { opacity: 0, rotate: -12, y: 30, scale: 0.9 },
-  visible: {
-    opacity: 1,
-    rotate: 0,
-    y: 0,
-    scale: 1,
-    transition: { type: "spring", stiffness: 260, damping: 20 },
-  },
-};
 
 export function ChoiceButtons({
   card,
@@ -46,10 +27,11 @@ export function ChoiceButtons({
 
   return (
     <motion.div
-      className="flex items-stretch justify-center gap-1.5 sm:gap-2 mt-2 w-full max-w-xl mx-auto"
-      variants={containerVariants}
-      initial="hidden"
-      animate="visible"
+      data-testid="choices-panel"
+      className="w-full max-w-md mx-auto paper-card rounded-2xl p-2.5 flex flex-col gap-1.5"
+      initial={{ opacity: 0, y: 12 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.2 }}
     >
       {optionSet.options.map((option, idx) => {
         const isEliminated = eliminatedIndices.includes(idx);
@@ -57,28 +39,30 @@ export function ChoiceButtons({
           stats && total > 0 ? Math.round(((stats[idx.toString()] || 0) / total) * 100) : null;
 
         return (
-          <motion.button
+          <button
             key={idx}
-            className={`paper-card relative flex-1 min-w-0 max-w-28 min-h-24 sm:min-h-32 rounded-xl flex flex-col items-center justify-center p-2 sm:p-3 text-center transition-all break-words
-              ${isEliminated ? "choice-card-eliminated opacity-25 line-through" : "choice-card"}
-            `}
-            variants={itemVariants}
+            type="button"
             onClick={() => !isEliminated && !disabled && onSelect(idx)}
             disabled={isEliminated || disabled}
             data-testid={`answer-option-${idx}`}
+            className={`w-full flex items-start gap-2.5 rounded-xl border px-3 py-2 text-left transition-all cursor-pointer ${
+              isEliminated
+                ? "opacity-30 line-through border-paper-ink/15 bg-paper-ink/5 cursor-not-allowed"
+                : "border-paper-ink/20 bg-white/75 hover:bg-primary/15 hover:border-primary active:scale-[0.99]"
+            }`}
           >
-            <span className="corner-index">{String.fromCharCode(65 + idx)}</span>
-
-            <span className="font-sans text-xs sm:text-sm leading-snug text-paper-ink break-words hyphens-auto">
+            <span className="shrink-0 w-5 h-5 rounded-full bg-paper-ink text-paper text-[11px] font-bold flex items-center justify-center mt-0.5">
+              {String.fromCharCode(65 + idx)}
+            </span>
+            <span className="flex-1 font-sans text-xs sm:text-sm leading-snug text-paper-ink whitespace-normal break-words">
               {option}
             </span>
-
             {pct !== null && (
-              <span className="absolute -bottom-2 left-1/2 -translate-x-1/2 stat-pill gold text-[10px] px-1.5 py-0.5">
+              <span className="shrink-0 text-[11px] font-mono font-bold text-amber-800 bg-amber-500/20 px-1.5 py-0.5 rounded-full">
                 {pct}%
               </span>
             )}
-          </motion.button>
+          </button>
         );
       })}
     </motion.div>

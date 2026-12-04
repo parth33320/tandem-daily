@@ -112,4 +112,67 @@ test.describe('Tandem Daily - Splash & Choice Layout', () => {
 
     expect(errors).toEqual([]);
   });
+
+  test('X-Ray shows an in-flow radical hint badge', async ({ page }) => {
+    const errors: string[] = [];
+    page.on('pageerror', (err) => errors.push(err.message));
+
+    await page.addInitScript(() => {
+      (window as unknown as Record<string, unknown>).__DEVIT_WEB_CLIENT__ = {
+        requestExpandedMode: () => {},
+        navigateTo: () => {},
+        showToast: () => {},
+        showForm: () => {},
+      };
+      (window as unknown as Record<string, unknown>).__TEST_PAUSE_TIMER__ = true;
+    });
+
+    await page.goto('/game.html', { waitUntil: 'domcontentloaded' });
+    await page.locator('[data-testid="start-button"]').waitFor({ state: 'visible', timeout: 15000 });
+    await page.locator('[data-testid="start-button"]').click();
+    await expect(page.locator('[data-testid="question-card"]')).toBeVisible({ timeout: 10000 });
+
+    const xray = page.locator('[data-testid="lifeline-xray"]');
+    if (await xray.isEnabled()) {
+      await xray.click();
+      const hint = page.locator('[data-testid="xray-radical-hint"]');
+      await expect(hint).toBeVisible({ timeout: 10000 });
+
+      // The badge is in-flow below the card top, not absolutely overlapping it.
+      const hintBox = await hint.boundingBox();
+      const cardBox = await page.locator('[data-testid="question-card"]').boundingBox();
+      expect(hintBox!.y).toBeGreaterThanOrEqual(cardBox!.y);
+    }
+
+    expect(errors).toEqual([]);
+  });
+
+  test('timer switch toggles the countdown off', async ({ page }) => {
+    const errors: string[] = [];
+    page.on('pageerror', (err) => errors.push(err.message));
+
+    await page.addInitScript(() => {
+      (window as unknown as Record<string, unknown>).__DEVIT_WEB_CLIENT__ = {
+        requestExpandedMode: () => {},
+        navigateTo: () => {},
+        showToast: () => {},
+        showForm: () => {},
+      };
+      (window as unknown as Record<string, unknown>).__TEST_PAUSE_TIMER__ = true;
+    });
+
+    await page.goto('/game.html', { waitUntil: 'domcontentloaded' });
+    await page.locator('[data-testid="start-button"]').waitFor({ state: 'visible', timeout: 15000 });
+    await page.locator('[data-testid="start-button"]').click();
+    await expect(page.locator('[data-testid="question-card"]')).toBeVisible({ timeout: 10000 });
+
+    const timerSwitch = page.getByRole('switch', { name: /Disable timer/i });
+    await expect(timerSwitch).toBeVisible();
+    await timerSwitch.click();
+
+    await expect(page.getByText(/OFF/)).toBeVisible({ timeout: 10000 });
+    await expect(page.getByRole('switch', { name: /Enable timer/i })).toBeVisible();
+
+    expect(errors).toEqual([]);
+  });
 });

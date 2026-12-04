@@ -116,7 +116,7 @@ describe('Game Flow Integration Tests', () => {
       
       // Should have 4 choice buttons
       await waitFor(() => {
-        const choiceButtons = screen.getAllByRole('button', { name: /.+/ }).filter(b => 
+        const choiceButtons = screen.getAllByRole('button', { name: /.+/ }).filter(b => b.getAttribute('data-testid')?.startsWith('answer-option-')).filter(b => 
           !b.textContent?.includes('✂️') && 
           !b.textContent?.includes('🔍') && 
           !b.textContent?.includes('🎭') && 
@@ -157,11 +157,11 @@ describe('Game Flow Integration Tests', () => {
     it('50/50 lifeline eliminates 2 wrong choices', async () => {
       const user = userEvent.setup();
       
-      const fiftyFiftyBtn = screen.getByRole('button', { name: /✂️ 50\/50/i });
+      const fiftyFiftyBtn = screen.getByRole('button', { name: /50\/50/i });
       await user.click(fiftyFiftyBtn);
       
       await waitFor(() => {
-        const choiceButtons = screen.getAllByRole('button', { name: /.+/ });
+        const choiceButtons = screen.getAllByRole('button', { name: /.+/ }).filter(b => b.getAttribute('data-testid')?.startsWith('answer-option-'));
         const eliminatedCount = choiceButtons.filter(b => 
           b.className.includes('opacity-25') || b.className.includes('line-through')
         ).length;
@@ -172,11 +172,11 @@ describe('Game Flow Integration Tests', () => {
     it('20-Q lifeline reveals clue pills', async () => {
       const user = userEvent.setup();
       
-      const twentyQBtn = screen.getByRole('button', { name: /20-Q/i });
+      const twentyQBtn = screen.getByRole('button', { name: /Hint/i });
       await user.click(twentyQBtn);
       
       await waitFor(() => {
-        const clueElements = screen.getAllByText(/🎭/i);
+        const clueElements = screen.getAllByText(/💡/i);
         expect(clueElements.length).toBeGreaterThan(0);
       });
     });
@@ -205,7 +205,7 @@ describe('Game Flow Integration Tests', () => {
     it('reveals answer and shows RevealView on selection', async () => {
       const user = userEvent.setup();
       
-      const choiceButtons = screen.getAllByRole('button', { name: /.+/ });
+      const choiceButtons = screen.getAllByRole('button', { name: /.+/ }).filter(b => b.getAttribute('data-testid')?.startsWith('answer-option-'));
       const choiceButton = choiceButtons.find(b => 
         !b.textContent?.includes('✂️') && 
         !b.textContent?.includes('🔍') && 
@@ -228,7 +228,7 @@ describe('Game Flow Integration Tests', () => {
     it('shows correct/wrong indicator', async () => {
       const user = userEvent.setup();
       
-      const choiceButtons = screen.getAllByRole('button', { name: /.+/ });
+      const choiceButtons = screen.getAllByRole('button', { name: /.+/ }).filter(b => b.getAttribute('data-testid')?.startsWith('answer-option-'));
       const choiceButton = choiceButtons.find(b => 
         !b.textContent?.includes('✂️') && 
         !b.textContent?.includes('🔍') && 
@@ -257,7 +257,7 @@ describe('Game Flow Integration Tests', () => {
       // Play through all 5 cards
       for (let i = 0; i < 5; i++) {
         await waitFor(() => {
-          const choiceButtons = screen.getAllByRole('button', { name: /.+/ });
+          const choiceButtons = screen.getAllByRole('button', { name: /.+/ }).filter(b => b.getAttribute('data-testid')?.startsWith('answer-option-'));
           const choiceButton = choiceButtons.find(b => 
             !b.textContent?.includes('✂️') && 
             !b.textContent?.includes('🔍') && 
@@ -270,7 +270,7 @@ describe('Game Flow Integration Tests', () => {
           }
         });
         
-        const choiceButton = screen.getAllByRole('button', { name: /.+/ }).find(b => 
+        const choiceButton = screen.getAllByRole('button', { name: /.+/ }).filter(b => b.getAttribute('data-testid')?.startsWith('answer-option-')).find(b => 
           !b.textContent?.includes('✂️') && 
           !b.textContent?.includes('🔍') && 
           !b.textContent?.includes('🎭') && 
@@ -335,7 +335,7 @@ describe('Game Flow Integration Tests', () => {
         
         // Should have 4 choices
         await waitFor(() => {
-          const choiceButtons = screen.getAllByRole('button', { name: /.+/ }).filter(b => 
+          const choiceButtons = screen.getAllByRole('button', { name: /.+/ }).filter(b => b.getAttribute('data-testid')?.startsWith('answer-option-')).filter(b => 
             !b.textContent?.includes('✂️') && 
             !b.textContent?.includes('🔍') && 
             !b.textContent?.includes('🎭') && 
@@ -389,7 +389,7 @@ describe('Game Flow Integration Tests', () => {
       });
       
       // Click the timer toggle button by its aria-label
-      await user.click(screen.getByRole('button', { name: /Disable timer/i }));
+      await user.click(screen.getByRole('switch', { name: /Disable timer/i }));
       
       await waitFor(() => {
         expect(screen.getByText(/OFF/)).toBeInTheDocument();
