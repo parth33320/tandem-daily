@@ -71,7 +71,7 @@ describe("StartScreen", () => {
     const dialog = screen.getByRole("dialog", { name: "How to Play" });
     expect(dialog).toHaveAttribute("data-testid", "how-to-play");
     expect(dialog).toHaveTextContent("100 pts / card · 500 max");
-    expect(dialog).toHaveTextContent("clicking 🔬 X-Ray unlocks the English radical meanings");
+    expect(dialog).toHaveTextContent("clicking 🔬 Observe Writing unlocks the English radical meanings");
     expect(dialog).toHaveTextContent("False Friend");
 
     await user.click(screen.getByTestId("close-how-to-play"));

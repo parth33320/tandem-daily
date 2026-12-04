@@ -35,7 +35,7 @@ export function LifelineBar({
     {
       id: "lifeline-xray",
       icon: "🔬",
-      name: "X-Ray",
+      name: "Observe Writing",
       cost: "-20",
       enabled: canXRay,
       onClick: onXRay,

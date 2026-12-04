@@ -38,15 +38,16 @@ const KANGXI_DEFS: RadicalDef[] = [
   { glyph: "火", alt: "灬", icon: "🔥", name: "Fire", meaning: "fire / heat", pos: "left", chars: "火焼煙灯畑炒炉熱照無焦然点煎" },
   { glyph: "車", icon: "🚗", name: "Vehicle", meaning: "vehicle / wheel", pos: "left", chars: "車輪転軽輸輩軍" },
   { glyph: "走", icon: "🏃", name: "Run / Move", meaning: "run / movement", pos: "left", chars: "走起超越趣" },
-  { glyph: "辶", icon: "🛤️", name: "Path / Walk", meaning: "path / movement", pos: "left", chars: "道通進遠近送返迷追退速遅運過違達選" },
-  { glyph: "疒", icon: "🏥", name: "Sickness", meaning: "illness / care", pos: "top", chars: "病痛痴疲症療" },
+  { glyph: "辶", icon: "🛤️", name: "Path / Walk", meaning: "path / movement", pos: "wrap-bl", chars: "道通進遠近送返迷追退速遅運過違達選" },
+  { glyph: "疒", icon: "🏥", name: "Sickness", meaning: "illness / care", pos: "wrap-tl", chars: "病痛痴疲症療" },
   { glyph: "目", icon: "👁️", name: "Eye / Sight", meaning: "eye / sight", pos: "left", chars: "目見看相省眠着眼" },
   { glyph: "日", icon: "☀️", name: "Sun / Time", meaning: "sun / time", pos: "left", chars: "日時明暗晴暑暖早晩昨映景" },
   { glyph: "月", icon: "🌙", name: "Moon / Body", meaning: "moon / body", pos: "left", chars: "月朝期服肌肉脂脳" },
   { glyph: "糸", icon: "🧵", name: "Thread", meaning: "thread / tie", pos: "left", chars: "紙絵結約素細経綿緑線練続組総" },
-  { glyph: "門", icon: "🚪", name: "Gate / Door", meaning: "gate / door", pos: "top", chars: "門間開関閉閣" },
+  { glyph: "門", icon: "🚪", name: "Gate / Door", meaning: "gate / door", pos: "surround", chars: "門間開関閉閣" },
   { glyph: "宀", icon: "🏠", name: "Roof / Home", meaning: "roof / house", pos: "top", chars: "家室宿案定客実害容密富寒" },
-  { glyph: "广", icon: "🏛️", name: "Building", meaning: "shelter / hall", pos: "top", chars: "床店府庭座庫広庁度" },
+  { glyph: "广", icon: "🏛️", name: "Building", meaning: "shelter / hall", pos: "wrap-tl", chars: "床店府庭座庫広庁度" },
+  { glyph: "囗", icon: "⬜", name: "Enclosure", meaning: "enclosure / boundary", pos: "box", chars: "国園図団" },
   { glyph: "土", icon: "🌍", name: "Earth", meaning: "earth / ground", pos: "left", chars: "土地場境墓増報執" },
   { glyph: "山", icon: "⛰️", name: "Mountain", meaning: "mountain / peak", pos: "whole", chars: "山島岩岸峰" },
   { glyph: "雨", icon: "🌧️", name: "Weather / Sky", meaning: "rain / weather", pos: "top", chars: "雨雪雲電雷露霧" },
@@ -241,6 +242,253 @@ type PartTemplate = Omit<RadicalPart, "charIndex">;
 
 // Explicit multi-part decompositions for key characters. Order = pulse order.
 const MULTI_PART_CHARS: Record<string, PartTemplate[]> = {
+  // Family & People
+  代: [
+    { glyph: "亻", icon: "🧍", name: "Person", meaning: "person", position: "left" },
+    { glyph: "弋", icon: "🔄", name: "Stake / Replace", meaning: "substitute / era", position: "right" },
+  ],
+  老: [
+    { glyph: "耂", icon: "👴", name: "Elder", meaning: "old / elder", position: "top" },
+    { glyph: "匕", icon: "🦯", name: "Cane / Change", meaning: "aged / person", position: "bottom" },
+  ],
+  交: [
+    { glyph: "亠", icon: "🎩", name: "Lid / Head", meaning: "lid / head", position: "top" },
+    { glyph: "父", icon: "🦵", name: "Crossed Legs", meaning: "crossed legs / mix", position: "bottom" },
+  ],
+  体: [
+    { glyph: "亻", icon: "🧍", name: "Person", meaning: "person", position: "left" },
+    { glyph: "本", icon: "🪵", name: "Root / Origin", meaning: "trunk / body", position: "right" },
+  ],
+  作: [
+    { glyph: "亻", icon: "🧍", name: "Person", meaning: "person", position: "left" },
+    { glyph: "乍", icon: "🛠️", name: "Begin / Craft", meaning: "make / work", position: "right" },
+  ],
+  住: [
+    { glyph: "亻", icon: "🧍", name: "Person", meaning: "person", position: "left" },
+    { glyph: "主", icon: "🕯️", name: "Master / Stay", meaning: "dwell / stay", position: "right" },
+  ],
+  信: [
+    { glyph: "亻", icon: "🧍", name: "Person", meaning: "person", position: "left" },
+    { glyph: "言", icon: "💬", name: "Speech", meaning: "words / trust", position: "right" },
+  ],
+  借: [
+    { glyph: "亻", icon: "🧍", name: "Person", meaning: "person", position: "left" },
+    { glyph: "昔", icon: "📅", name: "Past", meaning: "borrow / time", position: "right" },
+  ],
+  働: [
+    { glyph: "亻", icon: "🧍", name: "Person", meaning: "person", position: "left" },
+    { glyph: "動", icon: "💪", name: "Move", meaning: "labor / work", position: "right" },
+  ],
+  仲: [
+    { glyph: "亻", icon: "🧍", name: "Person", meaning: "person", position: "left" },
+    { glyph: "中", icon: "🎯", name: "Middle", meaning: "between / relation", position: "right" },
+  ],
+  会: [
+    { glyph: "人", icon: "🧍", name: "Person / Roof", meaning: "gather / people", position: "top" },
+    { glyph: "云", icon: "☁️", name: "Speak / Cloud", meaning: "meet / speak", position: "bottom" },
+  ],
+  合: [
+    { glyph: "人", icon: "🧍", name: "Cover / Join", meaning: "bring together", position: "top" },
+    { glyph: "口", icon: "👄", name: "Mouth / Vessel", meaning: "fit / match", position: "bottom" },
+  ],
+  全: [
+    { glyph: "人", icon: "🧍", name: "Cover", meaning: "complete cover", position: "top" },
+    { glyph: "王", icon: "👑", name: "Jade", meaning: "pure / whole", position: "bottom" },
+  ],
+  命: [
+    { glyph: "人", icon: "🧍", name: "Gather", meaning: "command", position: "top" },
+    { glyph: "叩", icon: "📜", name: "Seal / Mouth", meaning: "order / life", position: "bottom" },
+  ],
+  語: [
+    { glyph: "言", icon: "💬", name: "Speech", meaning: "words / speech", position: "left" },
+    { glyph: "吾", icon: "🗣️", name: "I / Self", meaning: "language / express", position: "right" },
+  ],
+  説: [
+    { glyph: "言", icon: "💬", name: "Speech", meaning: "words / speech", position: "left" },
+    { glyph: "兌", icon: "😊", name: "Exchange / Joy", meaning: "explain / persuade", position: "right" },
+  ],
+  談: [
+    { glyph: "言", icon: "💬", name: "Speech", meaning: "words / speech", position: "left" },
+    { glyph: "炎", icon: "🔥", name: "Flame", meaning: "lively chat / talk", position: "right" },
+  ],
+  念: [
+    { glyph: "今", icon: "⏳", name: "Now / Hold", meaning: "keep in mind", position: "top" },
+    { glyph: "心", icon: "❤️", name: "Heart", meaning: "heart / thought", position: "bottom" },
+  ],
+  愛: [
+    { glyph: "爫", icon: "🤲", name: "Claw / Embrace", meaning: "cherish", position: "top" },
+    { glyph: "心", icon: "❤️", name: "Heart", meaning: "heart / love", position: "bottom" },
+  ],
+  感: [
+    { glyph: "咸", icon: "🔔", name: "All / Move", meaning: "stir / resonate", position: "top" },
+    { glyph: "心", icon: "❤️", name: "Heart", meaning: "heart / feeling", position: "bottom" },
+  ],
+  忘: [
+    { glyph: "亡", icon: "💨", name: "Vanish / Lost", meaning: "disappear", position: "top" },
+    { glyph: "心", icon: "❤️", name: "Heart", meaning: "heart / forget", position: "bottom" },
+  ],
+  情: [
+    { glyph: "忄", icon: "❤️", name: "Heart", meaning: "heart / emotion", position: "left" },
+    { glyph: "青", icon: "🌿", name: "Blue / Fresh", meaning: "pure feeling", position: "right" },
+  ],
+  是: [
+    { glyph: "日", icon: "☀️", name: "Sun", meaning: "sun / clear", position: "top" },
+    { glyph: "疋", icon: "👣", name: "Foot / Straight", meaning: "upright / right", position: "bottom" },
+  ],
+  事: [
+    { glyph: "一", icon: "1️⃣", name: "Top / Hand", meaning: "mark / handle", position: "top" },
+    { glyph: "聿", icon: "🖌️", name: "Brush / Matter", meaning: "affair / task", position: "bottom" },
+  ],
+  書: [
+    { glyph: "聿", icon: "🖌️", name: "Brush", meaning: "writing brush", position: "top" },
+    { glyph: "日", icon: "📜", name: "Tablet / Say", meaning: "book / document", position: "bottom" },
+  ],
+  // L-shaped bottom-left wraps (辶 -> wrap-bl + inner-tr)
+  道: [
+    { glyph: "辶", icon: "🛤️", name: "Path / Walk", meaning: "road / travel", position: "wrap-bl" },
+    { glyph: "首", icon: "🧭", name: "Head / Lead", meaning: "way / direction", position: "inner-tr" },
+  ],
+  通: [
+    { glyph: "辶", icon: "🛤️", name: "Path / Walk", meaning: "movement / path", position: "wrap-bl" },
+    { glyph: "甬", icon: "🚇", name: "Passage", meaning: "pass through", position: "inner-tr" },
+  ],
+  運: [
+    { glyph: "辶", icon: "🛤️", name: "Path / Walk", meaning: "move / carry", position: "wrap-bl" },
+    { glyph: "軍", icon: "🚚", name: "Transport / Army", meaning: "transport / fate", position: "inner-tr" },
+  ],
+  選: [
+    { glyph: "辶", icon: "🛤️", name: "Path / Walk", meaning: "move / advance", position: "wrap-bl" },
+    { glyph: "巽", icon: "✅", name: "Choose", meaning: "select / pick", position: "inner-tr" },
+  ],
+  // Top-left canopies (疒, 广 -> wrap-tl + inner-br)
+  病: [
+    { glyph: "疒", icon: "🏥", name: "Sickness", meaning: "illness bed", position: "wrap-tl" },
+    { glyph: "丙", icon: "🤒", name: "Ailment", meaning: "disease / sick", position: "inner-br" },
+  ],
+  痛: [
+    { glyph: "疒", icon: "🏥", name: "Sickness", meaning: "illness", position: "wrap-tl" },
+    { glyph: "甬", icon: "😣", name: "Pierce / Ache", meaning: "pain / ache", position: "inner-br" },
+  ],
+  痴: [
+    { glyph: "疒", icon: "🏥", name: "Sickness", meaning: "affliction", position: "wrap-tl" },
+    { glyph: "知", icon: "😵", name: "Know / Mind", meaning: "dulled / foolish", position: "inner-br" },
+  ],
+  店: [
+    { glyph: "广", icon: "🏛️", name: "Shelter / Roof", meaning: "building / stall", position: "wrap-tl" },
+    { glyph: "占", icon: "🏪", name: "Occupy / Shop", meaning: "shop / counter", position: "inner-br" },
+  ],
+  庭: [
+    { glyph: "广", icon: "🏛️", name: "Shelter / Roof", meaning: "courtyard wall", position: "wrap-tl" },
+    { glyph: "廷", icon: "🏡", name: "Court / Grounds", meaning: "yard / garden", position: "inner-br" },
+  ],
+  // 3-sided gate enclosures (門 -> surround + center)
+  間: [
+    { glyph: "門", icon: "🚪", name: "Gate", meaning: "gate / doors", position: "surround" },
+    { glyph: "日", icon: "☀️", name: "Sun / Gap", meaning: "light / interval", position: "center" },
+  ],
+  開: [
+    { glyph: "門", icon: "🚪", name: "Gate", meaning: "gate / doors", position: "surround" },
+    { glyph: "开", icon: "🔓", name: "Unbolt", meaning: "open / unlatch", position: "center" },
+  ],
+  関: [
+    { glyph: "門", icon: "🚪", name: "Gate", meaning: "gate / barrier", position: "surround" },
+    { glyph: "关", icon: "🔗", name: "Bolt / Link", meaning: "connect / barrier", position: "center" },
+  ],
+  // 4-sided box enclosures (囗 -> box + center)
+  園: [
+    { glyph: "囗", icon: "⬜", name: "Enclosure", meaning: "walled garden", position: "box" },
+    { glyph: "袁", icon: "🌳", name: "Orchard / Park", meaning: "trees / park", position: "center" },
+  ],
+  図: [
+    { glyph: "囗", icon: "⬜", name: "Enclosure", meaning: "frame / border", position: "box" },
+    { glyph: "冬", icon: "🗺️", name: "Plan / Sketch", meaning: "diagram / map", position: "center" },
+  ],
+  団: [
+    { glyph: "囗", icon: "⬜", name: "Enclosure", meaning: "circle / group", position: "box" },
+    { glyph: "寸", icon: "🎯", name: "Unit / Hand", meaning: "cluster / team", position: "center" },
+  ],
+  // Nature, sky & time
+  時: [
+    { glyph: "日", icon: "☀️", name: "Sun", meaning: "sun / time", position: "left" },
+    { glyph: "寺", icon: "🛕", name: "Temple", meaning: "temple bell / hour", position: "right" },
+  ],
+  地: [
+    { glyph: "土", icon: "🌍", name: "Earth", meaning: "soil / ground", position: "left" },
+    { glyph: "也", icon: "🗺️", name: "Extend", meaning: "land / earth", position: "right" },
+  ],
+  花: [
+    { glyph: "艹", icon: "🌿", name: "Plant / Grass", meaning: "plant / flora", position: "top" },
+    { glyph: "化", icon: "🌸", name: "Transform", meaning: "blossom / flower", position: "bottom" },
+  ],
+  草: [
+    { glyph: "艹", icon: "🌿", name: "Plant / Grass", meaning: "grass / herb", position: "top" },
+    { glyph: "早", icon: "🌱", name: "Early", meaning: "sprout / grass", position: "bottom" },
+  ],
+  茶: [
+    { glyph: "艹", icon: "🌿", name: "Plant / Leaf", meaning: "leaf / herb", position: "top" },
+    { glyph: "余", icon: "🍵", name: "Tea Plant", meaning: "tea / brew", position: "bottom" },
+  ],
+  薬: [
+    { glyph: "艹", icon: "🌿", name: "Plant / Herb", meaning: "medicinal herb", position: "top" },
+    { glyph: "楽", icon: "💊", name: "Ease / Cure", meaning: "medicine / relief", position: "bottom" },
+  ],
+  // Objects, food & culture
+  紙: [
+    { glyph: "糸", icon: "🧵", name: "Thread / Fiber", meaning: "fiber / silk", position: "left" },
+    { glyph: "氏", icon: "📜", name: "Flat / Sheet", meaning: "paper / sheet", position: "right" },
+  ],
+  結: [
+    { glyph: "糸", icon: "🧵", name: "Thread", meaning: "thread / cord", position: "left" },
+    { glyph: "吉", icon: "🎀", name: "Auspicious", meaning: "tie / bind", position: "right" },
+  ],
+  約: [
+    { glyph: "糸", icon: "🧵", name: "Thread", meaning: "cord / bind", position: "left" },
+    { glyph: "勺", icon: "🤝", name: "Ladle / Compact", meaning: "promise / brief", position: "right" },
+  ],
+  銀: [
+    { glyph: "金", icon: "🪙", name: "Metal / Gold", meaning: "metal / ore", position: "left" },
+    { glyph: "艮", icon: "🥈", name: "Still / Bright", meaning: "silver", position: "right" },
+  ],
+  鉄: [
+    { glyph: "金", icon: "🪙", name: "Metal", meaning: "metal", position: "left" },
+    { glyph: "失", icon: "⚙️", name: "Iron", meaning: "iron / steel", position: "right" },
+  ],
+  銭: [
+    { glyph: "金", icon: "🪙", name: "Metal", meaning: "metal", position: "left" },
+    { glyph: "戋", icon: "💰", name: "Coin", meaning: "coin / money", position: "right" },
+  ],
+  飲: [
+    { glyph: "飠", icon: "🍜", name: "Food / Drink", meaning: "nourishment", position: "left" },
+    { glyph: "欠", icon: "🥤", name: "Open Mouth", meaning: "drink / sip", position: "right" },
+  ],
+  飯: [
+    { glyph: "飠", icon: "🍜", name: "Food", meaning: "food / grain", position: "left" },
+    { glyph: "反", icon: "🍚", name: "Turn / Cooked", meaning: "cooked rice / meal", position: "right" },
+  ],
+  館: [
+    { glyph: "飠", icon: "🍜", name: "Food / Hospitality", meaning: "provisions", position: "left" },
+    { glyph: "官", icon: "🏛️", name: "Official Hall", meaning: "hall / building", position: "right" },
+  ],
+  転: [
+    { glyph: "車", icon: "🚗", name: "Vehicle / Wheel", meaning: "wheel", position: "left" },
+    { glyph: "云", icon: "🔄", name: "Turn", meaning: "roll / turn", position: "right" },
+  ],
+  軽: [
+    { glyph: "車", icon: "🚗", name: "Vehicle", meaning: "carriage", position: "left" },
+    { glyph: "圣", icon: "🪶", name: "Light / Swift", meaning: "lightweight", position: "right" },
+  ],
+  駅: [
+    { glyph: "馬", icon: "🐎", name: "Horse", meaning: "relay horse", position: "left" },
+    { glyph: "尺", icon: "🚉", name: "Measure / Post", meaning: "station / post", position: "right" },
+  ],
+  高: [
+    { glyph: "亠", icon: "🏯", name: "Tower Roof", meaning: "high roof", position: "top" },
+    { glyph: "冋", icon: "🏔️", name: "Tall Base", meaning: "tall / elevated", position: "bottom" },
+  ],
+  黒: [
+    { glyph: "里", icon: "⬛", name: "Soot / Field", meaning: "charred / dark", position: "top" },
+    { glyph: "灬", icon: "🔥", name: "Fire", meaning: "smoke / black", position: "bottom" },
+  ],
   兄: [
     { glyph: "口", icon: "👄", name: "Mouth", meaning: "mouth / speaking", position: "top" },
     { glyph: "儿", icon: "🧒", name: "Person / Legs", meaning: "person / legs", position: "bottom" },
@@ -342,6 +590,16 @@ for (const def of KANGXI_DEFS) {
 
 const FALLBACK_ICON = "🈳";
 
+// For wrapper radicals, the matching inner region that pulses second.
+const INNER_FOR_WRAPPER: Partial<Record<RadicalPosition, RadicalPosition>> = {
+  left: "right",
+  top: "bottom",
+  "wrap-bl": "inner-tr",
+  "wrap-tl": "inner-br",
+  surround: "center",
+  box: "center",
+};
+
 /** Radical parts for every character in `kanji`; unknown characters fall back to a whole-glyph part. */
 export function analyzeWordRadicals(kanji: string): AnalyzedRadicals {
   const chars = Array.from(kanji);
@@ -357,6 +615,7 @@ export function analyzeWordRadicals(kanji: string): AnalyzedRadicals {
     if (def) {
       const isSelf = ch === def.glyph || ch === def.alt;
       const displayGlyph = def.alt && !ch.includes(def.glyph) ? `${def.alt}/${def.glyph}` : def.glyph;
+      const pos: RadicalPosition = isSelf ? "whole" : def.pos;
       parts.push({
         charIndex: i,
         glyph: displayGlyph,
@@ -364,8 +623,20 @@ export function analyzeWordRadicals(kanji: string): AnalyzedRadicals {
         name: def.name,
         meaning: def.meaning,
         // A character that *is* its radical (車, 鳥, 子) lights up whole, not half.
-        position: isSelf ? "whole" : def.pos,
+        position: pos,
       });
+      // Pair a wrapper with its inner region so the whole character is covered.
+      const innerPos = !isSelf ? INNER_FOR_WRAPPER[pos] : undefined;
+      if (innerPos) {
+        parts.push({
+          charIndex: i,
+          glyph: ch,
+          icon: "🧩",
+          name: "Inner / Phonetic",
+          meaning: "character body",
+          position: innerPos,
+        });
+      }
       return;
     }
     parts.push({ charIndex: i, glyph: ch, icon: FALLBACK_ICON, name: "Character", meaning: "ideograph", position: "whole" });

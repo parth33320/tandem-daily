@@ -187,7 +187,7 @@ describe("wordPool sentence hints", () => {
       expect(w.clues[1]).toContain("_____");
       expect(w.radical).toBeDefined();
       expect(w.radical!.glyph.length).toBeGreaterThan(0);
-      expect(w.radical!.position).toMatch(/^(left|right|top|bottom|whole)$/);
+      expect(w.radical!.position).toMatch(/^(left|right|top|bottom|whole|wrap-bl|inner-tr|wrap-tl|inner-br|surround|box|center)$/);
     }
   });
 
@@ -206,7 +206,7 @@ describe("wordPool sentence hints", () => {
         expect(part.charIndex).toBeLessThan(chars.length);
         expect(part.icon.trim().length).toBeGreaterThan(0);
         expect(part.meaning.trim().length).toBeGreaterThan(0);
-        expect(part.position).toMatch(/^(left|right|top|bottom|whole)$/);
+        expect(part.position).toMatch(/^(left|right|top|bottom|whole|wrap-bl|inner-tr|wrap-tl|inner-br|surround|box|center)$/);
 
         const targetChar = chars[part.charIndex] ?? "";
         for (const [ch, badGlyph] of FORBIDDEN_PAIRS) {

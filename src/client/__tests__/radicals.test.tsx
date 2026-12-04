@@ -25,10 +25,11 @@ describe("analyzeWordRadicals", () => {
   });
 
   it("shows the variant form next to the base radical", () => {
-    expect(glyphsAt("池", 0)).toEqual(["氵/水"]);
-    expect(glyphsAt("神", 0)).toEqual(["礻/示"]);
-    // A radical with no variant form keeps the base glyph alone.
-    expect(glyphsAt("森", 0)).toEqual(["木"]);
+    // A wrapper radical now also emits its inner body as a second pulse.
+    expect(glyphsAt("池", 0)).toEqual(["氵/水", "池"]);
+    expect(glyphsAt("神", 0)).toEqual(["礻/示", "神"]);
+    // A radical with no variant form keeps the base glyph alone (plus inner body).
+    expect(glyphsAt("森", 0)).toEqual(["木", "森"]);
   });
 
   it("lights a character that is its own radical as a whole glyph", () => {
@@ -39,10 +40,10 @@ describe("analyzeWordRadicals", () => {
   });
 
   it("gives unknown characters a whole-glyph part instead of skipping them", () => {
-    const info = analyzeWordRadicals("老々");
+    const info = analyzeWordRadicals("々々");
     expect(info.parts).toHaveLength(2);
-    expect(info.parts[0]).toMatchObject({ charIndex: 0, glyph: "老", icon: "🈳", position: "whole" });
-    expect(isKnownRadicalChar("老")).toBe(false);
+    expect(info.parts[0]).toMatchObject({ charIndex: 0, glyph: "々", icon: "🈳", position: "whole" });
+    expect(isKnownRadicalChar("老")).toBe(true);
     expect(isKnownRadicalChar("海")).toBe(true);
   });
 
@@ -50,7 +51,7 @@ describe("analyzeWordRadicals", () => {
     const info = analyzeWordRadicals("電話");
     expect(new Set(info.parts.map((p) => p.charIndex))).toEqual(new Set([0, 1]));
     expect(info.charIndex).toBe(0);
-    expect(info.breakdown).toBe("雨 (rain / weather) + 言 (words / speech) + 舌 (tongue / speak)");
+    expect(info.breakdown).toBe("雨 (rain / weather) + 電 (character body) + 言 (words / speech) + 舌 (tongue / speak)");
   });
 
   it("is deterministic and handles the empty string", () => {

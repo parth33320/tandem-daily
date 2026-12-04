@@ -9,9 +9,10 @@ interface EndScreenProps {
   daily: { puzzleNumber: number; cards: { word: { relation: string } }[] };
   onShare: (onStatus: (status: "loading" | "success" | "error", error?: string) => void) => void;
   onPlayAgain: () => void;
+  onMainMenu?: () => void;
 }
 
-export function EndScreen({ score, streak, answers, daily, onShare, onPlayAgain }: EndScreenProps) {
+export function EndScreen({ score, streak, answers, daily, onShare, onPlayAgain, onMainMenu }: EndScreenProps) {
   const sim = similarity(daily.cards.map((c) => c.word));
   const emoji = answers.map((a) => (a.correct ? "🟩" : "🟥")).join("");
 
@@ -127,6 +128,17 @@ export function EndScreen({ score, streak, answers, daily, onShare, onPlayAgain 
         >
           Play Again
         </button>
+
+        {onMainMenu && (
+          <button
+            type="button"
+            onClick={onMainMenu}
+            data-testid="main-menu-button"
+            className="w-full cursor-pointer text-xs sm:text-sm font-semibold text-white/75 hover:text-white underline py-1 transition-colors"
+          >
+            ← Change Mode / Main Menu
+          </button>
+        )}
       </div>
     </div>
   );

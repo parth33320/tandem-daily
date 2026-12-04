@@ -74,7 +74,7 @@ export function ChoiceButtons({
             </span>
             {pct !== null && (
               <span className="shrink-0 text-[11px] font-mono font-bold text-amber-800 bg-amber-500/20 px-1.5 py-0.5 rounded-full">
-                {pct}%
+                📊 {pct}%
               </span>
             )}
           </button>

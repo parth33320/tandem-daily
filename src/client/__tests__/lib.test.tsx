@@ -177,7 +177,7 @@ describe("daily", () => {
 });
 
 describe("wordPool radical parts", () => {
-  const POSITIONS = ["left", "right", "top", "bottom", "whole"];
+  const POSITIONS = ["left", "right", "top", "bottom", "whole", "wrap-bl", "inner-tr", "wrap-tl", "inner-br", "surround", "box", "center"];
 
   it("every part has a glyph, icon, meaning and valid position", () => {
     for (const w of wordPool) {
@@ -205,8 +205,10 @@ describe("wordPool radical parts", () => {
     for (const w of wordPool) {
       for (const p of w.radical?.parts ?? []) {
         expect(p.meaning).not.toBe("core component");
-        // A part may only equal its own character when it lights up the whole glyph (車, 父).
-        if (p.glyph === Array.from(w.kanji)[p.charIndex]) expect(p.position).toBe("whole");
+        // A part may only equal its own character when it lights up the whole glyph (車, 父),
+        // or when it is the synthetic inner-body pulse (meaning "character body").
+        if (p.glyph === Array.from(w.kanji)[p.charIndex] && p.meaning !== "character body")
+          expect(p.position).toBe("whole");
       }
     }
   });

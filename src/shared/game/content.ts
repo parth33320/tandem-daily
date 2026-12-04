@@ -6,7 +6,19 @@ export type OptionSet = {
   drop: number[];
 };
 
-export type RadicalPosition = "left" | "right" | "top" | "bottom" | "whole";
+export type RadicalPosition =
+  | "left"
+  | "right"
+  | "top"
+  | "bottom"
+  | "whole"
+  | "wrap-bl"
+  | "inner-tr"
+  | "wrap-tl"
+  | "inner-br"
+  | "surround"
+  | "box"
+  | "center";
 export type RadicalPart = {
   charIndex: number;
   glyph: string;

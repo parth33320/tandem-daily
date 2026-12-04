@@ -179,10 +179,10 @@ export function StartScreen({
                 <strong className="text-gold">2. True, False &amp; Half Friends:</strong> Both languages share characters, but meanings can match (<em>True Friend</em>), shift (<em>Half Friend</em>), or trap you (<em>False Friend</em>).
               </p>
               <p>
-                <strong className="text-gold">3. Lifelines:</strong> ✂️ 50/50 (−20), 🔬 X-Ray (−20), 💡 Hint (−15), and 📊 Poll (−20) deduct from the current card’s points.
+                <strong className="text-gold">3. Lifelines:</strong> ✂️ 50/50 (−20), 🔬 Observe Writing (−20), 💡 Hint (−15), and 📊 Poll (−20) deduct from the current card’s points.
               </p>
               <p>
-                <strong className="text-gold">4. I Speak Neither Mode:</strong> Radical emojis and red pulses show for free on every card; clicking 🔬 X-Ray unlocks the English radical meanings.
+                <strong className="text-gold">4. I Speak Neither Mode:</strong> Radical emojis and red pulses show for free on every card; clicking 🔬 Observe Writing unlocks the English radical meanings.
               </p>
               <p>
                 <strong className="text-gold">5. Live Multiplayer Rooms:</strong> Create a room to get a 5-letter code for unlimited friends, complete with live table chat and spectator mode.

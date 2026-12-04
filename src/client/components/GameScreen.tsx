@@ -178,6 +178,7 @@ export function GameScreen() {
           }}
           onShare={handleShare}
           onPlayAgain={handlePlayAgain}
+          onMainMenu={game.resetGame}
         />
       )}
     </div>

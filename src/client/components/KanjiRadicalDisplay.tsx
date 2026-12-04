@@ -18,6 +18,13 @@ const CLIP_PATHS: Record<RadicalPosition, string> = {
   top: "inset(0 0 50% 0)",
   bottom: "inset(50% 0 0 0)",
   whole: "inset(0 0 0 0)",
+  "wrap-bl": "polygon(0 0, 32% 0, 32% 72%, 100% 72%, 100% 100%, 0 100%)",
+  "inner-tr": "inset(0 0 28% 30%)",
+  "wrap-tl": "polygon(0 0, 100% 0, 100% 30%, 30% 30%, 30% 100%, 0 100%)",
+  "inner-br": "inset(28% 0 0 28%)",
+  surround: "polygon(0 0, 100% 0, 100% 100%, 78% 100%, 78% 26%, 22% 26%, 22% 100%, 0 100%)",
+  box: "polygon(0 0, 100% 0, 100% 100%, 0 100%, 0 0, 20% 20%, 20% 80%, 80% 80%, 80% 20%, 20% 20%)",
+  center: "inset(24% 20% 12% 20%)",
 };
 
 const PULSE_MS = 950;

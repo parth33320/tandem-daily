@@ -82,7 +82,7 @@ describe("LifelineBar", () => {
     );
 
     expect(screen.getByRole("button", { name: "50/50" })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "X-Ray" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Observe Writing" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Hint" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Poll" })).toBeInTheDocument();
 
@@ -104,7 +104,7 @@ describe("LifelineBar", () => {
         {...lifelineProps}
       />
     );
-    expect(screen.getByRole("button", { name: "X-Ray" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Observe Writing" })).toBeDisabled();
     expect(screen.getByRole("button", { name: "50/50" })).toBeDisabled();
   });
 });
