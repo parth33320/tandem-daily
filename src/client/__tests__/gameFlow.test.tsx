@@ -94,9 +94,9 @@ describe('Game Flow Integration Tests', () => {
       await waitForGameReady();
       
       expect(screen.getByText('Tandem Daily')).toBeInTheDocument();
-      expect(screen.getByRole('radio', { name: /🇨🇳 → 🇯🇵 Chinese → Japanese/i })).toBeInTheDocument();
-      expect(screen.getByRole('radio', { name: /🇯🇵 → 🇨🇳 Japanese → Chinese/i })).toBeInTheDocument();
-      expect(screen.getByRole('radio', { name: /🕵️ Visual Detective/i })).toBeInTheDocument();
+      expect(screen.getByRole('radio', { name: /Chinese to Japanese/i })).toBeInTheDocument();
+      expect(screen.getByRole('radio', { name: /Japanese to Chinese/i })).toBeInTheDocument();
+      expect(screen.getByRole('radio', { name: /I speak neither/i })).toBeInTheDocument();
       expect(screen.getByRole('button', { name: /Start Game/i })).toBeInTheDocument();
     });
   });
@@ -183,13 +183,21 @@ describe('Game Flow Integration Tests', () => {
 
     it('Poll lifeline shows community stats', async () => {
       const user = userEvent.setup();
-      
-      const pollBtn = screen.getByRole('button', { name: /Poll/i });
-      await user.click(pollBtn);
-      
+      const optionPills = () =>
+        Array.from(document.querySelectorAll('[data-testid^="answer-option-"]')).filter((b) =>
+          /\d+%/.test(b.textContent ?? '')
+        );
+
+      // No % pills before the lifeline is used.
+      expect(optionPills()).toHaveLength(0);
+
+      await user.click(screen.getByTestId('lifeline-poll'));
+
       await waitFor(() => {
-        expect(screen.getByText(/Community Picks/i)).toBeInTheDocument();
+        expect(optionPills().length).toBeGreaterThan(0);
       });
+      expect(screen.queryByText(/Community Picks/i)).not.toBeInTheDocument();
+      expect(screen.getByTestId('lifeline-poll')).toBeDisabled();
     });
   });
 
@@ -323,7 +331,7 @@ describe('Game Flow Integration Tests', () => {
         await waitForGameReady();
         
         // Select mode
-        const radio = screen.getByRole('radio', { name: mode === 'zh2ja' ? /🇨🇳 → 🇯🇵 Chinese → Japanese/i : mode === 'ja2zh' ? /🇯🇵 → 🇨🇳 Japanese → Chinese/i : /🕵️ Visual Detective/i });
+        const radio = screen.getByRole('radio', { name: mode === 'zh2ja' ? /Chinese to Japanese/i : mode === 'ja2zh' ? /Japanese to Chinese/i : /I speak neither/i });
         await user.click(radio);
         
         await user.click(screen.getByRole('button', { name: /Start Game/i }));
@@ -355,7 +363,7 @@ describe('Game Flow Integration Tests', () => {
       await waitForGameReady();
       
       // Select Visual Detective mode
-      await user.click(screen.getByRole('radio', { name: /🕵️ Visual Detective/i }));
+      await user.click(screen.getByRole('radio', { name: /I speak neither/i }));
       await user.click(screen.getByRole('button', { name: /Start Game/i }));
       
       await waitFor(() => {

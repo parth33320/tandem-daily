@@ -11,9 +11,9 @@ interface RevealViewProps {
 }
 
 const RELATION_LABELS = {
-  true: { label: "True Friend", color: "bg-emerald/20 text-emerald border-emerald/30" },
-  false: { label: "False Friend", color: "bg-rose-500/20 text-rose-500 border-rose-500/30" },
-  partial: { label: "Half Friend", color: "bg-amber-500/20 text-amber-500 border-amber-500/30" },
+  true: { label: "True Friend", color: "bg-emerald-600/20 text-emerald-900 border border-emerald-600/30" },
+  false: { label: "False Friend", color: "bg-rose-600/20 text-rose-900 border border-rose-600/30" },
+  partial: { label: "Half Friend", color: "bg-amber-600/20 text-amber-900 border border-amber-600/30" },
 } as const;
 
 type RelationKey = keyof typeof RELATION_LABELS;
@@ -22,65 +22,92 @@ function getRelation(relation: RelationKey) {
   return RELATION_LABELS[relation] ?? RELATION_LABELS.partial;
 }
 
-export function RevealView({ card, selectedIdx, correct, onNext, isLastCard }: RevealViewProps) {
+export function RevealView({ card, correct, onNext, isLastCard }: RevealViewProps) {
   const relation = getRelation(card.word.relation);
-  const choiceText = card.options[selectedIdx] ?? "";
+  const parts = card.word.radical?.parts ?? [];
 
   return (
-    <div className="paper-card p-6 h-full flex flex-col" data-testid="reveal-card">
-      {/* Relation Badge */}
-      <div className="flex justify-center mb-3">
-        <span className={`font-sans text-xs font-semibold px-3 py-1 rounded-full ${relation.color}`}>
+    <div className="paper-card rounded-2xl p-4 w-full max-w-md flex flex-col gap-2.5" data-testid="reveal-card">
+      {/* Centered Relation Badge + Correct/Wrong Pill */}
+      <div className="flex items-center justify-center gap-2" data-testid="reveal-status">
+        <span className={`font-sans text-xs font-bold px-3 py-1 rounded-full ${relation.color}`}>
           {relation.label}
+        </span>
+        <span
+          className={`inline-flex items-center px-3.5 py-1 rounded-full font-sans text-xs font-bold text-white ${
+            correct ? "bg-emerald-600" : "bg-rose-600"
+          }`}
+        >
+          {correct ? "Correct!" : "Wrong"}
         </span>
       </div>
 
-      {/* Side-by-side JP ↔ CN columns */}
-      <div className="grid grid-cols-2 gap-3 mb-3 text-sm">
-        <div className="text-center">
-          <p className="font-sans text-xs uppercase tracking-wide text-gold/60 mb-1">Japanese</p>
-          <p className="font-[Noto_Serif_JP] text-2xl font-bold text-paper-ink">{card.word.form}</p>
-          <p className="font-sans text-xs text-paper-ink/70 mt-1">{card.word.reading}</p>
-          <p className="font-sans text-xs text-paper-ink/60 mt-2">{card.word.ja}</p>
-        </div>
-        <div className="text-center">
-          <p className="font-sans text-xs uppercase tracking-wide text-gold/60 mb-1">Chinese</p>
-          <p className="font-[Noto_Serif_JP] text-2xl font-bold text-paper-ink">{card.word.zhForm}</p>
-          <p className="font-sans text-xs text-paper-ink/70 mt-1">{card.word.pinyin}</p>
-          <p className="font-sans text-xs text-paper-ink/60 mt-2">{card.word.zh}</p>
-        </div>
-      </div>
-
-      {/* Radical Breakdown */}
-      {card.word.radical && (
-        <div className="glass rounded-lg p-3 mb-3 text-center">
-          <p className="font-sans text-xs uppercase tracking-wide text-gold/60 mb-1">Radical</p>
-          <p className="font-display text-2xl">{card.word.radical.icon} {card.word.radical.glyph}</p>
-          <p className="font-sans text-xs text-paper-ink/70">
-            {card.word.radical.name} — {card.word.radical.breakdown}
-          </p>
-        </div>
-      )}
-
-      {/* Fun Fact Box */}
-      <div className="glass rounded-lg p-3 mb-3 border-l-4 border-gold">
-        <p className="font-sans text-xs uppercase tracking-wide text-gold/60 mb-1">✦ Fun Fact</p>
-        <p className="font-sans text-sm text-paper-ink/90 leading-relaxed">
-          {card.word.facts[0]}
+      {/* Shared Written Word Once at Top */}
+      <div className="text-center">
+        <p
+          className="font-[Noto_Serif_JP] text-3xl sm:text-4xl font-bold text-black leading-tight"
+          data-testid="reveal-word"
+        >
+          {card.word.form}
         </p>
       </div>
 
-      {/* Choice Result Strip */}
-      <div className={`flex items-center justify-center gap-2 px-3 py-2 rounded-lg ${correct ? "bg-emerald/20" : "bg-rose-500/20"}`}>
-        <span className="font-display text-xl">{correct ? "🟩" : "🟥"}</span>
-        <span className="font-sans text-sm font-medium text-paper-ink">
-          {correct ? "Correct!" : "Wrong"} — {choiceText}
-        </span>
+      {/* Side-by-side JP ↔ CN Readings & Meanings (No Duplicate Kanji) */}
+      <div className="grid grid-cols-2 gap-2.5 rounded-xl bg-white/60 border border-paper-ink/15 p-2.5 text-center">
+        <div>
+          <p className="font-sans text-[10px] font-bold uppercase tracking-wider text-black">Japanese</p>
+          <p className="font-sans text-xs font-medium text-black/75">{card.word.reading}</p>
+          <p className="font-sans text-xs font-bold text-black mt-1 leading-snug">{card.word.ja}</p>
+        </div>
+        <div className="border-l border-paper-ink/15 pl-2.5">
+          <p className="font-sans text-[10px] font-bold uppercase tracking-wider text-black">Chinese</p>
+          <p className="font-sans text-xs font-medium text-black/75">{card.word.pinyin}</p>
+          <p className="font-sans text-xs font-bold text-black mt-1 leading-snug">{card.word.zh}</p>
+        </div>
       </div>
 
-      {/* Gold Next/Final Button */}
+      {/* Combined Radicals (Priority) + Fun Fact Box */}
+      <div className="glass rounded-xl p-3 text-white space-y-2">
+        {card.word.radical && (
+          <div data-testid="reveal-radicals">
+            <p className="font-sans text-[10px] font-bold uppercase tracking-wider text-white mb-1">
+              Radicals in {card.word.form}
+            </p>
+            {parts.length > 0 ? (
+              <div className="flex flex-wrap gap-1.5">
+                {parts.map((p, idx) => (
+                  <span
+                    key={`${p.glyph}-${idx}`}
+                    className="inline-flex items-center gap-1 rounded-full bg-white/15 px-2.5 py-0.5 text-[11px] font-medium text-white"
+                  >
+                    <span>{p.icon}</span>
+                    <span className="font-bold">{p.glyph}</span>
+                    <span className="text-white/90">({p.meaning})</span>
+                  </span>
+                ))}
+              </div>
+            ) : (
+              <p className="font-sans text-xs text-white/95">
+                {card.word.radical.icon} {card.word.radical.name} — {card.word.radical.breakdown}
+              </p>
+            )}
+          </div>
+        )}
+
+        {card.word.facts[0] && (
+          <div className="border-t border-white/15 pt-2" data-testid="reveal-fun-fact">
+            <p className="font-sans text-[10px] font-bold uppercase tracking-wider text-white mb-0.5">
+              ✦ Fun Fact
+            </p>
+            <p className="font-sans text-xs text-white/95 leading-snug">{card.word.facts[0]}</p>
+          </div>
+        )}
+      </div>
+
+      {/* Next / Final Button */}
       <button
-        className="mt-auto bg-primary text-primary-foreground font-sans font-semibold py-3 rounded-full text-base shadow-[0_4px_20px_-4px_oklch(0.78_0.13_80/0.5)] hover:shadow-[0_6px_30px_-6px_oklch(0.78_0.13_80/0.7)]"
+        type="button"
+        className="w-full bg-primary text-primary-foreground font-sans font-semibold py-2.5 rounded-full text-sm sm:text-base shadow-[0_4px_20px_-4px_oklch(0.78_0.13_80/0.5)] hover:brightness-110 transition-all cursor-pointer"
         onClick={onNext}
         data-testid="next-card-button"
       >

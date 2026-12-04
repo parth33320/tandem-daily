@@ -1,3 +1,4 @@
+import type { RadicalInfo } from "@/shared/game/content";
 import { wordPool, type PoolWord, type PoolRelation } from "@/shared/wordPool";
 
 export type Relation = "true" | "false" | "partial";
@@ -18,14 +19,7 @@ export interface Word {
   by?: string;
   trap?: boolean;
   clues?: [string, string];
-  radical?: {
-    charIndex: number;
-    glyph: string;
-    icon: string;
-    name: string;
-    position: "left" | "top" | "whole";
-    breakdown: string;
-  };
+  radical?: RadicalInfo;
 }
 
 const REL: Record<PoolRelation, Relation> = {

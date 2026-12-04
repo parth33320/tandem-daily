@@ -1,3 +1,5 @@
+import type { RadicalInfo } from "./game/content";
+
 export type PoolRelation = "true_friend" | "false_friend" | "half_friend";
 
 export interface PoolWord {
@@ -9,7 +11,7 @@ export interface PoolWord {
   relation: PoolRelation;
   fun_fact: string;
   clues: [string, string];
-  radical?: { charIndex: number; glyph: string; icon: string; name: string; position: "left" | "top" | "whole"; breakdown: string; };
+  radical?: RadicalInfo;
 }
 
 export const wordPool: PoolWord[] = [
@@ -22,8 +24,8 @@ export const wordPool: PoolWord[] = [
     "relation": "false_friend",
     "fun_fact": "In ancient China, shouzhi referred to scrap paper for drafting notes, which later degraded to mean toilet paper, while Japan preserved the epistolary association.",
     "clues": [
-      "She folded the handwritten _____ and placed it into an envelope.",
-      "He reached for a fresh roll of _____ in the bathroom."
+      "She kept every _____ from her pen pal inside a wooden box.",
+      "Please check the cabinet to see if we need another roll of _____."
     ],
     "radical": {
       "charIndex": 0,
@@ -31,7 +33,25 @@ export const wordPool: PoolWord[] = [
       "icon": "✋",
       "name": "Hand",
       "position": "whole",
-      "breakdown": "手 contains 手 (Hand)"
+      "breakdown": "手 (hand) + 糸 (thread / tie)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "手",
+          "icon": "✋",
+          "name": "Hand",
+          "meaning": "hand",
+          "position": "whole"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "糸",
+          "icon": "🧵",
+          "name": "Thread / Tie",
+          "meaning": "thread / tie",
+          "position": "left"
+        }
+      ]
     }
   },
   {
@@ -43,8 +63,8 @@ export const wordPool: PoolWord[] = [
     "relation": "false_friend",
     "fun_fact": "In Japanese, oya literally denotes the master of the house (rented property), whereas in Chinese dajia evolved into the pronoun for everybody.",
     "clues": [
-      "Our _____ came by the apartment to repair the leaking pipe.",
-      "Since _____ agreed on the plan, the meeting ended early."
+      "We signed the lease agreement with our _____ last week.",
+      "After a long debate, _____ finally reached a consensus."
     ],
     "radical": {
       "charIndex": 1,
@@ -52,7 +72,17 @@ export const wordPool: PoolWord[] = [
       "icon": "🏠",
       "name": "Roof / House",
       "position": "top",
-      "breakdown": "家 contains 宀 (Roof / House)"
+      "breakdown": "宀 (roof / house)",
+      "parts": [
+        {
+          "charIndex": 1,
+          "glyph": "宀",
+          "icon": "🏠",
+          "name": "Roof / House",
+          "meaning": "roof / house",
+          "position": "top"
+        }
+      ]
     }
   },
   {
@@ -64,8 +94,8 @@ export const wordPool: PoolWord[] = [
     "relation": "false_friend",
     "fun_fact": "Both derive from steam-powered origins, but Japanese kept kisha strictly for steam locomotives while Chinese adapted qiche for standard motor cars.",
     "clues": [
-      "Passengers waited on the platform for the historic steam _____ to depart.",
-      "She parked her new _____ inside the garage before the rain started."
+      "Smoke billowed from the funnel as the vintage _____ left the station.",
+      "Make sure to check the tire pressure before taking the _____ on the highway."
     ],
     "radical": {
       "charIndex": 0,
@@ -73,7 +103,25 @@ export const wordPool: PoolWord[] = [
       "icon": "💧",
       "name": "Water",
       "position": "left",
-      "breakdown": "汽 contains 氵 (Water)"
+      "breakdown": "氵 (water) + 車 (vehicle)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "氵",
+          "icon": "💧",
+          "name": "Water",
+          "meaning": "water",
+          "position": "left"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "車",
+          "icon": "🚗",
+          "name": "Vehicle",
+          "meaning": "vehicle",
+          "position": "whole"
+        }
+      ]
     }
   },
   {
@@ -85,8 +133,8 @@ export const wordPool: PoolWord[] = [
     "relation": "false_friend",
     "fun_fact": "The classical Chinese root means forcing oneself against hardship; Japanese applied this idea of exertion to academic studying and commercial price cuts.",
     "clues": [
-      "He stayed up late at the library to _____ for final exams.",
-      "She felt too tired to go out, so she had to _____ herself to attend."
+      "Quiet corners in the library fill up quickly when students need to _____.",
+      "Even though she felt exhausted, she had to _____ herself to finish the shift."
     ],
     "radical": {
       "charIndex": 0,
@@ -94,7 +142,25 @@ export const wordPool: PoolWord[] = [
       "icon": "💪",
       "name": "Power / Effort",
       "position": "left",
-      "breakdown": "勉 contains 力 (Power / Effort)"
+      "breakdown": "力 (power / effort) + 弓 (bow / lineage)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "力",
+          "icon": "💪",
+          "name": "Power / Effort",
+          "meaning": "power / effort",
+          "position": "left"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "弓",
+          "icon": "🏹",
+          "name": "Bow / Lineage",
+          "meaning": "bow / lineage",
+          "position": "left"
+        }
+      ]
     }
   },
   {
@@ -106,16 +172,34 @@ export const wordPool: PoolWord[] = [
     "relation": "false_friend",
     "fun_fact": "In Japanese, musume refers down a generation to girls or daughters, whereas in Chinese, niang shifted upward in rank to mean mother or woman.",
     "clues": [
-      "Their youngest _____ just graduated from high school this spring.",
-      "Every Sunday morning, he calls his _____ to check on her health."
+      "They threw a small party when their _____ turned twenty.",
+      "He always picks up the phone right away whenever his _____ calls."
     ],
     "radical": {
       "charIndex": 0,
       "glyph": "女",
       "icon": "👩",
-      "name": "Woman / Family",
+      "name": "Woman",
       "position": "left",
-      "breakdown": "娘 contains 女 (Woman / Family)"
+      "breakdown": "女 (woman) + 良 (good / fine)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "女",
+          "icon": "👩",
+          "name": "Woman",
+          "meaning": "woman",
+          "position": "left"
+        },
+        {
+          "charIndex": 0,
+          "glyph": "良",
+          "icon": "✨",
+          "name": "Good",
+          "meaning": "good / fine",
+          "position": "right"
+        }
+      ]
     }
   },
   {
@@ -127,16 +211,34 @@ export const wordPool: PoolWord[] = [
     "relation": "false_friend",
     "fun_fact": "Introducing your airen in Tokyo implies an illicit extramarital lover, while introducing your airen in Beijing refers to your legitimate spouse.",
     "clues": [
-      "The tabloid exposed the politician’s secret _____ in a downtown hotel.",
-      "She introduced her _____ to her coworkers at the wedding reception."
+      "Rumors spread around the office about the director’s secret _____.",
+      "They walked down the aisle together and officially became _____."
     ],
     "radical": {
       "charIndex": 0,
-      "glyph": "心",
+      "glyph": "忄/心",
       "icon": "❤️",
       "name": "Heart / Mind",
       "position": "whole",
-      "breakdown": "愛 contains 心 (Heart / Mind)"
+      "breakdown": "忄/心 (heart / mind) + 人 (person)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "忄/心",
+          "icon": "❤️",
+          "name": "Heart / Mind",
+          "meaning": "heart / mind",
+          "position": "whole"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "人",
+          "icon": "🧍",
+          "name": "Person",
+          "meaning": "person",
+          "position": "whole"
+        }
+      ]
     }
   },
   {
@@ -148,8 +250,8 @@ export const wordPool: PoolWord[] = [
     "relation": "half_friend",
     "fun_fact": "Both mean born earlier; Japanese retained it as an honorific for professionals, while Chinese broadened it into the universal title for Mr.",
     "clues": [
-      "Patients lined up early to be examined by the clinic’s senior _____.",
-      "The hotel concierge greeted the arriving guest politely as _____."
+      "You should schedule an appointment if the _____ recommends a follow-up.",
+      "The receptionist politely addressed the visitor as _____ at the front desk."
     ],
     "radical": {
       "charIndex": 0,
@@ -157,7 +259,17 @@ export const wordPool: PoolWord[] = [
       "icon": "🧒",
       "name": "Person / Legs",
       "position": "whole",
-      "breakdown": "先 contains 儿 (Person / Legs)"
+      "breakdown": "儿 (person / legs)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "儿",
+          "icon": "🧒",
+          "name": "Person / Legs",
+          "meaning": "person / legs",
+          "position": "whole"
+        }
+      ]
     }
   },
   {
@@ -169,8 +281,8 @@ export const wordPool: PoolWord[] = [
     "relation": "false_friend",
     "fun_fact": "Calling your young wife roba in Japanese directly translates to calling her an old crone.",
     "clues": [
-      "A kind _____ offered directions to the lost travelers in the village.",
-      "He bought flowers on his way home to surprise his _____."
+      "We helped a frail _____ carry her groceries up the steep hill.",
+      "He stopped by the bakery to pick up his _____’s favorite pastry."
     ],
     "radical": {
       "charIndex": 1,
@@ -178,7 +290,17 @@ export const wordPool: PoolWord[] = [
       "icon": "👩",
       "name": "Woman / Family",
       "position": "left",
-      "breakdown": "婆 contains 女 (Woman / Family)"
+      "breakdown": "女 (woman / family)",
+      "parts": [
+        {
+          "charIndex": 1,
+          "glyph": "女",
+          "icon": "👩",
+          "name": "Woman / Family",
+          "meaning": "woman / family",
+          "position": "left"
+        }
+      ]
     }
   },
   {
@@ -190,8 +312,8 @@ export const wordPool: PoolWord[] = [
     "relation": "false_friend",
     "fun_fact": "Chinese treats letting go of the heart as relaxing worry, whereas Japanese treats it as the soul vacating the body in a trance.",
     "clues": [
-      "Staring blankly at the wall, he sat in a state of complete _____.",
-      "Once the doctor confirmed the test was clear, she could finally _____."
+      "After hearing the shocking news, he stared ahead in complete _____.",
+      "Once the flight landed smoothly, everyone could finally _____."
     ],
     "radical": {
       "charIndex": 1,
@@ -199,7 +321,17 @@ export const wordPool: PoolWord[] = [
       "icon": "❤️",
       "name": "Heart / Mind",
       "position": "whole",
-      "breakdown": "心 contains 心 (Heart / Mind)"
+      "breakdown": "心 (heart / mind)",
+      "parts": [
+        {
+          "charIndex": 1,
+          "glyph": "心",
+          "icon": "❤️",
+          "name": "Heart / Mind",
+          "meaning": "heart / mind",
+          "position": "whole"
+        }
+      ]
     }
   },
   {
@@ -211,8 +343,8 @@ export const wordPool: PoolWord[] = [
     "relation": "half_friend",
     "fun_fact": "Literally newly heard things; Chinese kept the abstract concept of current events, whereas Meiji Japan applied it specifically to the printed medium.",
     "clues": [
-      "He sipped his coffee while reading the morning _____ at the table.",
-      "Millions tuned in to the evening broadcast for breaking _____."
+      "Ink smudged slightly on his fingers as he turned pages of the _____.",
+      "Millions tuned in at seven to catch the evening _____."
     ],
     "radical": {
       "charIndex": 0,
@@ -232,8 +364,8 @@ export const wordPool: PoolWord[] = [
     "relation": "false_friend",
     "fun_fact": "In classical China, a dazhangfu was a towering, virtuous gentleman; in Japan, his unyielding reliability shifted into meaning safe or OK.",
     "clues": [
-      "Don’t worry about the heavy rain—the roof is sturdy and everything is _____.",
-      "The novel praised him as a courageous _____ who stood by his principles."
+      "Check the harness one more time to make sure everything is _____.",
+      "The biography portrayed him as a fearless _____ who never backed down."
     ],
     "radical": {
       "charIndex": 2,
@@ -241,7 +373,17 @@ export const wordPool: PoolWord[] = [
       "icon": "👩",
       "name": "Woman / Family",
       "position": "left",
-      "breakdown": "夫 contains 女 (Woman / Family)"
+      "breakdown": "女 (woman / family)",
+      "parts": [
+        {
+          "charIndex": 2,
+          "glyph": "女",
+          "icon": "👩",
+          "name": "Woman / Family",
+          "meaning": "woman / family",
+          "position": "left"
+        }
+      ]
     }
   },
   {
@@ -253,8 +395,8 @@ export const wordPool: PoolWord[] = [
     "relation": "half_friend",
     "fun_fact": "Originating as a Buddhist term for evil spirits distracting monks, Japanese everyday usage demoted it to simply being in the way.",
     "clues": [
-      "Leaving muddy boots in the narrow hallway became a real _____ for guests.",
-      "Legends warned travelers not to summon an evil _____ in the forest."
+      "Parking bikes across the narrow doorway became a daily _____.",
+      "Old folklore warned villagers about a mischievous _____ haunting the woods."
     ],
     "radical": {
       "charIndex": 1,
@@ -262,7 +404,17 @@ export const wordPool: PoolWord[] = [
       "icon": "👹",
       "name": "Spirit / Demon",
       "position": "left",
-      "breakdown": "魔 contains 鬼 (Spirit / Demon)"
+      "breakdown": "鬼 (spirit / demon)",
+      "parts": [
+        {
+          "charIndex": 1,
+          "glyph": "鬼",
+          "icon": "👹",
+          "name": "Spirit / Demon",
+          "meaning": "spirit / demon",
+          "position": "left"
+        }
+      ]
     }
   },
   {
@@ -274,16 +426,34 @@ export const wordPool: PoolWord[] = [
     "relation": "false_friend",
     "fun_fact": "In ancient China, tang originally signified hot boiling water (surviving in Japanese baths), before shifting in modern Chinese exclusively to edible broth.",
     "clues": [
-      "After skiing all afternoon, they soaked in the steaming _____.",
-      "She ladled hot chicken _____ into ceramic bowls for dinner."
+      "After a chilly hike, nothing feels better than sinking into hot _____.",
+      "She added a pinch of salt and herbs to the simmering _____."
     ],
     "radical": {
       "charIndex": 0,
       "glyph": "氵",
       "icon": "💧",
-      "name": "Water",
+      "name": "Water (水)",
       "position": "left",
-      "breakdown": "湯 contains 氵 (Water)"
+      "breakdown": "氵 (water) + 昜 (heat / warmth)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "氵",
+          "icon": "💧",
+          "name": "Water (水)",
+          "meaning": "water",
+          "position": "left"
+        },
+        {
+          "charIndex": 0,
+          "glyph": "昜",
+          "icon": "☀️",
+          "name": "Sun / Heat",
+          "meaning": "heat / warmth",
+          "position": "right"
+        }
+      ]
     }
   },
   {
@@ -295,16 +465,26 @@ export const wordPool: PoolWord[] = [
     "relation": "false_friend",
     "fun_fact": "Classical Chinese used zou for sprinting and bu for walking; Japanese preserved the ancient fast running meaning, while modern Chinese shifted it to walking.",
     "clues": [
-      "Athletes train every morning to _____ faster around the track.",
-      "Instead of taking the bus, they decided to _____ slowly through the park."
+      "He laced up his sneakers and went outside to _____ around the park.",
+      "Since the café was only two blocks away, they decided to _____."
     ],
     "radical": {
       "charIndex": 0,
       "glyph": "走",
       "icon": "🏃",
       "name": "Run / Move",
-      "position": "left",
-      "breakdown": "走 contains 走 (Run / Move)"
+      "position": "whole",
+      "breakdown": "走 (run / move)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "走",
+          "icon": "🏃",
+          "name": "Run / Move",
+          "meaning": "run / move",
+          "position": "whole"
+        }
+      ]
     }
   },
   {
@@ -316,8 +496,8 @@ export const wordPool: PoolWord[] = [
     "relation": "false_friend",
     "fun_fact": "In Japanese, kokuso is exclusively a formal legal criminal complaint, while in Chinese, gaosu is a mundane verb for simply telling someone something.",
     "clues": [
-      "The prosecutor filed a formal _____ against the company for fraud.",
-      "Please remember to _____ him that the meeting moved to noon."
+      "The attorney prepared paperwork to file a formal _____ in court.",
+      "If plans change tonight, be sure to _____ me before six."
     ],
     "radical": {
       "charIndex": 0,
@@ -325,7 +505,17 @@ export const wordPool: PoolWord[] = [
       "icon": "👄",
       "name": "Mouth",
       "position": "left",
-      "breakdown": "告 contains 口 (Mouth)"
+      "breakdown": "口 (mouth)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "口",
+          "icon": "👄",
+          "name": "Mouth",
+          "meaning": "mouth",
+          "position": "left"
+        }
+      ]
     }
   },
   {
@@ -337,8 +527,8 @@ export const wordPool: PoolWord[] = [
     "relation": "false_friend",
     "fun_fact": "Literally calculating in the dark; in Japan it means computing numbers in your head, while in China it means plotting covert betrayal.",
     "clues": [
-      "Without using a calculator, she solved the _____ in seconds.",
-      "The villain tried to _____ his rival behind closed doors."
+      "She amazed the class by solving the complex _____ without paper.",
+      "Rivals whispered in the corridor, trying to _____ his downfall."
     ],
     "radical": {
       "charIndex": 0,
@@ -346,7 +536,25 @@ export const wordPool: PoolWord[] = [
       "icon": "☀️",
       "name": "Sun / Time",
       "position": "left",
-      "breakdown": "暗 contains 日 (Sun / Time)"
+      "breakdown": "日 (sun / time) + 竹 (bamboo)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "日",
+          "icon": "☀️",
+          "name": "Sun / Time",
+          "meaning": "sun / time",
+          "position": "left"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "竹",
+          "icon": "🎋",
+          "name": "Bamboo",
+          "meaning": "bamboo",
+          "position": "top"
+        }
+      ]
     }
   },
   {
@@ -358,8 +566,8 @@ export const wordPool: PoolWord[] = [
     "relation": "half_friend",
     "fun_fact": "In Chinese, gongzuo is the standard word for ordinary employment, whereas in Japanese, kosaku denotes manual handicraft or intelligence scheming.",
     "clues": [
-      "Students used glue and cardboard for their afternoon _____ project.",
-      "She loves her new _____ at the design studio downtown."
+      "Children spent the rainy afternoon on a cardboard _____.",
+      "She recently started a full-time _____ at a downtown agency."
     ],
     "radical": {
       "charIndex": 1,
@@ -367,7 +575,17 @@ export const wordPool: PoolWord[] = [
       "icon": "🧍",
       "name": "Person",
       "position": "left",
-      "breakdown": "作 contains 亻 (Person)"
+      "breakdown": "亻 (person)",
+      "parts": [
+        {
+          "charIndex": 1,
+          "glyph": "亻",
+          "icon": "🧍",
+          "name": "Person",
+          "meaning": "person",
+          "position": "left"
+        }
+      ]
     }
   },
   {
@@ -379,16 +597,34 @@ export const wordPool: PoolWord[] = [
     "relation": "false_friend",
     "fun_fact": "In Japan, koko abbreviates kotogakko (high school), while in China, gaoxiao abbreviates gaodeng xuexiao (colleges and universities).",
     "clues": [
-      "Teenagers wear uniforms while attending classes at the local _____.",
-      "Thousands of freshmen enrolled at the state _____ this fall."
+      "Students wear matching uniforms during their years at _____.",
+      "Thousands of applicants compete each year to enter a top _____."
     ],
     "radical": {
       "charIndex": 1,
       "glyph": "木",
       "icon": "🌳",
-      "name": "Wood / Tree",
+      "name": "Wood",
       "position": "left",
-      "breakdown": "校 contains 木 (Wood / Tree)"
+      "breakdown": "木 (wood / building) + 交 (exchange / learn)",
+      "parts": [
+        {
+          "charIndex": 1,
+          "glyph": "木",
+          "icon": "🌳",
+          "name": "Wood",
+          "meaning": "wood / building",
+          "position": "left"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "交",
+          "icon": "🤝",
+          "name": "Cross",
+          "meaning": "exchange / learn",
+          "position": "right"
+        }
+      ]
     }
   },
   {
@@ -400,8 +636,8 @@ export const wordPool: PoolWord[] = [
     "relation": "half_friend",
     "fun_fact": "Literally not ordinary; Chinese developed it into a common intensifying adverb, while Japanese preserved the noun sense of a critical crisis.",
     "clues": [
-      "In case of a fire or earthquake, use the marked _____ exit.",
-      "The mountain view at sunrise was _____ beautiful."
+      "Keep the hallway clear so everyone can reach the _____ door.",
+      "From the summit, the sunset looked _____ dramatic."
     ],
     "radical": {
       "charIndex": 0,
@@ -421,8 +657,8 @@ export const wordPool: PoolWord[] = [
     "relation": "false_friend",
     "fun_fact": "Ancient living quarters blurred sitting mats and sleeping platforms; Japanese came to designate the floorboards, while Chinese designated the raised bed.",
     "clues": [
-      "Please sweep the dust off the wooden _____ before guests arrive.",
-      "Exhausted from the flight, he lay down on the soft _____ to sleep."
+      "Please take off your muddy boots before stepping onto the _____.",
+      "Exhausted from the long trip, he collapsed onto the _____ to rest."
     ],
     "radical": {
       "charIndex": 0,
@@ -430,7 +666,17 @@ export const wordPool: PoolWord[] = [
       "icon": "🏛️",
       "name": "Building",
       "position": "top",
-      "breakdown": "床 contains 广 (Building)"
+      "breakdown": "广 (building)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "广",
+          "icon": "🏛️",
+          "name": "Building",
+          "meaning": "building",
+          "position": "top"
+        }
+      ]
     }
   },
   {
@@ -442,8 +688,8 @@ export const wordPool: PoolWord[] = [
     "relation": "false_friend",
     "fun_fact": "The Chinese word for the bird sparrow gave mahjong its name due to the clacking tile sounds resembling chirping, but Japanese uses it solely for the game.",
     "clues": [
-      "Four friends gathered around the table to shuffle tiles for _____.",
-      "A tiny brown _____ hopped onto the windowsill looking for crumbs."
+      "Four neighbors spent Sunday afternoon clicking tiles over _____.",
+      "A tiny brown _____ perched on the fence chirping at dawn."
     ],
     "radical": {
       "charIndex": 0,
@@ -463,8 +709,8 @@ export const wordPool: PoolWord[] = [
     "relation": "half_friend",
     "fun_fact": "In Japanese, yojin means exercising defensive caution against risks, whereas in Chinese, yongxin means dedicating heart and intellect toward an endeavor.",
     "clues": [
-      "Lock the doors at night and exercise _____ when walking alone.",
-      "She listened with genuine _____ to every detail of the lecture."
+      "Travelers are advised to exercise _____ in crowded train stations.",
+      "She listened with sincere _____ to every word of the story."
     ],
     "radical": {
       "charIndex": 1,
@@ -472,7 +718,17 @@ export const wordPool: PoolWord[] = [
       "icon": "❤️",
       "name": "Heart / Mind",
       "position": "whole",
-      "breakdown": "心 contains 心 (Heart / Mind)"
+      "breakdown": "心 (heart / mind)",
+      "parts": [
+        {
+          "charIndex": 1,
+          "glyph": "心",
+          "icon": "❤️",
+          "name": "Heart / Mind",
+          "meaning": "heart / mind",
+          "position": "whole"
+        }
+      ]
     }
   },
   {
@@ -484,8 +740,8 @@ export const wordPool: PoolWord[] = [
     "relation": "false_friend",
     "fun_fact": "Literally heaven's well; in traditional Chinese architecture it is an interior open courtyard, while in Japanese architecture it became the overhead ceiling.",
     "clues": [
-      "A crystal chandelier hung from the center of the living room _____.",
-      "Sunlight poured down through the open _____ into the traditional house."
+      "Water stains appeared on the _____ right beneath the upstairs bath.",
+      "Morning sunlight poured straight down through the open _____."
     ],
     "radical": {
       "charIndex": 0,
@@ -505,8 +761,8 @@ export const wordPool: PoolWord[] = [
     "relation": "false_friend",
     "fun_fact": "In Japanese, kega (injury) is an ateji phonetic spelling whose characters literally read blame me in Mandarin Chinese.",
     "clues": [
-      "The soccer player limped off the field with a painful leg _____.",
-      "When the vase broke, he sighed and told everyone to _____."
+      "The referee paused the match when the winger suffered a _____.",
+      "When the project failed, he sighed and told the team not to _____."
     ],
     "radical": {
       "charIndex": 0,
@@ -514,7 +770,17 @@ export const wordPool: PoolWord[] = [
       "icon": "❤️",
       "name": "Heart / Mind",
       "position": "left",
-      "breakdown": "怪 contains 忄 (Heart / Mind)"
+      "breakdown": "忄 (heart / mind)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "忄",
+          "icon": "❤️",
+          "name": "Heart / Mind",
+          "meaning": "heart / mind",
+          "position": "left"
+        }
+      ]
     }
   },
   {
@@ -526,8 +792,8 @@ export const wordPool: PoolWord[] = [
     "relation": "false_friend",
     "fun_fact": "A Japanese kanji compound for burglar derived from mud-smeared faces that reads as nonsensical mud club to a Chinese reader.",
     "clues": [
-      "A masked _____ climbed through the window and stole the jewelry.",
-      "Kids poked the puddle with a long _____ after the storm."
+      "Security cameras caught a masked _____ sneaking out the back.",
+      "Kids splashed in the puddle with a wooden _____ after the rain."
     ],
     "radical": {
       "charIndex": 0,
@@ -535,7 +801,25 @@ export const wordPool: PoolWord[] = [
       "icon": "💧",
       "name": "Water",
       "position": "left",
-      "breakdown": "泥 contains 氵 (Water)"
+      "breakdown": "氵 (water) + 木 (wood / tree)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "氵",
+          "icon": "💧",
+          "name": "Water",
+          "meaning": "water",
+          "position": "left"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "木",
+          "icon": "🌳",
+          "name": "Wood / Tree",
+          "meaning": "wood / tree",
+          "position": "left"
+        }
+      ]
     }
   },
   {
@@ -547,16 +831,26 @@ export const wordPool: PoolWord[] = [
     "relation": "false_friend",
     "fun_fact": "In Chinese, douhe historically meant summing amounts, whereas Japanese shifted it to signify how neatly circumstances align for one's schedule.",
     "clues": [
-      "Let’s pick a meeting time that suits everyone’s _____.",
-      "Adding up all the receipts gave them the exact _____."
+      "Let me check my calendar to see what fits my _____ best.",
+      "Adding all the invoices together gave them the exact _____."
     ],
     "radical": {
       "charIndex": 1,
-      "glyph": "人",
+      "glyph": "亻/人",
       "icon": "🧍",
       "name": "Person",
       "position": "whole",
-      "breakdown": "合 contains 人 (Person)"
+      "breakdown": "亻/人 (person)",
+      "parts": [
+        {
+          "charIndex": 1,
+          "glyph": "亻/人",
+          "icon": "🧍",
+          "name": "Person",
+          "meaning": "person",
+          "position": "whole"
+        }
+      ]
     }
   },
   {
@@ -568,8 +862,8 @@ export const wordPool: PoolWord[] = [
     "relation": "false_friend",
     "fun_fact": "Literally lacking tea; Japanese coined this ateji to describe thoughtless behavior, evoking a host serving guests without proper refreshments.",
     "clues": [
-      "Driving at that speed in heavy fog is completely _____.",
-      "The café ran out of leaves, leaving customers with _____."
+      "Crossing the swollen river without a rope would be _____.",
+      "The teapot was empty, leaving the guests with _____."
     ],
     "radical": {
       "charIndex": 0,
@@ -577,7 +871,25 @@ export const wordPool: PoolWord[] = [
       "icon": "🔥",
       "name": "Fire",
       "position": "whole",
-      "breakdown": "無 contains 灬 (Fire)"
+      "breakdown": "灬 (fire) + 口 (mouth)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "灬",
+          "icon": "🔥",
+          "name": "Fire",
+          "meaning": "fire",
+          "position": "whole"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "口",
+          "icon": "👄",
+          "name": "Mouth",
+          "meaning": "mouth",
+          "position": "left"
+        }
+      ]
     }
   },
   {
@@ -589,16 +901,26 @@ export const wordPool: PoolWord[] = [
     "relation": "half_friend",
     "fun_fact": "Derived from seeing one's true facial expression; Chinese keeps it as authentic reality, while Japanese evolved it into personal diligence.",
     "clues": [
-      "Unlike his playful brother, he takes his studies very _____.",
-      "The investigation finally revealed the scandal’s _____."
+      "Unlike his carefree brother, he approaches every task _____.",
+      "Years later, the documentary uncovered the case’s _____."
     ],
     "radical": {
       "charIndex": 2,
       "glyph": "目",
       "icon": "👁️",
       "name": "Eye / Sight",
-      "position": "left",
-      "breakdown": "目 contains 目 (Eye / Sight)"
+      "position": "whole",
+      "breakdown": "目 (eye / sight)",
+      "parts": [
+        {
+          "charIndex": 2,
+          "glyph": "目",
+          "icon": "👁️",
+          "name": "Eye / Sight",
+          "meaning": "eye / sight",
+          "position": "whole"
+        }
+      ]
     }
   },
   {
@@ -610,8 +932,8 @@ export const wordPool: PoolWord[] = [
     "relation": "false_friend",
     "fun_fact": "Originally meaning spiritually lost or deceived, in Japanese it migrated to mean causing inconvenience or annoyance to others around you.",
     "clues": [
-      "Playing loud music after midnight causes terrible _____ to neighbors.",
-      "The complex riddle left everyone in the room completely _____."
+      "Playing drums late at night causes terrible _____ to neighbors.",
+      "The contradictory clues left the entire team completely _____."
     ],
     "radical": {
       "charIndex": 0,
@@ -619,7 +941,17 @@ export const wordPool: PoolWord[] = [
       "icon": "🛤️",
       "name": "Path / Movement",
       "position": "left",
-      "breakdown": "迷 contains 辶 (Path / Movement)"
+      "breakdown": "辶 (path / movement)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "辶",
+          "icon": "🛤️",
+          "name": "Path / Movement",
+          "meaning": "path / movement",
+          "position": "left"
+        }
+      ]
     }
   },
   {
@@ -631,8 +963,8 @@ export const wordPool: PoolWord[] = [
     "relation": "false_friend",
     "fun_fact": "Both relate to graduated steps; Chinese primarily uses it figuratively for temporal milestones, while Japanese uses it literally for physical stairs.",
     "clues": [
-      "She climbed two flights of wooden _____ to reach the attic.",
-      "The project has now entered its final testing _____."
+      "She paused to catch her breath halfway up the steep _____.",
+      "The clinical trial has now advanced to its third _____."
     ],
     "radical": {
       "charIndex": 0,
@@ -652,8 +984,8 @@ export const wordPool: PoolWord[] = [
     "relation": "false_friend",
     "fun_fact": "Short for kirite-tegata (cut redemption ticket), it looks alarmed to a Chinese reader as severed hand.",
     "clues": [
-      "Don’t forget to stick a _____ on the envelope before mailing it.",
-      "He slipped with the kitchen knife and nearly suffered a _____."
+      "The clerk weighed the parcel to see how much _____ it needed.",
+      "Always curl your fingers inward when slicing to avoid a _____."
     ],
     "radical": {
       "charIndex": 0,
@@ -661,7 +993,25 @@ export const wordPool: PoolWord[] = [
       "icon": "⚔️",
       "name": "Blade / Cut",
       "position": "left",
-      "breakdown": "切 contains 刀 (Blade / Cut)"
+      "breakdown": "刀 (blade / cut) + 手 (hand)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "刀",
+          "icon": "⚔️",
+          "name": "Blade / Cut",
+          "meaning": "blade / cut",
+          "position": "left"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "手",
+          "icon": "✋",
+          "name": "Hand",
+          "meaning": "hand",
+          "position": "whole"
+        }
+      ]
     }
   },
   {
@@ -673,8 +1023,8 @@ export const wordPool: PoolWord[] = [
     "relation": "false_friend",
     "fun_fact": "In Japanese, kanbyo is the act of a caregiver looking after an invalid; in Chinese, kanbing describes the medical consultation of a physician.",
     "clues": [
-      "She took a week off work to stay home and do _____ for her sick father.",
-      "A long line of patients waited outside the clinic for _____."
+      "She took leave from work to stay by her father’s bedside for _____.",
+      "Patients filled the waiting room early in the morning for _____."
     ],
     "radical": {
       "charIndex": 0,
@@ -682,7 +1032,25 @@ export const wordPool: PoolWord[] = [
       "icon": "👁️",
       "name": "Eye / Sight",
       "position": "left",
-      "breakdown": "看 contains 目 (Eye / Sight)"
+      "breakdown": "目 (eye / sight) + 疒 (sickness)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "目",
+          "icon": "👁️",
+          "name": "Eye / Sight",
+          "meaning": "eye / sight",
+          "position": "left"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "疒",
+          "icon": "🏥",
+          "name": "Sickness",
+          "meaning": "sickness",
+          "position": "top"
+        }
+      ]
     }
   },
   {
@@ -694,8 +1062,8 @@ export const wordPool: PoolWord[] = [
     "relation": "false_friend",
     "fun_fact": "Originating from Confucius' adage that one without far-sighted thought faces near-term worry, Japanese turned it into polite social reservation.",
     "clues": [
-      "Out of polite _____, she declined the last piece of cake.",
-      "Good leaders plan with _____ for future generations."
+      "Out of polite _____, nobody took the final slice on the plate.",
+      "Seasoned leaders make decisions with _____ for the future."
     ],
     "radical": {
       "charIndex": 0,
@@ -703,7 +1071,17 @@ export const wordPool: PoolWord[] = [
       "icon": "🛤️",
       "name": "Path / Movement",
       "position": "left",
-      "breakdown": "遠 contains 辶 (Path / Movement)"
+      "breakdown": "辶 (path / movement)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "辶",
+          "icon": "🛤️",
+          "name": "Path / Movement",
+          "meaning": "path / movement",
+          "position": "left"
+        }
+      ]
     }
   },
   {
@@ -715,8 +1093,8 @@ export const wordPool: PoolWord[] = [
     "relation": "half_friend",
     "fun_fact": "Both convey acting contrary to reason; Japanese extended it to encompass physical impossibility or overtaxing one's physical limits.",
     "clues": [
-      "Finishing a thousand-page book in one hour is physically _____.",
-      "Making such an _____ demand angered everyone at the table."
+      "Running a marathon without training is physically _____.",
+      "Everyone agreed the client’s last-minute request was _____."
     ],
     "radical": {
       "charIndex": 0,
@@ -724,7 +1102,17 @@ export const wordPool: PoolWord[] = [
       "icon": "🔥",
       "name": "Fire",
       "position": "whole",
-      "breakdown": "無 contains 灬 (Fire)"
+      "breakdown": "灬 (fire)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "灬",
+          "icon": "🔥",
+          "name": "Fire",
+          "meaning": "fire",
+          "position": "whole"
+        }
+      ]
     }
   },
   {
@@ -736,16 +1124,26 @@ export const wordPool: PoolWord[] = [
     "relation": "false_friend",
     "fun_fact": "In Japanese, godo signifies combining forces or joint operations, while in Chinese, hetong is the universal legal term for a binding agreement.",
     "clues": [
-      "The two universities launched a _____ research program.",
-      "Both companies signed a binding _____ before starting work."
+      "The two labs announced a _____ project to share equipment.",
+      "Both parties reviewed every clause before signing the _____."
     ],
     "radical": {
       "charIndex": 0,
-      "glyph": "人",
+      "glyph": "亻/人",
       "icon": "🧍",
       "name": "Person",
       "position": "whole",
-      "breakdown": "合 contains 人 (Person)"
+      "breakdown": "亻/人 (person)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "亻/人",
+          "icon": "🧍",
+          "name": "Person",
+          "meaning": "person",
+          "position": "whole"
+        }
+      ]
     }
   },
   {
@@ -757,8 +1155,8 @@ export const wordPool: PoolWord[] = [
     "relation": "half_friend",
     "fun_fact": "Traditional Chinese medicine diagnoses cold ailments as evil wind invading the body; Japan adopted the diagnosis as the common word for a cold.",
     "clues": [
-      "Bundle up warmly so you don’t catch a _____ in this chilly weather.",
-      "Ancient texts blamed sudden chills on an invading _____."
+      "Drink plenty of fluids and rest if you feel a _____ coming on.",
+      "Ancient physicians attributed sudden chills to an external _____."
     ],
     "radical": {
       "charIndex": 0,
@@ -766,7 +1164,17 @@ export const wordPool: PoolWord[] = [
       "icon": "🌬️",
       "name": "Wind",
       "position": "whole",
-      "breakdown": "風 contains 風 (Wind)"
+      "breakdown": "風 (wind)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "風",
+          "icon": "🌬️",
+          "name": "Wind",
+          "meaning": "wind",
+          "position": "whole"
+        }
+      ]
     }
   },
   {
@@ -778,8 +1186,8 @@ export const wordPool: PoolWord[] = [
     "relation": "half_friend",
     "fun_fact": "While Chinese uses renxing descriptively for humanoid silhouettes, Japanese uses ningyo specifically for toys, puppets, and miniature figures.",
     "clues": [
-      "She arranged her collection of porcelain _____ on the bedroom shelf.",
-      "In the fog, they spotted the faint outline of a _____."
+      "Glass display cases lined the museum hall filled with antique _____.",
+      "Through the heavy mist, they glimpsed the silhouette of a _____."
     ],
     "radical": {
       "charIndex": 0,
@@ -787,7 +1195,17 @@ export const wordPool: PoolWord[] = [
       "icon": "🧍",
       "name": "Person",
       "position": "whole",
-      "breakdown": "人 contains 人 (Person)"
+      "breakdown": "人 (person)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "人",
+          "icon": "🧍",
+          "name": "Person",
+          "meaning": "person",
+          "position": "whole"
+        }
+      ]
     }
   },
   {
@@ -799,8 +1217,8 @@ export const wordPool: PoolWord[] = [
     "relation": "false_friend",
     "fun_fact": "Derived from Zen teaching that skin and flesh represent superficial exterior understanding, Japanese morphed it into stinging satirical wit.",
     "clues": [
-      "His remark sounded polite, though everyone caught the sharp _____.",
-      "The thorn scratched through the outer layer of _____."
+      "Everyone smiled politely, though his tone carried sharp _____.",
+      "A jagged branch tore right through the outer layer of _____."
     ],
     "radical": {
       "charIndex": 1,
@@ -808,7 +1226,17 @@ export const wordPool: PoolWord[] = [
       "icon": "🌙",
       "name": "Moon / Body",
       "position": "left",
-      "breakdown": "肉 contains 月 (Moon / Body)"
+      "breakdown": "月 (moon / body)",
+      "parts": [
+        {
+          "charIndex": 1,
+          "glyph": "月",
+          "icon": "🌙",
+          "name": "Moon / Body",
+          "meaning": "moon / body",
+          "position": "left"
+        }
+      ]
     }
   },
   {
@@ -820,8 +1248,8 @@ export const wordPool: PoolWord[] = [
     "relation": "false_friend",
     "fun_fact": "Literally right and wrong; Chinese retains ethical appraisal, whereas Japanese idiomatically transformed it into an enthusiastic insistence.",
     "clues": [
-      "If you ever visit Kyoto, you should _____ stop by that garden.",
-      "Gossiping about others’ _____ only creates unnecessary drama."
+      "If you pass through the neighborhood, _____ drop by for tea.",
+      "Getting dragged into other people’s _____ rarely ends well."
     ],
     "radical": {
       "charIndex": 0,
@@ -841,8 +1269,8 @@ export const wordPool: PoolWord[] = [
     "relation": "false_friend",
     "fun_fact": "In China, jingli is the corporate title for an executive manager, while in Japan, keiri is the internal department balancing financial ledgers.",
     "clues": [
-      "The _____ department audited every expense report before tax season.",
-      "She was promoted to general _____ of the regional branch."
+      "Every receipt must be submitted to _____ before Friday.",
+      "She was recently promoted to regional _____ of the branch."
     ],
     "radical": {
       "charIndex": 0,
@@ -850,7 +1278,17 @@ export const wordPool: PoolWord[] = [
       "icon": "🧵",
       "name": "Thread / Tie",
       "position": "left",
-      "breakdown": "経 contains 糸 (Thread / Tie)"
+      "breakdown": "糸 (thread / tie)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "糸",
+          "icon": "🧵",
+          "name": "Thread / Tie",
+          "meaning": "thread / tie",
+          "position": "left"
+        }
+      ]
     }
   },
   {
@@ -862,8 +1300,8 @@ export const wordPool: PoolWord[] = [
     "relation": "false_friend",
     "fun_fact": "Literally in the heart; in Edo Japan, lovers proved pure inner devotion by pledging mutual suicide pacts, forever changing the Japanese meaning.",
     "clues": [
-      "The tragic play ended with the star-crossed lovers’ _____.",
-      "She kept her secret hope hidden deep in her _____."
+      "The classical tragedy ended with the devoted couple’s _____.",
+      "He kept his true feelings locked away deep in his _____."
     ],
     "radical": {
       "charIndex": 0,
@@ -871,7 +1309,17 @@ export const wordPool: PoolWord[] = [
       "icon": "❤️",
       "name": "Heart / Mind",
       "position": "whole",
-      "breakdown": "心 contains 心 (Heart / Mind)"
+      "breakdown": "心 (heart / mind)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "心",
+          "icon": "❤️",
+          "name": "Heart / Mind",
+          "meaning": "heart / mind",
+          "position": "whole"
+        }
+      ]
     }
   },
   {
@@ -883,8 +1331,8 @@ export const wordPool: PoolWord[] = [
     "relation": "false_friend",
     "fun_fact": "Yaoya comes from yaoyorozu (innumerable myriad goods), symbolizing a market vendor with hundreds of fresh fruits and vegetables.",
     "clues": [
-      "We bought fresh carrots and spinach from the neighborhood _____.",
-      "The bustling avenue was lined with nearly _____ along its length."
+      "We picked up fresh greens and apples from the corner _____.",
+      "Colorful banners stretched across nearly _____ along the avenue."
     ],
     "radical": {
       "charIndex": 0,
@@ -904,8 +1352,8 @@ export const wordPool: PoolWord[] = [
     "relation": "half_friend",
     "fun_fact": "In classical Chinese literature, renjian designates the terrestrial realm of mortals rather than an individual person, which is Japanese ningen.",
     "clues": [
-      "Every _____ deserves dignity, respect, and basic rights.",
-      "Myths describe deities descending into the mortal _____."
+      "Every _____ has strengths, flaws, and stories to tell.",
+      "Old legends spoke of immortals visiting the mortal _____."
     ],
     "radical": {
       "charIndex": 0,
@@ -913,7 +1361,25 @@ export const wordPool: PoolWord[] = [
       "icon": "🧍",
       "name": "Person",
       "position": "whole",
-      "breakdown": "人 contains 人 (Person)"
+      "breakdown": "人 (person) + 門 (gate / door)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "人",
+          "icon": "🧍",
+          "name": "Person",
+          "meaning": "person",
+          "position": "whole"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "門",
+          "icon": "🚪",
+          "name": "Gate / Door",
+          "meaning": "gate / door",
+          "position": "top"
+        }
+      ]
     }
   },
   {
@@ -925,16 +1391,26 @@ export const wordPool: PoolWord[] = [
     "relation": "half_friend",
     "fun_fact": "Both stem from attaining one's satisfaction; Japanese further expanded tokui to mean regular commercial patrons who favor your business.",
     "clues": [
-      "Baking intricate pastries has always been her greatest _____.",
-      "After winning the championship, he smiled with _____ pride."
+      "Pastry making has been her strongest _____ since culinary school.",
+      "After hearing the applause, he beamed with _____ satisfaction."
     ],
     "radical": {
       "charIndex": 1,
-      "glyph": "心",
+      "glyph": "忄/心",
       "icon": "❤️",
       "name": "Heart / Mind",
       "position": "whole",
-      "breakdown": "意 contains 心 (Heart / Mind)"
+      "breakdown": "忄/心 (heart / mind)",
+      "parts": [
+        {
+          "charIndex": 1,
+          "glyph": "忄/心",
+          "icon": "❤️",
+          "name": "Heart / Mind",
+          "meaning": "heart / mind",
+          "position": "whole"
+        }
+      ]
     }
   },
   {
@@ -946,8 +1422,8 @@ export const wordPool: PoolWord[] = [
     "relation": "half_friend",
     "fun_fact": "In Chinese, yueshu means to restrict or bind behavior, whereas in Japanese, yakusoku highlights the mutual promise binding both parties.",
     "clues": [
-      "She kept her _____ to meet her friend at the station at six.",
-      "Strict rules _____ employees from sharing confidential files."
+      "Once you make a _____, people count on you to keep it.",
+      "Company guidelines _____ staff from disclosing client records."
     ],
     "radical": {
       "charIndex": 0,
@@ -955,7 +1431,17 @@ export const wordPool: PoolWord[] = [
       "icon": "🧵",
       "name": "Thread / Tie",
       "position": "left",
-      "breakdown": "約 contains 糸 (Thread / Tie)"
+      "breakdown": "糸 (thread / tie)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "糸",
+          "icon": "🧵",
+          "name": "Thread / Tie",
+          "meaning": "thread / tie",
+          "position": "left"
+        }
+      ]
     }
   },
   {
@@ -967,8 +1453,8 @@ export const wordPool: PoolWord[] = [
     "relation": "false_friend",
     "fun_fact": "Originally referring to knowing the inner details of an affair, Japanese turned annai into the standard word for guiding tourists and visitors.",
     "clues": [
-      "A friendly volunteer offered us a guided _____ of the museum.",
-      "Detectives reviewed all evidence gathered from _____."
+      "A staff member met us at the lobby to provide _____.",
+      "Investigators examined every document filed inside _____."
     ],
     "radical": {
       "charIndex": 0,
@@ -976,7 +1462,17 @@ export const wordPool: PoolWord[] = [
       "icon": "🏠",
       "name": "Roof / House",
       "position": "top",
-      "breakdown": "案 contains 宀 (Roof / House)"
+      "breakdown": "宀 (roof / house)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "宀",
+          "icon": "🏠",
+          "name": "Roof / House",
+          "meaning": "roof / house",
+          "position": "top"
+        }
+      ]
     }
   },
   {
@@ -988,8 +1484,8 @@ export const wordPool: PoolWord[] = [
     "relation": "half_friend",
     "fun_fact": "While both mean focusing conscious intention, Japanese frequently uses chui as a stern disciplinary scolding or hazard warning.",
     "clues": [
-      "The lifeguard blew his whistle to issue a stern _____ to swimmers.",
-      "Drivers must pay close _____ to icy patches on the bridge."
+      "The sign posted near the cliff issued a clear _____.",
+      "Drivers need to pay extra _____ at unmarked intersections."
     ],
     "radical": {
       "charIndex": 0,
@@ -997,7 +1493,25 @@ export const wordPool: PoolWord[] = [
       "icon": "💧",
       "name": "Water",
       "position": "left",
-      "breakdown": "注 contains 氵 (Water)"
+      "breakdown": "氵 (water) + 忄/心 (heart / mind)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "氵",
+          "icon": "💧",
+          "name": "Water",
+          "meaning": "water",
+          "position": "left"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "忄/心",
+          "icon": "❤️",
+          "name": "Heart / Mind",
+          "meaning": "heart / mind",
+          "position": "whole"
+        }
+      ]
     }
   },
   {
@@ -1009,8 +1523,8 @@ export const wordPool: PoolWord[] = [
     "relation": "half_friend",
     "fun_fact": "In Chinese, quwei expresses delightfulness or zest, while Japanese turned it into the standard category for personal leisure hobbies.",
     "clues": [
-      "Collecting vintage postcards is his favorite weekend _____.",
-      "Her witty stories added great _____ to the dinner conversation."
+      "Restoring old bicycles has become his favorite weekend _____.",
+      "Her dry humor brought unexpected _____ to the discussion."
     ],
     "radical": {
       "charIndex": 0,
@@ -1018,7 +1532,25 @@ export const wordPool: PoolWord[] = [
       "icon": "🏃",
       "name": "Run / Move",
       "position": "left",
-      "breakdown": "趣 contains 走 (Run / Move)"
+      "breakdown": "走 (run / move) + 口 (mouth)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "走",
+          "icon": "🏃",
+          "name": "Run / Move",
+          "meaning": "run / move",
+          "position": "left"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "口",
+          "icon": "👄",
+          "name": "Mouth",
+          "meaning": "mouth",
+          "position": "left"
+        }
+      ]
     }
   },
   {
@@ -1030,8 +1562,8 @@ export const wordPool: PoolWord[] = [
     "relation": "false_friend",
     "fun_fact": "In Japanese, kakko describes one's outward style or posture, forming phrases like kakkoii (stylish), which makes little sense directly in Chinese.",
     "clues": [
-      "He dressed up in a sharp suit to make a neat _____.",
-      "Inspectors approved the batch because its quality was _____."
+      "He straightened his collar in the mirror to check his _____.",
+      "The batch passed inspection because every unit was _____."
     ],
     "radical": {
       "charIndex": 0,
@@ -1039,7 +1571,33 @@ export const wordPool: PoolWord[] = [
       "icon": "🌳",
       "name": "Wood / Tree",
       "position": "left",
-      "breakdown": "格 contains 木 (Wood / Tree)"
+      "breakdown": "木 (wood / tree) + 女 (woman / mother) + 子 (child)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "木",
+          "icon": "🌳",
+          "name": "Wood / Tree",
+          "meaning": "wood / tree",
+          "position": "left"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "女",
+          "icon": "👩",
+          "name": "Woman",
+          "meaning": "woman / mother",
+          "position": "left"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "子",
+          "icon": "👶",
+          "name": "Child",
+          "meaning": "child",
+          "position": "right"
+        }
+      ]
     }
   },
   {
@@ -1051,8 +1609,8 @@ export const wordPool: PoolWord[] = [
     "relation": "half_friend",
     "fun_fact": "Originally describing the well-balanced construction of an architectural edifice, Japanese evolved it into an expression of satisfactory perfection.",
     "clues": [
-      "Thank you for offering more dessert, but I’ve had _____ enough.",
-      "Engineers inspected the steel _____ supporting the bridge."
+      "That portion was _____ filling—I couldn’t eat another bite.",
+      "Architects reinforced the internal _____ of the old hall."
     ],
     "radical": {
       "charIndex": 0,
@@ -1060,7 +1618,17 @@ export const wordPool: PoolWord[] = [
       "icon": "🧵",
       "name": "Thread / Tie",
       "position": "left",
-      "breakdown": "結 contains 糸 (Thread / Tie)"
+      "breakdown": "糸 (thread / tie)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "糸",
+          "icon": "🧵",
+          "name": "Thread / Tie",
+          "meaning": "thread / tie",
+          "position": "left"
+        }
+      ]
     }
   },
   {
@@ -1072,8 +1640,8 @@ export const wordPool: PoolWord[] = [
     "relation": "true_friend",
     "fun_fact": "A Buddhist loanword combining time (shi/se) and spatial boundaries (jie/kai), universally shared between both modern languages.",
     "clues": [
-      "Astronauts looked down at the blue _____ from orbit.",
-      "Astronauts looked down at the blue _____ from orbit."
+      "Satellites orbit high above the curve of the _____.",
+      "Satellites orbit high above the curve of the _____."
     ],
     "radical": {
       "charIndex": 0,
@@ -1093,8 +1661,8 @@ export const wordPool: PoolWord[] = [
     "relation": "true_friend",
     "fun_fact": "Shared classical term used continuously across the Sinosphere to denote educational institutions.",
     "clues": [
-      "Students carried backpacks as they walked into the _____ building.",
-      "Students carried backpacks as they walked into the _____ building."
+      "The morning bell rang just as students reached the _____.",
+      "The morning bell rang just as students reached the _____."
     ],
     "radical": {
       "charIndex": 0,
@@ -1102,7 +1670,33 @@ export const wordPool: PoolWord[] = [
       "icon": "👶",
       "name": "Child",
       "position": "left",
-      "breakdown": "学 contains 子 (Child)"
+      "breakdown": "子 (child) + 木 (wood / building) + 交 (exchange / learn)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "子",
+          "icon": "👶",
+          "name": "Child",
+          "meaning": "child",
+          "position": "left"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "木",
+          "icon": "🌳",
+          "name": "Wood",
+          "meaning": "wood / building",
+          "position": "left"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "交",
+          "icon": "🤝",
+          "name": "Cross",
+          "meaning": "exchange / learn",
+          "position": "right"
+        }
+      ]
     }
   },
   {
@@ -1114,8 +1708,8 @@ export const wordPool: PoolWord[] = [
     "relation": "true_friend",
     "fun_fact": "Coined in Japan during the Meiji era as a kanji neologism for telephone, it was subsequently re-imported into modern Chinese.",
     "clues": [
-      "She picked up the ringing _____ to answer her mother’s call.",
-      "She picked up the ringing _____ to answer her mother’s call."
+      "She reached across the desk when the _____ started ringing.",
+      "She reached across the desk when the _____ started ringing."
     ],
     "radical": {
       "charIndex": 0,
@@ -1123,7 +1717,33 @@ export const wordPool: PoolWord[] = [
       "icon": "🌧️",
       "name": "Weather / Sky",
       "position": "top",
-      "breakdown": "電 contains 雨 (Weather / Sky)"
+      "breakdown": "雨 (weather / sky) + 言 (words / speech) + 舌 (tongue / speak)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "雨",
+          "icon": "🌧️",
+          "name": "Weather / Sky",
+          "meaning": "weather / sky",
+          "position": "top"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "言",
+          "icon": "💬",
+          "name": "Speech",
+          "meaning": "words / speech",
+          "position": "left"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "舌",
+          "icon": "👅",
+          "name": "Tongue",
+          "meaning": "tongue / speak",
+          "position": "right"
+        }
+      ]
     }
   },
   {
@@ -1135,8 +1755,8 @@ export const wordPool: PoolWord[] = [
     "relation": "true_friend",
     "fun_fact": "Used identically in both languages to represent temporal duration and hours.",
     "clues": [
-      "Check the clock so we don’t run out of _____ before the train leaves.",
-      "Check the clock so we don’t run out of _____ before the train leaves."
+      "Keep an eye on the clock so we don’t lose track of _____.",
+      "Keep an eye on the clock so we don’t lose track of _____."
     ],
     "radical": {
       "charIndex": 0,
@@ -1144,7 +1764,25 @@ export const wordPool: PoolWord[] = [
       "icon": "☀️",
       "name": "Sun / Time",
       "position": "left",
-      "breakdown": "時 contains 日 (Sun / Time)"
+      "breakdown": "日 (sun / time) + 門 (gate / door)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "日",
+          "icon": "☀️",
+          "name": "Sun / Time",
+          "meaning": "sun / time",
+          "position": "left"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "門",
+          "icon": "🚪",
+          "name": "Gate / Door",
+          "meaning": "gate / door",
+          "position": "top"
+        }
+      ]
     }
   },
   {
@@ -1156,8 +1794,8 @@ export const wordPool: PoolWord[] = [
     "relation": "true_friend",
     "fun_fact": "Originally meaning transforming people through literature and virtue, it became the established Sino-Japanese translation for Western culture.",
     "clues": [
-      "Museums preserve the art, language, and _____ of ancient civilizations.",
-      "Museums preserve the art, language, and _____ of ancient civilizations."
+      "Festivals, cuisine, and folklore all reflect local _____.",
+      "Festivals, cuisine, and folklore all reflect local _____."
     ],
     "radical": {
       "charIndex": 0,
@@ -1177,8 +1815,8 @@ export const wordPool: PoolWord[] = [
     "relation": "true_friend",
     "fun_fact": "Truncated from the classical Chinese idiom keisei saimin (governing the state and relieving the people's suffering) to translate political economy.",
     "clues": [
-      "Rising inflation and job growth are major indicators of a nation’s _____.",
-      "Rising inflation and job growth are major indicators of a nation’s _____."
+      "Exports and consumer spending drive growth across the _____.",
+      "Exports and consumer spending drive growth across the _____."
     ],
     "radical": {
       "charIndex": 0,
@@ -1186,7 +1824,17 @@ export const wordPool: PoolWord[] = [
       "icon": "🧵",
       "name": "Thread / Tie",
       "position": "left",
-      "breakdown": "経 contains 糸 (Thread / Tie)"
+      "breakdown": "糸 (thread / tie)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "糸",
+          "icon": "🧵",
+          "name": "Thread / Tie",
+          "meaning": "thread / tie",
+          "position": "left"
+        }
+      ]
     }
   },
   {
@@ -1198,16 +1846,34 @@ export const wordPool: PoolWord[] = [
     "relation": "true_friend",
     "fun_fact": "Originally communal altar assemblies in ancient China; inverted and repurposed in Meiji Japan to translate society, then re-adopted into Chinese.",
     "clues": [
-      "Laws and schools help maintain order throughout modern _____.",
-      "Laws and schools help maintain order throughout modern _____."
+      "Shared norms and institutions hold modern _____ together.",
+      "Shared norms and institutions hold modern _____."
     ],
     "radical": {
       "charIndex": 0,
-      "glyph": "示",
+      "glyph": "礻/示",
       "icon": "⛩️",
       "name": "Sacred / Ritual",
       "position": "left",
-      "breakdown": "社 contains 示 (Sacred / Ritual)"
+      "breakdown": "礻/示 (sacred / ritual) + 亻/人 (person)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "礻/示",
+          "icon": "⛩️",
+          "name": "Sacred / Ritual",
+          "meaning": "sacred / ritual",
+          "position": "left"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "亻/人",
+          "icon": "🧍",
+          "name": "Person",
+          "meaning": "person",
+          "position": "whole"
+        }
+      ]
     }
   },
   {
@@ -1219,8 +1885,8 @@ export const wordPool: PoolWord[] = [
     "relation": "true_friend",
     "fun_fact": "Coined by Japanese scholar Nishi Amane in 1874 to express specialized discipline-based study, becoming standard across East Asia.",
     "clues": [
-      "Advances in _____ led to new vaccines and space exploration.",
-      "Advances in _____ led to new vaccines and space exploration."
+      "Careful experiments and peer review form the backbone of _____.",
+      "Careful experiments and peer review form the backbone of _____."
     ],
     "radical": {
       "charIndex": 1,
@@ -1228,7 +1894,17 @@ export const wordPool: PoolWord[] = [
       "icon": "👶",
       "name": "Child",
       "position": "left",
-      "breakdown": "学 contains 子 (Child)"
+      "breakdown": "子 (child)",
+      "parts": [
+        {
+          "charIndex": 1,
+          "glyph": "子",
+          "icon": "👶",
+          "name": "Child",
+          "meaning": "child",
+          "position": "left"
+        }
+      ]
     }
   },
   {
@@ -1240,8 +1916,8 @@ export const wordPool: PoolWord[] = [
     "relation": "true_friend",
     "fun_fact": "Both characters date back millennia in Chinese texts to document passed calendars and chroniclers, remaining identical in meaning.",
     "clues": [
-      "Ancient ruins offer clues about the _____ of early empires.",
-      "Ancient ruins offer clues about the _____ of early empires."
+      "Archaeologists study artifacts to piece together ancient _____.",
+      "Archaeologists study artifacts to piece together ancient _____."
     ],
     "radical": {
       "charIndex": 0,
@@ -1261,8 +1937,8 @@ export const wordPool: PoolWord[] = [
     "relation": "true_friend",
     "fun_fact": "Literally organized tone and joyous harmony; found in ancient texts like the Book of Rites and shared without semantic drift.",
     "clues": [
-      "The orchestra rehearsed classical _____ for tonight’s concert.",
-      "The orchestra rehearsed classical _____ for tonight’s concert."
+      "The quartet tuned their instruments before playing _____.",
+      "The quartet tuned their instruments before playing _____."
     ],
     "radical": {
       "charIndex": 1,
@@ -1270,7 +1946,17 @@ export const wordPool: PoolWord[] = [
       "icon": "🌳",
       "name": "Wood / Tree",
       "position": "left",
-      "breakdown": "楽 contains 木 (Wood / Tree)"
+      "breakdown": "木 (wood / tree)",
+      "parts": [
+        {
+          "charIndex": 1,
+          "glyph": "木",
+          "icon": "🌳",
+          "name": "Wood / Tree",
+          "meaning": "wood / tree",
+          "position": "left"
+        }
+      ]
     }
   },
   {
@@ -1282,8 +1968,8 @@ export const wordPool: PoolWord[] = [
     "relation": "true_friend",
     "fun_fact": "Used across East Asia to represent travel, combining military dispatch encampment (lu) with journeying forward (xing).",
     "clues": [
-      "They packed their suitcases for a two-week _____ across Europe.",
-      "They packed their suitcases for a two-week _____ across Europe."
+      "They booked train passes for an autumn _____ through the mountains.",
+      "They booked train passes for an autumn _____ through the mountains."
     ],
     "radical": {
       "charIndex": 0,
@@ -1303,8 +1989,8 @@ export const wordPool: PoolWord[] = [
     "relation": "true_friend",
     "fun_fact": "Both languages use this term identically for both physical athletic sports and socio-political grassroots movements.",
     "clues": [
-      "Doctors recommend thirty minutes of daily _____ to stay healthy.",
-      "Doctors recommend thirty minutes of daily _____ to stay healthy."
+      "Regular stretching and brisk _____ improve sleep and stamina.",
+      "Regular stretching and brisk _____ improve sleep and stamina."
     ],
     "radical": {
       "charIndex": 0,
@@ -1312,7 +1998,25 @@ export const wordPool: PoolWord[] = [
       "icon": "🛤️",
       "name": "Path / Movement",
       "position": "left",
-      "breakdown": "運 contains 辶 (Path / Movement)"
+      "breakdown": "辶 (path / movement) + 力 (power / effort)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "辶",
+          "icon": "🛤️",
+          "name": "Path / Movement",
+          "meaning": "path / movement",
+          "position": "left"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "力",
+          "icon": "💪",
+          "name": "Power / Effort",
+          "meaning": "power / effort",
+          "position": "left"
+        }
+      ]
     }
   },
   {
@@ -1324,8 +2028,8 @@ export const wordPool: PoolWord[] = [
     "relation": "true_friend",
     "fun_fact": "A compound combining sickness and institutional hall, shared universally across Chinese and Japanese medical systems.",
     "clues": [
-      "Ambulances rushed the injured patients to the nearest _____.",
-      "Ambulances rushed the injured patients to the nearest _____."
+      "The ambulance pulled up to the emergency entrance of the _____.",
+      "The ambulance pulled up to the emergency entrance of the _____."
     ],
     "radical": {
       "charIndex": 0,
@@ -1333,7 +2037,17 @@ export const wordPool: PoolWord[] = [
       "icon": "🏥",
       "name": "Sickness",
       "position": "top",
-      "breakdown": "病 contains 疒 (Sickness)"
+      "breakdown": "疒 (sickness)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "疒",
+          "icon": "🏥",
+          "name": "Sickness",
+          "meaning": "sickness",
+          "position": "top"
+        }
+      ]
     }
   },
   {
@@ -1345,8 +2059,8 @@ export const wordPool: PoolWord[] = [
     "relation": "true_friend",
     "fun_fact": "A Meiji Japanese administrative coinage derived from watchful observation that was adopted wholesale into modern Chinese law enforcement.",
     "clues": [
-      "Officers from the local _____ patrolled the neighborhood after dark.",
-      "Officers from the local _____ patrolled the neighborhood after dark."
+      "Detectives from the local _____ interviewed witnesses at the scene.",
+      "Detectives from the local _____ interviewed witnesses at the scene."
     ],
     "radical": {
       "charIndex": 0,
@@ -1354,7 +2068,17 @@ export const wordPool: PoolWord[] = [
       "icon": "💬",
       "name": "Speech",
       "position": "left",
-      "breakdown": "警 contains 言 (Speech)"
+      "breakdown": "言 (speech)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "言",
+          "icon": "💬",
+          "name": "Speech",
+          "meaning": "speech",
+          "position": "left"
+        }
+      ]
     }
   },
   {
@@ -1366,8 +2090,8 @@ export const wordPool: PoolWord[] = [
     "relation": "true_friend",
     "fun_fact": "Formed in Japan combining silver (gin) with mercantile guild (ko/hang), becoming the standard banking term throughout the Sinosphere.",
     "clues": [
-      "She visited the _____ to deposit her paycheck into savings.",
-      "She visited the _____ to deposit her paycheck into savings."
+      "He walked into the downtown _____ to open a savings account.",
+      "He walked into the downtown _____ to open a savings account."
     ],
     "radical": {
       "charIndex": 0,
@@ -1375,7 +2099,17 @@ export const wordPool: PoolWord[] = [
       "icon": "🪙",
       "name": "Metal",
       "position": "left",
-      "breakdown": "銀 contains 钅 (Metal)"
+      "breakdown": "钅 (metal)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "钅",
+          "icon": "🪙",
+          "name": "Metal",
+          "meaning": "metal",
+          "position": "left"
+        }
+      ]
     }
   },
   {
@@ -1387,8 +2121,8 @@ export const wordPool: PoolWord[] = [
     "relation": "true_friend",
     "fun_fact": "In Chinese, both heping and pinghe are used, with pinghe emphasizing tranquil mildness, whereas Japanese standardized heiwa for geopolitical peace.",
     "clues": [
-      "After years of conflict, both nations signed a treaty for lasting _____.",
-      "After years of conflict, both nations signed a treaty for lasting _____."
+      "Diplomats worked for months to negotiate lasting _____.",
+      "Diplomats worked for months to negotiate lasting _____."
     ],
     "radical": {
       "charIndex": 0,
@@ -1408,8 +2142,8 @@ export const wordPool: PoolWord[] = [
     "relation": "true_friend",
     "fun_fact": "Originally a philosophical Daoist term meaning of its own accord, it was adapted to translate the Western physical concept of nature.",
     "clues": [
-      "Hiking through untouched forests lets you appreciate raw _____.",
-      "Hiking through untouched forests lets you appreciate raw _____."
+      "Spending weekends in the woods helps you reconnect with _____.",
+      "Spending weekends in the woods helps you reconnect with _____."
     ],
     "radical": {
       "charIndex": 1,
@@ -1417,7 +2151,17 @@ export const wordPool: PoolWord[] = [
       "icon": "🔥",
       "name": "Fire",
       "position": "whole",
-      "breakdown": "然 contains 灬 (Fire)"
+      "breakdown": "灬 (fire)",
+      "parts": [
+        {
+          "charIndex": 1,
+          "glyph": "灬",
+          "icon": "🔥",
+          "name": "Fire",
+          "meaning": "fire",
+          "position": "whole"
+        }
+      ]
     }
   },
   {
@@ -1429,16 +2173,26 @@ export const wordPool: PoolWord[] = [
     "relation": "true_friend",
     "fun_fact": "Both languages use this word to evaluate both physical body demeanor and psychological posture toward circumstances.",
     "clues": [
-      "Maintaining a positive _____ helps teams overcome tough setbacks.",
-      "Maintaining a positive _____ helps teams overcome tough setbacks."
+      "A calm, constructive _____ makes difficult teamwork smoother.",
+      "A calm, constructive _____ makes difficult teamwork smoother."
     ],
     "radical": {
       "charIndex": 0,
-      "glyph": "心",
+      "glyph": "忄/心",
       "icon": "❤️",
       "name": "Heart / Mind",
       "position": "whole",
-      "breakdown": "態 contains 心 (Heart / Mind)"
+      "breakdown": "忄/心 (heart / mind)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "忄/心",
+          "icon": "❤️",
+          "name": "Heart / Mind",
+          "meaning": "heart / mind",
+          "position": "whole"
+        }
+      ]
     }
   },
   {
@@ -1450,8 +2204,8 @@ export const wordPool: PoolWord[] = [
     "relation": "true_friend",
     "fun_fact": "A perfectly identical compound dating back to antiquity meaning achieving accomplishment.",
     "clues": [
-      "Years of hard work finally led to the startup’s _____.",
-      "Years of hard work finally led to the startup’s _____."
+      "Months of late nights finally paid off with the launch’s _____.",
+      "Months of late nights finally paid off with the launch’s _____."
     ],
     "radical": {
       "charIndex": 1,
@@ -1459,7 +2213,17 @@ export const wordPool: PoolWord[] = [
       "icon": "💪",
       "name": "Power / Effort",
       "position": "left",
-      "breakdown": "功 contains 力 (Power / Effort)"
+      "breakdown": "力 (power / effort)",
+      "parts": [
+        {
+          "charIndex": 1,
+          "glyph": "力",
+          "icon": "💪",
+          "name": "Power / Effort",
+          "meaning": "power / effort",
+          "position": "left"
+        }
+      ]
     }
   },
   {
@@ -1471,8 +2235,8 @@ export const wordPool: PoolWord[] = [
     "relation": "true_friend",
     "fun_fact": "Combining bamboo tally strip (jian) and single slip (dan), signifying brevity and ease across both cultures.",
     "clues": [
-      "The instructions were so _____ that even a beginner finished quickly.",
-      "The instructions were so _____ that even a beginner finished quickly."
+      "The setup was so _____ that nobody needed to read the manual.",
+      "The setup was so _____ that nobody needed to read the manual."
     ],
     "radical": {
       "charIndex": 0,
@@ -1480,7 +2244,17 @@ export const wordPool: PoolWord[] = [
       "icon": "🎋",
       "name": "Bamboo",
       "position": "top",
-      "breakdown": "簡 contains 竹 (Bamboo)"
+      "breakdown": "竹 (bamboo)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "竹",
+          "icon": "🎋",
+          "name": "Bamboo",
+          "meaning": "bamboo",
+          "position": "top"
+        }
+      ]
     }
   },
   {
@@ -1492,8 +2266,8 @@ export const wordPool: PoolWord[] = [
     "relation": "false_friend",
     "fun_fact": "In classical Chinese, liushou meant remaining behind to defend a post while the master was away, but in Japanese, the meaning inverted to focus on the person being away.",
     "clues": [
-      "Nobody answered the doorbell because everyone was _____ for the weekend.",
-      "Two soldiers were ordered to _____ and guard the supply camp."
+      "We left the package by the porch since they were _____.",
+      "Two guards stayed behind to _____ while the rest marched on."
     ],
     "radical": {
       "charIndex": 0,
@@ -1513,8 +2287,8 @@ export const wordPool: PoolWord[] = [
     "relation": "false_friend",
     "fun_fact": "In China, bing denotes flat wheat-flour foods like scallion pancakes, whereas in Japan, mochi refers exclusively to dense pounded glutinous rice cakes.",
     "clues": [
-      "Families pounded steamed sticky rice into chewy _____ for New Year.",
-      "Street vendors flipped crispy scallion _____ on a hot griddle."
+      "They toasted squares of chewy _____ over a small charcoal grill.",
+      "Steam rose from golden _____ sizzling on the street vendor’s pan."
     ],
     "radical": {
       "charIndex": 0,
@@ -1522,7 +2296,17 @@ export const wordPool: PoolWord[] = [
       "icon": "🍜",
       "name": "Food",
       "position": "left",
-      "breakdown": "餅 contains 飠 (Food)"
+      "breakdown": "飠 (food)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "飠",
+          "icon": "🍜",
+          "name": "Food",
+          "meaning": "food",
+          "position": "left"
+        }
+      ]
     }
   },
   {
@@ -1534,8 +2318,8 @@ export const wordPool: PoolWord[] = [
     "relation": "false_friend",
     "fun_fact": "Literally tying a bundle; Japanese took it metaphorically as people uniting firmly together, while Chinese used the binding of a bundle to denote bringing an affair to a close.",
     "clues": [
-      "The teammates showed strong _____ by standing up for one another.",
-      "The audience applauded once the speech came to its _____."
+      "Crisis brought a remarkable sense of _____ among the neighbors.",
+      "Everyone stood up to clap once the performance reached its _____."
     ],
     "radical": {
       "charIndex": 0,
@@ -1543,7 +2327,17 @@ export const wordPool: PoolWord[] = [
       "icon": "🧵",
       "name": "Thread / Tie",
       "position": "left",
-      "breakdown": "結 contains 糸 (Thread / Tie)"
+      "breakdown": "糸 (thread / tie)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "糸",
+          "icon": "🧵",
+          "name": "Thread / Tie",
+          "meaning": "thread / tie",
+          "position": "left"
+        }
+      ]
     }
   },
   {
@@ -1555,8 +2349,8 @@ export const wordPool: PoolWord[] = [
     "relation": "false_friend",
     "fun_fact": "Originating as a Zen dialogue term testing a disciple's enlightenment, it became daily pleasant greetings in Japan, whereas the individual characters in Chinese mean to endure physical abuse.",
     "clues": [
-      "Neighbors exchanged a cheerful morning _____ across the fence.",
-      "He expected a harsh _____ from his boss for arriving late."
+      "In Japan, bowing is an essential part of a polite _____.",
+      "He braced himself for a stern _____ after missing the deadline."
     ],
     "radical": {
       "charIndex": 0,
@@ -1564,7 +2358,25 @@ export const wordPool: PoolWord[] = [
       "icon": "✋",
       "name": "Hand",
       "position": "left",
-      "breakdown": "挨 contains 扌 (Hand)"
+      "breakdown": "扌 (hand) + 扌 (hand)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "扌",
+          "icon": "✋",
+          "name": "Hand",
+          "meaning": "hand",
+          "position": "left"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "扌",
+          "icon": "✋",
+          "name": "Hand",
+          "meaning": "hand",
+          "position": "left"
+        }
+      ]
     }
   },
   {
@@ -1576,8 +2388,8 @@ export const wordPool: PoolWord[] = [
     "relation": "false_friend",
     "fun_fact": "When carrots were introduced to Japan, their root resembled medicinal ginseng, so the name stuck to carrots, requiring modern Japanese to call true ginseng otane-ninjin or korai-ninjin.",
     "clues": [
-      "She chopped bright orange _____ to simmer in the beef stew.",
-      "The herbalist brewed a tonic from aged mountain _____."
+      "She sliced bright orange _____ into rounds for the stew.",
+      "The apothecary weighed dried _____ roots on a brass scale."
     ],
     "radical": {
       "charIndex": 0,
@@ -1585,7 +2397,17 @@ export const wordPool: PoolWord[] = [
       "icon": "🧍",
       "name": "Person",
       "position": "whole",
-      "breakdown": "人 contains 人 (Person)"
+      "breakdown": "人 (person)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "人",
+          "icon": "🧍",
+          "name": "Person",
+          "meaning": "person",
+          "position": "whole"
+        }
+      ]
     }
   },
   {
@@ -1597,8 +2419,8 @@ export const wordPool: PoolWord[] = [
     "relation": "false_friend",
     "fun_fact": "Literally big root; in Japanese it is the staple winter vegetable Raphanus sativus, while in Chinese it is simply an adjective-noun description of any thick plant root.",
     "clues": [
-      "Grated white _____ is often served alongside grilled fish.",
-      "The old oak tree’s thick _____ cracked the stone sidewalk."
+      "Grated _____ added a crisp, refreshing bite to the dish.",
+      "Workers had to cut through a thick _____ blocking the pipe."
     ],
     "radical": {
       "charIndex": 0,
@@ -1618,8 +2440,8 @@ export const wordPool: PoolWord[] = [
     "relation": "false_friend",
     "fun_fact": "In Japanese, kisui is a technical ecological term for the mix of fresh and sea water where rivers meet the sea, whereas in Chinese it is the everyday word for soda.",
     "clues": [
-      "Eels thrive in the _____ where freshwater rivers meet the salty sea.",
-      "She ordered an ice-cold lemon _____ with her burger."
+      "Biologists sampled the _____ where the river meets the bay.",
+      "She popped open a cold can of lemon _____ on the patio."
     ],
     "radical": {
       "charIndex": 0,
@@ -1627,7 +2449,25 @@ export const wordPool: PoolWord[] = [
       "icon": "💧",
       "name": "Water",
       "position": "left",
-      "breakdown": "汽 contains 氵 (Water)"
+      "breakdown": "氵 (water) + 水 (water)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "氵",
+          "icon": "💧",
+          "name": "Water",
+          "meaning": "water",
+          "position": "left"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "水",
+          "icon": "💧",
+          "name": "Water",
+          "meaning": "water",
+          "position": "whole"
+        }
+      ]
     }
   },
   {
@@ -1639,8 +2479,8 @@ export const wordPool: PoolWord[] = [
     "relation": "false_friend",
     "fun_fact": "In Chinese, jinyu signifies supreme elegance, wealth, and moral purity, while in colloquial Japanese, kintama bluntly refers to male anatomy.",
     "clues": [
-      "A stray soccer ball struck him squarely in the _____.",
-      "The royal treasury displayed priceless ornaments of _____."
+      "He winced in pain after taking a foul ball to the _____.",
+      "Glass cases displayed antique carvings of _____ from the dynasty."
     ],
     "radical": {
       "charIndex": 0,
@@ -1648,7 +2488,17 @@ export const wordPool: PoolWord[] = [
       "icon": "🪙",
       "name": "Metal / Gold",
       "position": "whole",
-      "breakdown": "金 contains 金 (Metal / Gold)"
+      "breakdown": "金 (metal / gold)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "金",
+          "icon": "🪙",
+          "name": "Metal / Gold",
+          "meaning": "metal / gold",
+          "position": "whole"
+        }
+      ]
     }
   },
   {
@@ -1660,8 +2510,8 @@ export const wordPool: PoolWord[] = [
     "relation": "false_friend",
     "fun_fact": "In Japanese, muho denotes brazen unlawful conduct, whereas in Chinese, wufa is a mundane grammatical modal verb meaning to have no way of doing something.",
     "clues": [
-      "The outlaw’s _____ behavior shocked the entire town.",
-      "Due to heavy fog, flights were _____ to take off on time."
+      "Citizens protested the official’s brazen, _____ conduct.",
+      "Because the bridge was closed, trucks were _____ to cross."
     ],
     "radical": {
       "charIndex": 0,
@@ -1669,7 +2519,25 @@ export const wordPool: PoolWord[] = [
       "icon": "🔥",
       "name": "Fire",
       "position": "whole",
-      "breakdown": "無 contains 灬 (Fire)"
+      "breakdown": "灬 (fire) + 氵 (water)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "灬",
+          "icon": "🔥",
+          "name": "Fire",
+          "meaning": "fire",
+          "position": "whole"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "氵",
+          "icon": "💧",
+          "name": "Water",
+          "meaning": "water",
+          "position": "left"
+        }
+      ]
     }
   },
   {
@@ -1681,8 +2549,8 @@ export const wordPool: PoolWord[] = [
     "relation": "false_friend",
     "fun_fact": "Japanese legend traces yudan to Buddhist monks letting the oil lamp dry out during meditation, making it synonymous with fatal negligence, whereas Chinese reads it literally.",
     "clues": [
-      "One moment of _____ cost the chess champion the entire match.",
-      "A sudden _____ forced the factory generators to shut down."
+      "A split second of _____ let the opponent slip past the defense.",
+      "A sudden _____ left the lamps flickering across the village."
     ],
     "radical": {
       "charIndex": 0,
@@ -1690,7 +2558,17 @@ export const wordPool: PoolWord[] = [
       "icon": "💧",
       "name": "Water",
       "position": "left",
-      "breakdown": "油 contains 氵 (Water)"
+      "breakdown": "氵 (water)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "氵",
+          "icon": "💧",
+          "name": "Water",
+          "meaning": "water",
+          "position": "left"
+        }
+      ]
     }
   },
   {
@@ -1702,8 +2580,8 @@ export const wordPool: PoolWord[] = [
     "relation": "false_friend",
     "fun_fact": "In ancient China, zhangfu was an adult man; in Chinese it evolved into the spouse term husband, while Japanese retained the physical association of male strength to mean durable or healthy.",
     "clues": [
-      "This canvas backpack is so _____ that it lasts for decades.",
-      "She introduced her _____ to her former college classmates."
+      "This heavy-duty canvas bag is remarkably _____ for daily use.",
+      "She waved across the crowded station to meet her _____."
     ],
     "radical": {
       "charIndex": 1,
@@ -1711,7 +2589,17 @@ export const wordPool: PoolWord[] = [
       "icon": "👩",
       "name": "Woman / Family",
       "position": "left",
-      "breakdown": "夫 contains 女 (Woman / Family)"
+      "breakdown": "女 (woman / family)",
+      "parts": [
+        {
+          "charIndex": 1,
+          "glyph": "女",
+          "icon": "👩",
+          "name": "Woman / Family",
+          "meaning": "woman / family",
+          "position": "left"
+        }
+      ]
     }
   },
   {
@@ -1723,8 +2611,8 @@ export const wordPool: PoolWord[] = [
     "relation": "false_friend",
     "fun_fact": "In Chinese literature, chihan is an affectionate or pitying term for an obsessed romantic, but in modern Japanese law and society, chikan denotes a public sexual harasser.",
     "clues": [
-      "Transit police arrested a _____ on the crowded morning subway.",
-      "Poets wrote of a _____ hopelessly enchanted by the moon."
+      "Station staff alerted officers after spotting a _____ on the platform.",
+      "The novel told of a _____ hopelessly devoted to an unattainable love."
     ],
     "radical": {
       "charIndex": 0,
@@ -1732,7 +2620,25 @@ export const wordPool: PoolWord[] = [
       "icon": "🏥",
       "name": "Sickness",
       "position": "top",
-      "breakdown": "痴 contains 疒 (Sickness)"
+      "breakdown": "疒 (sickness) + 氵 (water)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "疒",
+          "icon": "🏥",
+          "name": "Sickness",
+          "meaning": "sickness",
+          "position": "top"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "氵",
+          "icon": "💧",
+          "name": "Water",
+          "meaning": "water",
+          "position": "left"
+        }
+      ]
     }
   },
   {
@@ -1744,8 +2650,8 @@ export const wordPool: PoolWord[] = [
     "relation": "false_friend",
     "fun_fact": "In Japan, yakimochi is a pun on yaku (to burn / be jealous) and toasted rice cake, leading to idioms like yakimochi o yaku (to be jealous), which sounds like baking bread in Chinese.",
     "clues": [
-      "He felt a pang of _____ seeing his partner laugh with an old flame.",
-      "They bought warm sesame _____ from the bakery stall."
+      "He tried to hide his _____ when his partner praised another artist.",
+      "Warm sesame _____ filled the bakery counter every morning."
     ],
     "radical": {
       "charIndex": 0,
@@ -1753,7 +2659,25 @@ export const wordPool: PoolWord[] = [
       "icon": "🔥",
       "name": "Fire",
       "position": "left",
-      "breakdown": "焼 contains 火 (Fire)"
+      "breakdown": "火 (fire) + 飠 (food)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "火",
+          "icon": "🔥",
+          "name": "Fire",
+          "meaning": "fire",
+          "position": "left"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "飠",
+          "icon": "🍜",
+          "name": "Food",
+          "meaning": "food",
+          "position": "left"
+        }
+      ]
     }
   },
   {
@@ -1765,8 +2689,8 @@ export const wordPool: PoolWord[] = [
     "relation": "false_friend",
     "fun_fact": "Literally wind boat; in Edo Japan it originally referred to hot air aerostats before shrinking to ordinary rubber balloons, whereas in Chinese it historically meant wind-driven watercraft.",
     "clues": [
-      "A colorful helium _____ floated up toward the ceiling.",
-      "Sailors hoisted the canvas sail to launch the wooden _____."
+      "A bright red _____ drifted slowly up toward the rafters.",
+      "Crew members adjusted the rigging on the wooden _____."
     ],
     "radical": {
       "charIndex": 0,
@@ -1774,7 +2698,17 @@ export const wordPool: PoolWord[] = [
       "icon": "🌬️",
       "name": "Wind",
       "position": "whole",
-      "breakdown": "風 contains 風 (Wind)"
+      "breakdown": "風 (wind)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "風",
+          "icon": "🌬️",
+          "name": "Wind",
+          "meaning": "wind",
+          "position": "whole"
+        }
+      ]
     }
   },
   {
@@ -1786,8 +2720,8 @@ export const wordPool: PoolWord[] = [
     "relation": "false_friend",
     "fun_fact": "In Chinese, xuanhua describes an auditory disturbance such as an unruly crowd talking loudly, while in Japanese, kenka escalated into actual violent fighting or serious verbal disputes.",
     "clues": [
-      "The two rivals got into a loud _____ outside the tavern.",
-      "The _____ of the crowded marketplace echoed down the street."
+      "Passersby hurried past as two men broke into a loud _____.",
+      "The _____ from the festival crowd could be heard blocks away."
     ],
     "radical": {
       "charIndex": 0,
@@ -1795,7 +2729,25 @@ export const wordPool: PoolWord[] = [
       "icon": "👄",
       "name": "Mouth",
       "position": "left",
-      "breakdown": "喧 contains 口 (Mouth)"
+      "breakdown": "口 (mouth) + 口 (mouth)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "口",
+          "icon": "👄",
+          "name": "Mouth",
+          "meaning": "mouth",
+          "position": "left"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "口",
+          "icon": "👄",
+          "name": "Mouth",
+          "meaning": "mouth",
+          "position": "left"
+        }
+      ]
     }
   },
   {
@@ -1807,8 +2759,8 @@ export const wordPool: PoolWord[] = [
     "relation": "false_friend",
     "fun_fact": "Originating from avoiding Buddhist transgressions that arouse public dislike, Japanese shifted the word into asking about another's daily wellness or emotional state.",
     "clues": [
-      "She woke up in a cheerful _____ after receiving good news.",
-      "To avoid _____, the committee recused anyone with ties to the bidder."
+      "Everyone noticed she was in an unusually bright _____ today.",
+      "To stay impartial, the board avoided any appearance of _____."
     ],
     "radical": {
       "charIndex": 0,
@@ -1816,7 +2768,17 @@ export const wordPool: PoolWord[] = [
       "icon": "🌳",
       "name": "Wood / Tree",
       "position": "left",
-      "breakdown": "機 contains 木 (Wood / Tree)"
+      "breakdown": "木 (wood / tree)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "木",
+          "icon": "🌳",
+          "name": "Wood / Tree",
+          "meaning": "wood / tree",
+          "position": "left"
+        }
+      ]
     }
   },
   {
@@ -1828,8 +2790,8 @@ export const wordPool: PoolWord[] = [
     "relation": "false_friend",
     "fun_fact": "In Chinese, kuqing evokes deep personal sorrow and tragic life difficulties, whereas Japanese business uses kujo for formal customer grievances and product complaints.",
     "clues": [
-      "The customer called support to file a formal _____ about the late delivery.",
-      "Villagers shared stories of their _____ during the harsh drought."
+      "The hotline logged a formal _____ regarding the damaged package.",
+      "Old letters recounted the villagers’ _____ during the famine."
     ],
     "radical": {
       "charIndex": 0,
@@ -1837,7 +2799,25 @@ export const wordPool: PoolWord[] = [
       "icon": "🌿",
       "name": "Plant / Herb",
       "position": "top",
-      "breakdown": "苦 contains 艹 (Plant / Herb)"
+      "breakdown": "艹 (plant / herb) + 忄 (heart / mind)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "艹",
+          "icon": "🌿",
+          "name": "Plant / Herb",
+          "meaning": "plant / herb",
+          "position": "top"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "忄",
+          "icon": "❤️",
+          "name": "Heart / Mind",
+          "meaning": "heart / mind",
+          "position": "left"
+        }
+      ]
     }
   },
   {
@@ -1849,8 +2829,8 @@ export const wordPool: PoolWord[] = [
     "relation": "false_friend",
     "fun_fact": "In Chinese, qingchu describes legibility or clarity of perception, while in Japanese, seiso describes a woman's pure, refined, and understated personal aesthetic.",
     "clues": [
-      "Her neat blouse and modest manner gave her a _____ appearance.",
-      "Write your address in _____ handwriting so the mail carrier can read it."
+      "Her tidy dress and calm demeanor gave a _____ impression.",
+      "Please print the label in _____ letters so there’s no confusion."
     ],
     "radical": {
       "charIndex": 0,
@@ -1858,7 +2838,17 @@ export const wordPool: PoolWord[] = [
       "icon": "💧",
       "name": "Water",
       "position": "left",
-      "breakdown": "清 contains 氵 (Water)"
+      "breakdown": "氵 (water)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "氵",
+          "icon": "💧",
+          "name": "Water",
+          "meaning": "water",
+          "position": "left"
+        }
+      ]
     }
   },
   {
@@ -1870,8 +2860,8 @@ export const wordPool: PoolWord[] = [
     "relation": "false_friend",
     "fun_fact": "In Chinese, chutou means rising above the crowd and finding success, whereas in Japanese, shutto almost exclusively means turning oneself into authorities or showing up under legal summons.",
     "clues": [
-      "After seeing the warrant, the suspect agreed to _____ at the station.",
-      "Through years of persistence, she managed to _____ in her field."
+      "Accompanied by his lawyer, he arrived at the station to _____.",
+      "Through sheer grit, she managed to _____ in a competitive field."
     ],
     "radical": {
       "charIndex": 0,
@@ -1891,8 +2881,8 @@ export const wordPool: PoolWord[] = [
     "relation": "false_friend",
     "fun_fact": "In Chinese, zhongjian indicates spatial position in between objects, whereas in Japanese, nakama grew out of Edo trade guilds into close personal companionship.",
     "clues": [
-      "He celebrated the victory alongside every loyal _____ on his squad.",
-      "A small wooden table stood right in the _____ of the two chairs."
+      "He shared the trophy with every loyal _____ on the roster.",
+      "A brass lamp sat squarely in the _____ of the long table."
     ],
     "radical": {
       "charIndex": 0,
@@ -1900,7 +2890,25 @@ export const wordPool: PoolWord[] = [
       "icon": "🧍",
       "name": "Person",
       "position": "left",
-      "breakdown": "仲 contains 亻 (Person)"
+      "breakdown": "亻 (person) + 門 (gate / door)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "亻",
+          "icon": "🧍",
+          "name": "Person",
+          "meaning": "person",
+          "position": "left"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "門",
+          "icon": "🚪",
+          "name": "Gate / Door",
+          "meaning": "gate / door",
+          "position": "top"
+        }
+      ]
     }
   },
   {
@@ -1912,8 +2920,8 @@ export const wordPool: PoolWord[] = [
     "relation": "half_friend",
     "fun_fact": "Literally copying reality; in ancient China it meant painting lifelike human portraits, which Japan adopted to name camera photography in the 19th century.",
     "clues": [
-      "She framed a black-and-white _____ of her grandparents on the desk.",
-      "The artist painted a lifelike _____ capturing the subject’s gaze."
+      "She tucked a faded _____ inside the back cover of her diary.",
+      "The gallery commissioned a realistic _____ of the founder."
     ],
     "radical": {
       "charIndex": 0,
@@ -1933,8 +2941,8 @@ export const wordPool: PoolWord[] = [
     "relation": "half_friend",
     "fun_fact": "In Japanese, nimotsu covers personal everyday suitcases and mail parcels, whereas Chinese hewu leans toward commercial cargo transport.",
     "clues": [
-      "Travelers checked their heavy _____ at the airline counter.",
-      "Freight trains hauled tons of commercial _____ across the border."
+      "Porters loaded the travelers’ _____ onto the overhead rack.",
+      "Cranes lifted containers of commercial _____ off the cargo ship."
     ],
     "radical": {
       "charIndex": 0,
@@ -1954,8 +2962,8 @@ export const wordPool: PoolWord[] = [
     "relation": "half_friend",
     "fun_fact": "In Japanese, kazoku usually specifies the nuclear family living under one roof, whereas Chinese jiazu evokes multi-generational lineage clans and ancestral heritage.",
     "clues": [
-      "All four members of the immediate _____ ate dinner together.",
-      "Genealogists traced the noble _____ back twelve generations."
+      "Everyone in the immediate _____ gathered around the dinner table.",
+      "Historians mapped the influential _____ across five centuries."
     ],
     "radical": {
       "charIndex": 0,
@@ -1963,7 +2971,17 @@ export const wordPool: PoolWord[] = [
       "icon": "🏠",
       "name": "Roof / House",
       "position": "top",
-      "breakdown": "家 contains 宀 (Roof / House)"
+      "breakdown": "宀 (roof / house)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "宀",
+          "icon": "🏠",
+          "name": "Roof / House",
+          "meaning": "roof / house",
+          "position": "top"
+        }
+      ]
     }
   },
   {
@@ -1975,8 +2993,8 @@ export const wordPool: PoolWord[] = [
     "relation": "half_friend",
     "fun_fact": "In Chinese, qinyou is a collective compound blending qinqi (relatives) and pengyou (friends), while in Japanese, shinyu is reserved for one's closest personal confidant.",
     "clues": [
-      "She confided her biggest secret to her childhood _____.",
-      "Cards were mailed out to invite all _____ to the banquet."
+      "Only a true _____ would drive across town at midnight to help.",
+      "Invitations were sent to all _____ ahead of the celebration."
     ],
     "radical": {
       "charIndex": 0,
@@ -1996,8 +3014,8 @@ export const wordPool: PoolWord[] = [
     "relation": "half_friend",
     "fun_fact": "In Chinese, yanchu is the physical act of performing on stage, while Japanese enshutsu specifically highlights the directorial vision behind a production.",
     "clues": [
-      "The theater praised his brilliant _____ of the classic play.",
-      "Tickets sold out for tonight’s live stage _____."
+      "Critics praised the subtle _____ that brought the script to life.",
+      "Seats filled quickly before tonight’s opening _____."
     ],
     "radical": {
       "charIndex": 0,
@@ -2005,7 +3023,17 @@ export const wordPool: PoolWord[] = [
       "icon": "💧",
       "name": "Water",
       "position": "left",
-      "breakdown": "演 contains 氵 (Water)"
+      "breakdown": "氵 (water)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "氵",
+          "icon": "💧",
+          "name": "Water",
+          "meaning": "water",
+          "position": "left"
+        }
+      ]
     }
   },
   {
@@ -2017,8 +3045,8 @@ export const wordPool: PoolWord[] = [
     "relation": "half_friend",
     "fun_fact": "While both mean making something known outward, Japanese students and researchers constantly do happyo in the sense of oral presentations.",
     "clues": [
-      "Each student gave a ten-minute slide _____ in front of the class.",
-      "The scientist decided to _____ her findings in an academic journal."
+      "Each researcher had fifteen minutes to give their _____.",
+      "The committee will _____ its official findings tomorrow morning."
     ],
     "radical": {
       "charIndex": 0,
@@ -2038,8 +3066,8 @@ export const wordPool: PoolWord[] = [
     "relation": "half_friend",
     "fun_fact": "In Chinese, chabie neutrally describes factual differences between two quantities, whereas Japanese sabetsu carry a heavy connotation of unfair social bias.",
     "clues": [
-      "Laws were passed to end unfair _____ in housing and hiring.",
-      "There is a noticeable _____ in temperature between day and night."
+      "New policies aim to eliminate unfair _____ in hiring.",
+      "A sharp _____ in altitude made the air noticeably cooler."
     ],
     "radical": {
       "charIndex": 1,
@@ -2047,7 +3075,17 @@ export const wordPool: PoolWord[] = [
       "icon": "⚔️",
       "name": "Blade / Cut",
       "position": "left",
-      "breakdown": "別 contains 刀 (Blade / Cut)"
+      "breakdown": "刀 (blade / cut)",
+      "parts": [
+        {
+          "charIndex": 1,
+          "glyph": "刀",
+          "icon": "⚔️",
+          "name": "Blade / Cut",
+          "meaning": "blade / cut",
+          "position": "left"
+        }
+      ]
     }
   },
   {
@@ -2059,8 +3097,8 @@ export const wordPool: PoolWord[] = [
     "relation": "half_friend",
     "fun_fact": "Originally Buddhist utensils assisting enlightenment, Chinese narrowed daoju down to theatrical stage props, while Japanese expanded dogu to all physical hand tools.",
     "clues": [
-      "A carpenter keeps hammers, saws, and every _____ neatly on the wall.",
-      "Stagehands arranged every _____ on set before the curtain rose."
+      "Every _____ in the workshop was hung neatly above the bench.",
+      "Backstage crew checked each _____ before the spotlight came on."
     ],
     "radical": {
       "charIndex": 0,
@@ -2068,7 +3106,17 @@ export const wordPool: PoolWord[] = [
       "icon": "🛤️",
       "name": "Path / Movement",
       "position": "left",
-      "breakdown": "道 contains 辶 (Path / Movement)"
+      "breakdown": "辶 (path / movement)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "辶",
+          "icon": "🛤️",
+          "name": "Path / Movement",
+          "meaning": "path / movement",
+          "position": "left"
+        }
+      ]
     }
   },
   {
@@ -2080,8 +3128,8 @@ export const wordPool: PoolWord[] = [
     "relation": "half_friend",
     "fun_fact": "Literally inside a dream; Chinese uses it literally for dreams during sleep, while Japanese developed it into waking obsession with a hobby or passion.",
     "clues": [
-      "He was so _____ in his video game that he didn’t hear the phone.",
-      "In her _____, she was flying effortlessly above the clouds."
+      "He was so _____ in his novel that he missed his train stop.",
+      "In her _____, she wandered through a city floating in the sky."
     ],
     "radical": {
       "charIndex": 0,
@@ -2101,8 +3149,8 @@ export const wordPool: PoolWord[] = [
     "relation": "half_friend",
     "fun_fact": "Originating as an adjective for an unsteady, drifting mind, Japanese focused uwaki specifically onto romantic infidelity.",
     "clues": [
-      "Their marriage ended after she discovered his secret _____.",
-      "Critics dismissed the trend as hollow, passing _____."
+      "Trust vanished once she uncovered his secret _____.",
+      "Reviewers dismissed the show as shallow, passing _____."
     ],
     "radical": {
       "charIndex": 0,
@@ -2110,7 +3158,17 @@ export const wordPool: PoolWord[] = [
       "icon": "💧",
       "name": "Water",
       "position": "left",
-      "breakdown": "浮 contains 氵 (Water)"
+      "breakdown": "氵 (water)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "氵",
+          "icon": "💧",
+          "name": "Water",
+          "meaning": "water",
+          "position": "left"
+        }
+      ]
     }
   },
   {
@@ -2122,8 +3180,8 @@ export const wordPool: PoolWord[] = [
     "relation": "half_friend",
     "fun_fact": "In Buddhist terminology, both meant achieving spiritual awakening, but modern Japanese hardened kakugo into bracing oneself for sacrifice or danger.",
     "clues": [
-      "Climbing the icy peak requires firm _____ for extreme danger.",
-      "Meditation brought the monk a sudden moment of spiritual _____."
+      "Stepping onto the stage required quiet _____ for whatever happened.",
+      "Years of reflection brought him a sudden sense of _____."
     ],
     "radical": {
       "charIndex": 1,
@@ -2131,7 +3189,17 @@ export const wordPool: PoolWord[] = [
       "icon": "❤️",
       "name": "Heart / Mind",
       "position": "left",
-      "breakdown": "悟 contains 忄 (Heart / Mind)"
+      "breakdown": "忄 (heart / mind)",
+      "parts": [
+        {
+          "charIndex": 1,
+          "glyph": "忄",
+          "icon": "❤️",
+          "name": "Heart / Mind",
+          "meaning": "heart / mind",
+          "position": "left"
+        }
+      ]
     }
   },
   {
@@ -2143,8 +3211,8 @@ export const wordPool: PoolWord[] = [
     "relation": "half_friend",
     "fun_fact": "While both stem from alternating roles, Chinese jiaodai often carries the imperative of answering to superiors or confessing errors.",
     "clues": [
-      "Night-shift nurses arrived at seven to _____ with the day staff.",
-      "The manager asked him to _____ the project details before leaving."
+      "Relief staff clocked in at six to _____ with the afternoon crew.",
+      "He stayed an extra hour to _____ his notes to his replacement."
     ],
     "radical": {
       "charIndex": 0,
@@ -2164,8 +3232,8 @@ export const wordPool: PoolWord[] = [
     "relation": "half_friend",
     "fun_fact": "Literally an old topic staying overnight; Chinese diplomats use it for long-standing territorial disputes, while Japanese schoolkids dread it as nightly homework.",
     "clues": [
-      "Kids finished their math _____ before turning on the television.",
-      "Border disputes remained an unresolved _____ between the two states."
+      "Students turned in their completed _____ at the start of class.",
+      "That territorial question remained an unresolved _____ for decades."
     ],
     "radical": {
       "charIndex": 0,
@@ -2173,7 +3241,17 @@ export const wordPool: PoolWord[] = [
       "icon": "🏠",
       "name": "Roof / House",
       "position": "top",
-      "breakdown": "宿 contains 宀 (Roof / House)"
+      "breakdown": "宀 (roof / house)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "宀",
+          "icon": "🏠",
+          "name": "Roof / House",
+          "meaning": "roof / house",
+          "position": "top"
+        }
+      ]
     }
   },
   {
@@ -2185,8 +3263,8 @@ export const wordPool: PoolWord[] = [
     "relation": "half_friend",
     "fun_fact": "In Japan, kogi is the verbal lecture delivered by a professor, while Chinese historically designated the printed pamphlet or handout summarizing the course.",
     "clues": [
-      "Over two hundred students attended the professor’s morning _____.",
-      "Students highlighted key formulas in their printed _____."
+      "Nearly three hundred freshmen attended the opening _____.",
+      "She reviewed the printed _____ before taking the quiz."
     ],
     "radical": {
       "charIndex": 0,
@@ -2194,7 +3272,17 @@ export const wordPool: PoolWord[] = [
       "icon": "💬",
       "name": "Speech",
       "position": "left",
-      "breakdown": "講 contains 言 (Speech)"
+      "breakdown": "言 (speech)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "言",
+          "icon": "💬",
+          "name": "Speech",
+          "meaning": "speech",
+          "position": "left"
+        }
+      ]
     }
   },
   {
@@ -2206,8 +3294,8 @@ export const wordPool: PoolWord[] = [
     "relation": "half_friend",
     "fun_fact": "Japan popularized eiga as moving pictures projected with light, which was used in early Republican China before being largely superseded by dianying (electric shadow).",
     "clues": [
-      "They bought popcorn before watching the new action _____.",
-      "Early posters advertised the silent _____ at the downtown theater."
+      "Lights dimmed as previews rolled before the feature _____.",
+      "Archives preserved reels of early silent _____ from the 1920s."
     ],
     "radical": {
       "charIndex": 0,
@@ -2215,7 +3303,17 @@ export const wordPool: PoolWord[] = [
       "icon": "☀️",
       "name": "Sun / Time",
       "position": "left",
-      "breakdown": "映 contains 日 (Sun / Time)"
+      "breakdown": "日 (sun / time)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "日",
+          "icon": "☀️",
+          "name": "Sun / Time",
+          "meaning": "sun / time",
+          "position": "left"
+        }
+      ]
     }
   },
   {
@@ -2227,8 +3325,8 @@ export const wordPool: PoolWord[] = [
     "relation": "half_friend",
     "fun_fact": "In Chinese, wairen is anyone unrelated or outside a private group, while Japanese gaijin became the standard colloquial term for a non-Japanese foreigner.",
     "clues": [
-      "Tourists asking for directions are easy to spot as a _____.",
-      "Family secrets were never discussed in front of an _____."
+      "Locals immediately recognized the lost hiker as a _____.",
+      "Private family matters were rarely shared with an _____."
     ],
     "radical": {
       "charIndex": 1,
@@ -2236,7 +3334,17 @@ export const wordPool: PoolWord[] = [
       "icon": "🧍",
       "name": "Person",
       "position": "whole",
-      "breakdown": "人 contains 人 (Person)"
+      "breakdown": "人 (person)",
+      "parts": [
+        {
+          "charIndex": 1,
+          "glyph": "人",
+          "icon": "🧍",
+          "name": "Person",
+          "meaning": "person",
+          "position": "whole"
+        }
+      ]
     }
   },
   {
@@ -2248,8 +3356,8 @@ export const wordPool: PoolWord[] = [
     "relation": "half_friend",
     "fun_fact": "Japanese elementary schools partition mathematics into sansu for young children and sugaku for secondary school, while Chinese also uses suanshu idiomatically for keeping one's word.",
     "clues": [
-      "Second-graders practiced addition and subtraction in _____ class.",
-      "A verbal promise only counts if you make your word _____."
+      "Third-graders practiced fractions during morning _____ class.",
+      "In this town, a handshake makes any agreement _____."
     ],
     "radical": {
       "charIndex": 0,
@@ -2257,7 +3365,17 @@ export const wordPool: PoolWord[] = [
       "icon": "🎋",
       "name": "Bamboo",
       "position": "top",
-      "breakdown": "算 contains 竹 (Bamboo)"
+      "breakdown": "竹 (bamboo)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "竹",
+          "icon": "🎋",
+          "name": "Bamboo",
+          "meaning": "bamboo",
+          "position": "top"
+        }
+      ]
     }
   },
   {
@@ -2269,8 +3387,8 @@ export const wordPool: PoolWord[] = [
     "relation": "half_friend",
     "fun_fact": "Coined during the early Meiji postal modernization led by Maejima Hisoka, combining ancient relay courier stations (yu) with convenience (bin).",
     "clues": [
-      "Drop the stamped postcard into the red _____ box on the corner.",
-      "Express _____ ensured the documents arrived the next morning."
+      "She dropped the birthday card into the corner _____ slot.",
+      "Priority _____ carried the signed contract overnight."
     ],
     "radical": {
       "charIndex": 1,
@@ -2278,7 +3396,17 @@ export const wordPool: PoolWord[] = [
       "icon": "🧍",
       "name": "Person",
       "position": "left",
-      "breakdown": "便 contains 亻 (Person)"
+      "breakdown": "亻 (person)",
+      "parts": [
+        {
+          "charIndex": 1,
+          "glyph": "亻",
+          "icon": "🧍",
+          "name": "Person",
+          "meaning": "person",
+          "position": "left"
+        }
+      ]
     }
   },
   {
@@ -2290,8 +3418,8 @@ export const wordPool: PoolWord[] = [
     "relation": "half_friend",
     "fun_fact": "In Japanese, fushinsha refers to a suspicious person lurking around, while in Chinese, bushen retains its literal root of lacking careful deliberation.",
     "clues": [
-      "Guards stopped a _____ stranger loitering near the back gate.",
-      "Signing the contract without reading it was rather _____."
+      "Neighbors reported a _____ figure pacing near the warehouse.",
+      "Approving the expense without checking was rather _____."
     ],
     "radical": {
       "charIndex": 0,
@@ -2311,8 +3439,8 @@ export const wordPool: PoolWord[] = [
     "relation": "half_friend",
     "fun_fact": "A holy Buddhist practice of wandering monks seeking food offerings that degraded in colloquial Japanese into a derogatory term for an impoverished beggar.",
     "clues": [
-      "A ragged _____ sat beside the bridge asking passersby for spare change.",
-      "Monks walked silently through town with bowls for daily _____."
+      "Passersby dropped coins into the cup of a street _____.",
+      "At dawn, robed monks set out quietly for daily _____."
     ],
     "radical": {
       "charIndex": 1,
@@ -2320,7 +3448,17 @@ export const wordPool: PoolWord[] = [
       "icon": "🍜",
       "name": "Food",
       "position": "whole",
-      "breakdown": "食 contains 食 (Food)"
+      "breakdown": "食 (food)",
+      "parts": [
+        {
+          "charIndex": 1,
+          "glyph": "食",
+          "icon": "🍜",
+          "name": "Food",
+          "meaning": "food",
+          "position": "whole"
+        }
+      ]
     }
   },
   {
@@ -2332,8 +3470,8 @@ export const wordPool: PoolWord[] = [
     "relation": "true_friend",
     "fun_fact": "Tracing back to Confucius' disciple Zengzi examining himself three times daily, both cultures value hansei deeply in education and ethics.",
     "clues": [
-      "Quiet _____ helps you learn from mistakes and improve next time.",
-      "Quiet _____ helps you learn from mistakes and improve next time."
+      "Taking five minutes for honest _____ keeps small errors from repeating.",
+      "Taking five minutes for honest _____ keeps small errors from repeating."
     ],
     "radical": {
       "charIndex": 1,
@@ -2341,7 +3479,17 @@ export const wordPool: PoolWord[] = [
       "icon": "👁️",
       "name": "Eye / Sight",
       "position": "left",
-      "breakdown": "省 contains 目 (Eye / Sight)"
+      "breakdown": "目 (eye / sight)",
+      "parts": [
+        {
+          "charIndex": 1,
+          "glyph": "目",
+          "icon": "👁️",
+          "name": "Eye / Sight",
+          "meaning": "eye / sight",
+          "position": "left"
+        }
+      ]
     }
   },
   {
@@ -2353,8 +3501,8 @@ export const wordPool: PoolWord[] = [
     "relation": "true_friend",
     "fun_fact": "Literally look board; it went from traditional shop signs to worldwide fame through the Toyota Just-In-Time manufacturing system named Kanban.",
     "clues": [
-      "A brightly lit _____ above the shop entrance announced the bakery.",
-      "A brightly lit _____ above the shop entrance announced the bakery."
+      "A weathered wooden _____ swung above the noodle shop entrance.",
+      "A weathered wooden _____ swung above the noodle shop entrance."
     ],
     "radical": {
       "charIndex": 0,
@@ -2362,7 +3510,17 @@ export const wordPool: PoolWord[] = [
       "icon": "👁️",
       "name": "Eye / Sight",
       "position": "left",
-      "breakdown": "看 contains 目 (Eye / Sight)"
+      "breakdown": "目 (eye / sight)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "目",
+          "icon": "👁️",
+          "name": "Eye / Sight",
+          "meaning": "eye / sight",
+          "position": "left"
+        }
+      ]
     }
   },
   {
@@ -2374,8 +3532,8 @@ export const wordPool: PoolWord[] = [
     "relation": "true_friend",
     "fun_fact": "Combining miscellaneous and conversation, both cultures use it to describe friendly, low-stakes chatting before business meetings.",
     "clues": [
-      "Coworkers enjoyed five minutes of friendly _____ by the coffee machine.",
-      "Coworkers enjoyed five minutes of friendly _____ by the coffee machine."
+      "They lingered by the doorway for ten minutes of casual _____.",
+      "They lingered by the doorway for ten minutes of casual _____."
     ],
     "radical": {
       "charIndex": 1,
@@ -2383,7 +3541,17 @@ export const wordPool: PoolWord[] = [
       "icon": "💬",
       "name": "Speech",
       "position": "left",
-      "breakdown": "談 contains 言 (Speech)"
+      "breakdown": "言 (speech)",
+      "parts": [
+        {
+          "charIndex": 1,
+          "glyph": "言",
+          "icon": "💬",
+          "name": "Speech",
+          "meaning": "speech",
+          "position": "left"
+        }
+      ]
     }
   },
   {
@@ -2395,8 +3563,8 @@ export const wordPool: PoolWord[] = [
     "relation": "true_friend",
     "fun_fact": "Standard scientific classification shared seamlessly across both writing systems to represent all hexapods.",
     "clues": [
-      "Beetles, butterflies, and ants are all six-legged _____.",
-      "Beetles, butterflies, and ants are all six-legged _____."
+      "Entomologists cataloged dozens of rare forest _____.",
+      "Entomologists cataloged dozens of rare forest _____."
     ],
     "radical": {
       "charIndex": 0,
@@ -2416,8 +3584,8 @@ export const wordPool: PoolWord[] = [
     "relation": "true_friend",
     "fun_fact": "Literally planted things; adopted as an East Asian botanical translation for vegetation and flora during 19th-century educational standardization.",
     "clues": [
-      "Water and sunlight help every green _____ grow in the garden.",
-      "Water and sunlight help every green _____ grow in the garden."
+      "Place the potted _____ near a sunny window and water it weekly.",
+      "Place the potted _____ near a sunny window and water it weekly."
     ],
     "radical": {
       "charIndex": 0,
@@ -2437,8 +3605,8 @@ export const wordPool: PoolWord[] = [
     "relation": "true_friend",
     "fun_fact": "Literally moving things; the universal companion to botanical shokubutsu/zhiwu across all Sino-character educational curricula.",
     "clues": [
-      "Lions, elephants, and dolphins are fascinating wild _____.",
-      "Lions, elephants, and dolphins are fascinating wild _____."
+      "Rangers tracked the migration of wild _____ across the reserve.",
+      "Rangers tracked the migration of wild _____ across the reserve."
     ],
     "radical": {
       "charIndex": 0,
@@ -2446,7 +3614,17 @@ export const wordPool: PoolWord[] = [
       "icon": "💪",
       "name": "Power / Effort",
       "position": "left",
-      "breakdown": "動 contains 力 (Power / Effort)"
+      "breakdown": "力 (power / effort)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "力",
+          "icon": "💪",
+          "name": "Power / Effort",
+          "meaning": "power / effort",
+          "position": "left"
+        }
+      ]
     }
   },
   {
@@ -2458,8 +3636,8 @@ export const wordPool: PoolWord[] = [
     "relation": "true_friend",
     "fun_fact": "Dating back to the Huainanzi, where yu defined all spatial dimensions and zhou defined all temporal dimensions from past to present.",
     "clues": [
-      "Billions of galaxies stretch across the vast observable _____.",
-      "Billions of galaxies stretch across the vast observable _____."
+      "Telescopes capture light from the farthest corners of the _____.",
+      "Telescopes capture light from the farthest corners of the _____."
     ],
     "radical": {
       "charIndex": 0,
@@ -2479,8 +3657,8 @@ export const wordPool: PoolWord[] = [
     "relation": "true_friend",
     "fun_fact": "In Daoist cosmology, taiyang represents the supreme manifestation of Yang energy, becoming the universal word for the central star of our solar system.",
     "clues": [
-      "At noon, the bright _____ shone directly overhead in a clear sky.",
-      "At noon, the bright _____ shone directly overhead in a clear sky."
+      "Clouds parted at midday, letting the warm _____ shine through.",
+      "Clouds parted at midday, letting the warm _____ shine through."
     ],
     "radical": {
       "charIndex": 0,
@@ -2500,8 +3678,8 @@ export const wordPool: PoolWord[] = [
     "relation": "true_friend",
     "fun_fact": "Literally earth tremor; centuries of shared seismic geography in the Pacific Rim made this term identically vital to both nations.",
     "clues": [
-      "Shelves rattled and chandeliers swayed during the sudden _____.",
-      "Shelves rattled and chandeliers swayed during the sudden _____."
+      "Sensors detected a shallow _____ fifty miles off the coast.",
+      "Sensors detected a shallow _____ fifty miles off the coast."
     ],
     "radical": {
       "charIndex": 0,
@@ -2509,7 +3687,17 @@ export const wordPool: PoolWord[] = [
       "icon": "🌍",
       "name": "Earth / Ground",
       "position": "left",
-      "breakdown": "地 contains 土 (Earth / Ground)"
+      "breakdown": "土 (earth / ground)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "土",
+          "icon": "🌍",
+          "name": "Earth / Ground",
+          "meaning": "earth / ground",
+          "position": "left"
+        }
+      ]
     }
   },
   {
@@ -2521,8 +3709,8 @@ export const wordPool: PoolWord[] = [
     "relation": "true_friend",
     "fun_fact": "Its etymology represents a fascinating circular borrowing among Cantonese tai-fung, Arabic tufan, and English typhoon, standardized into identical kanji.",
     "clues": [
-      "Coastal residents boarded up windows ahead of the approaching _____.",
-      "Coastal residents boarded up windows ahead of the approaching _____."
+      "Ferry service was suspended until the _____ passed offshore.",
+      "Ferry service was suspended until the _____ passed offshore."
     ],
     "radical": {
       "charIndex": 1,
@@ -2530,7 +3718,17 @@ export const wordPool: PoolWord[] = [
       "icon": "🌬️",
       "name": "Wind",
       "position": "whole",
-      "breakdown": "風 contains 風 (Wind)"
+      "breakdown": "風 (wind)",
+      "parts": [
+        {
+          "charIndex": 1,
+          "glyph": "風",
+          "icon": "🌬️",
+          "name": "Wind",
+          "meaning": "wind",
+          "position": "whole"
+        }
+      ]
     }
   },
   {
@@ -2542,8 +3740,8 @@ export const wordPool: PoolWord[] = [
     "relation": "true_friend",
     "fun_fact": "Coupling religious and moral standards with penal codes, this legal binomial dates back to the Qin and Tang dynastic legal codes.",
     "clues": [
-      "Citizens must obey the _____ passed by parliament and enforced by courts.",
-      "Citizens must obey the _____ passed by parliament and enforced by courts."
+      "Every citizen is expected to follow the _____ of the land.",
+      "Every citizen is expected to follow the _____ of the land."
     ],
     "radical": {
       "charIndex": 0,
@@ -2551,7 +3749,17 @@ export const wordPool: PoolWord[] = [
       "icon": "💧",
       "name": "Water",
       "position": "left",
-      "breakdown": "法 contains 氵 (Water)"
+      "breakdown": "氵 (water)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "氵",
+          "icon": "💧",
+          "name": "Water",
+          "meaning": "water",
+          "position": "left"
+        }
+      ]
     }
   },
   {
@@ -2563,8 +3771,8 @@ export const wordPool: PoolWord[] = [
     "relation": "true_friend",
     "fun_fact": "Combining righteous order (zheng) with river management and administrative governance (zhi), deeply rooted in Confucian political philosophy.",
     "clues": [
-      "Debates over taxes and healthcare dominate national _____.",
-      "Debates over taxes and healthcare dominate national _____."
+      "Local elections often spark lively debates about _____.",
+      "Local elections often spark lively debates about _____."
     ],
     "radical": {
       "charIndex": 1,
@@ -2572,7 +3780,17 @@ export const wordPool: PoolWord[] = [
       "icon": "💧",
       "name": "Water",
       "position": "left",
-      "breakdown": "治 contains 氵 (Water)"
+      "breakdown": "氵 (water)",
+      "parts": [
+        {
+          "charIndex": 1,
+          "glyph": "氵",
+          "icon": "💧",
+          "name": "Water",
+          "meaning": "water",
+          "position": "left"
+        }
+      ]
     }
   },
   {
@@ -2584,8 +3802,8 @@ export const wordPool: PoolWord[] = [
     "relation": "true_friend",
     "fun_fact": "Coined in 1874 by Nishi Amane using the character tetsu (wise) to translate Western philosophy, later imported into modern Chinese academies.",
     "clues": [
-      "Students in _____ read Plato and Kant to explore ethics and truth.",
-      "Students in _____ read Plato and Kant to explore ethics and truth."
+      "Seminars in _____ examine logic, ethics, and human knowledge.",
+      "Seminars in _____ examine logic, ethics, and human knowledge."
     ],
     "radical": {
       "charIndex": 1,
@@ -2593,7 +3811,17 @@ export const wordPool: PoolWord[] = [
       "icon": "👶",
       "name": "Child",
       "position": "left",
-      "breakdown": "学 contains 子 (Child)"
+      "breakdown": "子 (child)",
+      "parts": [
+        {
+          "charIndex": 1,
+          "glyph": "子",
+          "icon": "👶",
+          "name": "Child",
+          "meaning": "child",
+          "position": "left"
+        }
+      ]
     }
   },
   {
@@ -2605,8 +3833,8 @@ export const wordPool: PoolWord[] = [
     "relation": "true_friend",
     "fun_fact": "Combining heart-mind and inner pattern; universally applied to academic psychology (shinrigaku / xinlixue) and everyday mental states.",
     "clues": [
-      "Sports coaches study athlete _____ to build confidence under pressure.",
-      "Sports coaches study athlete _____ to build confidence under pressure."
+      "Understanding group _____ helps managers resolve conflicts.",
+      "Understanding group _____ helps managers resolve conflicts."
     ],
     "radical": {
       "charIndex": 0,
@@ -2614,7 +3842,17 @@ export const wordPool: PoolWord[] = [
       "icon": "❤️",
       "name": "Heart / Mind",
       "position": "whole",
-      "breakdown": "心 contains 心 (Heart / Mind)"
+      "breakdown": "心 (heart / mind)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "心",
+          "icon": "❤️",
+          "name": "Heart / Mind",
+          "meaning": "heart / mind",
+          "position": "whole"
+        }
+      ]
     }
   },
   {
@@ -2626,8 +3864,8 @@ export const wordPool: PoolWord[] = [
     "relation": "true_friend",
     "fun_fact": "Originally referring to learning the Confucian classics in the Analects, it was modernized to translate the European concept of belles-lettres and literature.",
     "clues": [
-      "Novels, poetry, and classic plays form a nation’s rich _____.",
-      "Novels, poetry, and classic plays form a nation’s rich _____."
+      "Classic novels and poetry form the heart of national _____.",
+      "Classic novels and poetry form the heart of national _____."
     ],
     "radical": {
       "charIndex": 1,
@@ -2635,7 +3873,17 @@ export const wordPool: PoolWord[] = [
       "icon": "👶",
       "name": "Child",
       "position": "left",
-      "breakdown": "学 contains 子 (Child)"
+      "breakdown": "子 (child)",
+      "parts": [
+        {
+          "charIndex": 1,
+          "glyph": "子",
+          "icon": "👶",
+          "name": "Child",
+          "meaning": "child",
+          "position": "left"
+        }
+      ]
     }
   },
   {
@@ -2647,8 +3895,8 @@ export const wordPool: PoolWord[] = [
     "relation": "true_friend",
     "fun_fact": "Coined by Japanese translators preparing for the 1873 Vienna World's Fair to translate the German word Bildende Kunst, then embraced across China.",
     "clues": [
-      "The gallery exhibited oil paintings and sculptures of classical _____.",
-      "The gallery exhibited oil paintings and sculptures of classical _____."
+      "The museum wing houses sculptures and paintings of _____.",
+      "The museum wing houses sculptures and paintings of _____."
     ],
     "radical": {
       "charIndex": 0,
@@ -2668,8 +3916,8 @@ export const wordPool: PoolWord[] = [
     "relation": "true_friend",
     "fun_fact": "Used by Hokusai in 1814 for whimsical brush sketches, it was popularized in China by Feng Zikai in 1925, cementing the pan-Asian word for comics.",
     "clues": [
-      "Fans lined up at the bookstore for the latest volume of the hit _____.",
-      "Fans lined up at the bookstore for the latest volume of the hit _____."
+      "Readers eagerly awaited the next chapter of the serialized _____.",
+      "Readers eagerly awaited the next chapter of the serialized _____."
     ],
     "radical": {
       "charIndex": 0,
@@ -2689,16 +3937,42 @@ export const wordPool: PoolWord[] = [
     "relation": "true_friend",
     "fun_fact": "Classical kinship term preserved formally in official family registries and polite discourse across both civilizations.",
     "clues": [
-      "My father’s father—my _____—taught me how to play chess.",
-      "My father’s father—my _____—taught me how to play chess."
+      "We looked through old wartime medals belonging to my _____.",
+      "We looked through old wartime medals belonging to my _____."
     ],
     "radical": {
       "charIndex": 0,
-      "glyph": "示",
+      "glyph": "礻",
       "icon": "⛩️",
-      "name": "Sacred / Ritual",
+      "name": "Altar (示)",
       "position": "left",
-      "breakdown": "祖 contains 示 (Sacred / Ritual)"
+      "breakdown": "礻 (sacred / ritual) + 且 (ancestral tablet) + 父 (father / elder)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "礻",
+          "icon": "⛩️",
+          "name": "Altar (示)",
+          "meaning": "sacred / ritual",
+          "position": "left"
+        },
+        {
+          "charIndex": 0,
+          "glyph": "且",
+          "icon": "🪦",
+          "name": "Tablet",
+          "meaning": "ancestral tablet",
+          "position": "right"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "父",
+          "icon": "👨",
+          "name": "Father / Elder",
+          "meaning": "father / elder",
+          "position": "whole"
+        }
+      ]
     }
   },
   {
@@ -2710,16 +3984,42 @@ export const wordPool: PoolWord[] = [
     "relation": "true_friend",
     "fun_fact": "The formal complement to sofu/zufu, standard in legal documents and ancestry books throughout East Asia.",
     "clues": [
-      "My father’s mother—my _____—baked warm pies every holiday.",
-      "My father’s mother—my _____—baked warm pies every holiday."
+      "Holiday dinners always featured recipes handed down from my _____.",
+      "Holiday dinners always featured recipes handed down from my _____."
     ],
     "radical": {
       "charIndex": 0,
-      "glyph": "示",
+      "glyph": "礻",
       "icon": "⛩️",
-      "name": "Sacred / Ritual",
+      "name": "Altar (示)",
       "position": "left",
-      "breakdown": "祖 contains 示 (Sacred / Ritual)"
+      "breakdown": "礻 (sacred / ritual) + 且 (ancestral tablet) + 父 (father / elder)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "礻",
+          "icon": "⛩️",
+          "name": "Altar (示)",
+          "meaning": "sacred / ritual",
+          "position": "left"
+        },
+        {
+          "charIndex": 0,
+          "glyph": "且",
+          "icon": "🪦",
+          "name": "Tablet",
+          "meaning": "ancestral tablet",
+          "position": "right"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "父",
+          "icon": "👨",
+          "name": "Father / Elder",
+          "meaning": "father / elder",
+          "position": "top"
+        }
+      ]
     }
   },
   {
@@ -2731,16 +4031,42 @@ export const wordPool: PoolWord[] = [
     "relation": "true_friend",
     "fun_fact": "Combining elder brother (xiong) and younger brother (di); Japanese colloquially broadens it to all siblings regardless of gender.",
     "clues": [
-      "Growing up, the two _____ shared bunk beds in the same room.",
-      "Growing up, the two _____ shared bunk beds in the same room."
+      "Though they argued as kids, the two _____ are inseparable now.",
+      "Though they argued as kids, the two _____ are inseparable now."
     ],
     "radical": {
       "charIndex": 0,
-      "glyph": "儿",
-      "icon": "🧒",
-      "name": "Person / Legs",
-      "position": "whole",
-      "breakdown": "兄 contains 儿 (Person / Legs)"
+      "glyph": "口",
+      "icon": "👄",
+      "name": "Mouth",
+      "position": "top",
+      "breakdown": "口 (mouth / speaking) + 儿 (person / legs) + 弓 (bow / lineage)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "口",
+          "icon": "👄",
+          "name": "Mouth",
+          "meaning": "mouth / speaking",
+          "position": "top"
+        },
+        {
+          "charIndex": 0,
+          "glyph": "儿",
+          "icon": "🧒",
+          "name": "Person / Legs",
+          "meaning": "person / legs",
+          "position": "bottom"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "弓",
+          "icon": "🏹",
+          "name": "Bow / Lineage",
+          "meaning": "bow / lineage",
+          "position": "left"
+        }
+      ]
     }
   },
   {
@@ -2752,16 +4078,50 @@ export const wordPool: PoolWord[] = [
     "relation": "true_friend",
     "fun_fact": "Combining elder sister (jie) and younger sister (mei), used identically for biological sisters, sister cities, and affiliated institutions.",
     "clues": [
-      "The two _____ borrowed each other’s dresses all through high school.",
-      "The two _____ borrowed each other’s dresses all through high school."
+      "The two _____ still call each other every evening.",
+      "The two _____ still call each other every evening."
     ],
     "radical": {
       "charIndex": 0,
       "glyph": "女",
       "icon": "👩",
-      "name": "Woman / Family",
+      "name": "Woman",
       "position": "left",
-      "breakdown": "姉 contains 女 (Woman / Family)"
+      "breakdown": "女 (woman) + 市 (market / town) + 女 (woman) + 未 (not yet / young)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "女",
+          "icon": "👩",
+          "name": "Woman",
+          "meaning": "woman",
+          "position": "left"
+        },
+        {
+          "charIndex": 0,
+          "glyph": "市",
+          "icon": "🏪",
+          "name": "Market",
+          "meaning": "market / town",
+          "position": "right"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "女",
+          "icon": "👩",
+          "name": "Woman",
+          "meaning": "woman",
+          "position": "left"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "未",
+          "icon": "🌱",
+          "name": "Not Yet",
+          "meaning": "not yet / young",
+          "position": "right"
+        }
+      ]
     }
   },
   {
@@ -2773,8 +4133,8 @@ export const wordPool: PoolWord[] = [
     "relation": "true_friend",
     "fun_fact": "An ancient binomial pairing man/husband with woman/wife, recognized identically across thousand-year-old literary traditions.",
     "clues": [
-      "The newlywed _____ cut their wedding cake in front of guests.",
-      "The newlywed _____ cut their wedding cake in front of guests."
+      "The _____ celebrated their tenth anniversary with a quiet dinner.",
+      "The _____ celebrated their tenth anniversary with a quiet dinner."
     ],
     "radical": {
       "charIndex": 0,
@@ -2782,7 +4142,25 @@ export const wordPool: PoolWord[] = [
       "icon": "👩",
       "name": "Woman / Family",
       "position": "left",
-      "breakdown": "夫 contains 女 (Woman / Family)"
+      "breakdown": "女 (woman / family) + 女 (woman / family)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "女",
+          "icon": "👩",
+          "name": "Woman / Family",
+          "meaning": "woman / family",
+          "position": "left"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "女",
+          "icon": "👩",
+          "name": "Woman / Family",
+          "meaning": "woman / family",
+          "position": "left"
+        }
+      ]
     }
   },
   {
@@ -2794,8 +4172,8 @@ export const wordPool: PoolWord[] = [
     "relation": "true_friend",
     "fun_fact": "The primary Chinese word for friend, read as hoyu in formal literary Japanese to convey close mutual alliance.",
     "clues": [
-      "True _____ stand by each other through both good times and bad.",
-      "True _____ stand by each other through both good times and bad."
+      "Even after moving cities, true _____ stay close for life.",
+      "Even after moving cities, true _____ stay close for life."
     ],
     "radical": {
       "charIndex": 0,
@@ -2815,8 +4193,8 @@ export const wordPool: PoolWord[] = [
     "relation": "true_friend",
     "fun_fact": "Originally meaning peers holding identical bureaucratic rank in ancient imperial courts, it smoothly transitioned to modern corporate coworkers.",
     "clues": [
-      "She grabbed lunch with a _____ from the accounting department.",
-      "She grabbed lunch with a _____ from the accounting department."
+      "He asked a _____ to cover his afternoon shift.",
+      "He asked a _____ to cover his afternoon shift."
     ],
     "radical": {
       "charIndex": 0,
@@ -2836,8 +4214,8 @@ export const wordPool: PoolWord[] = [
     "relation": "true_friend",
     "fun_fact": "Every primary school student in both Japan and China writes sakubun / zuowen as their foundational creative writing exercises.",
     "clues": [
-      "Every student wrote a two-page _____ about their summer vacation.",
-      "Every student wrote a two-page _____ about their summer vacation."
+      "The teacher graded every student’s _____ over the weekend.",
+      "The teacher graded every student’s _____ over the weekend."
     ],
     "radical": {
       "charIndex": 0,
@@ -2845,7 +4223,17 @@ export const wordPool: PoolWord[] = [
       "icon": "🧍",
       "name": "Person",
       "position": "left",
-      "breakdown": "作 contains 亻 (Person)"
+      "breakdown": "亻 (person)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "亻",
+          "icon": "🧍",
+          "name": "Person",
+          "meaning": "person",
+          "position": "left"
+        }
+      ]
     }
   },
   {
@@ -2857,8 +4245,8 @@ export const wordPool: PoolWord[] = [
     "relation": "true_friend",
     "fun_fact": "Originally describing mutual intercourse and travel between regions, it became the standard administrative term for vehicular transit networks.",
     "clues": [
-      "Heavy morning _____ delayed commuters along the highway.",
-      "Heavy morning _____ delayed commuters along the highway."
+      "Subway lines help ease heavy downtown _____ during rush hour.",
+      "Subway lines help ease heavy downtown _____ during rush hour."
     ],
     "radical": {
       "charIndex": 1,
@@ -2866,7 +4254,17 @@ export const wordPool: PoolWord[] = [
       "icon": "🛤️",
       "name": "Path / Movement",
       "position": "left",
-      "breakdown": "通 contains 辶 (Path / Movement)"
+      "breakdown": "辶 (path / movement)",
+      "parts": [
+        {
+          "charIndex": 1,
+          "glyph": "辶",
+          "icon": "🛤️",
+          "name": "Path / Movement",
+          "meaning": "path / movement",
+          "position": "left"
+        }
+      ]
     }
   },
   {
@@ -2878,8 +4276,8 @@ export const wordPool: PoolWord[] = [
     "relation": "true_friend",
     "fun_fact": "Combining incident (shi) and unforeseen cause (gu), standard in journalism for unexpected road crashes and mechanical failures.",
     "clues": [
-      "Emergency crews cleared the highway after a two-car _____.",
-      "Emergency crews cleared the highway after a two-car _____."
+      "Tow trucks arrived quickly to clear the minor _____.",
+      "Tow trucks arrived quickly to clear the minor _____."
     ],
     "radical": {
       "charIndex": 0,
@@ -2899,8 +4297,8 @@ export const wordPool: PoolWord[] = [
     "relation": "true_friend",
     "fun_fact": "Used identically for commemorative anniversaries (kinenbi / jinianri) and physical souvenir stamps across both languages.",
     "clues": [
-      "They bought a small keychain as a _____ of their trip to Kyoto.",
-      "They bought a small keychain as a _____ of their trip to Kyoto."
+      "They bought a framed photo as a _____ of the ceremony.",
+      "They bought a framed photo as a _____ of the ceremony."
     ],
     "radical": {
       "charIndex": 0,
@@ -2908,7 +4306,25 @@ export const wordPool: PoolWord[] = [
       "icon": "💬",
       "name": "Speech",
       "position": "left",
-      "breakdown": "記 contains 言 (Speech)"
+      "breakdown": "言 (speech) + 忄/心 (heart / mind)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "言",
+          "icon": "💬",
+          "name": "Speech",
+          "meaning": "speech",
+          "position": "left"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "忄/心",
+          "icon": "❤️",
+          "name": "Heart / Mind",
+          "meaning": "heart / mind",
+          "position": "whole"
+        }
+      ]
     }
   },
   {
@@ -2920,8 +4336,8 @@ export const wordPool: PoolWord[] = [
     "relation": "true_friend",
     "fun_fact": "Direct opposite of seiko/chenggong (success), shared in identical form and philosophical meaning across both cultures.",
     "clues": [
-      "Even after an early _____, the inventor kept refining the prototype.",
-      "Even after an early _____, the inventor kept refining the prototype."
+      "Every inventor treats an early _____ as data for the next try.",
+      "Every inventor treats an early _____ as data for the next try."
     ],
     "radical": {
       "charIndex": 0,
@@ -2941,8 +4357,8 @@ export const wordPool: PoolWord[] = [
     "relation": "true_friend",
     "fun_fact": "Coined in East Asian educational philosophy to translate empirical observation, universally required on modern resumes in both nations.",
     "clues": [
-      "Years of hands-on _____ made her the most qualified candidate.",
-      "Years of hands-on _____ made her the most qualified candidate."
+      "Fieldwork gives graduates practical _____ that textbooks cannot.",
+      "Fieldwork gives graduates practical _____ that textbooks cannot."
     ],
     "radical": {
       "charIndex": 0,
@@ -2950,7 +4366,17 @@ export const wordPool: PoolWord[] = [
       "icon": "🧵",
       "name": "Thread / Tie",
       "position": "left",
-      "breakdown": "経 contains 糸 (Thread / Tie)"
+      "breakdown": "糸 (thread / tie)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "糸",
+          "icon": "🧵",
+          "name": "Thread / Tie",
+          "meaning": "thread / tie",
+          "position": "left"
+        }
+      ]
     }
   },
   {
@@ -2962,8 +4388,8 @@ export const wordPool: PoolWord[] = [
     "relation": "false_friend",
     "fun_fact": "In Chinese, gongfu famously became synonymous with martial arts discipline and dedicated time, whereas in Japanese, kufu shifted toward creative problem solving and inventive design.",
     "clues": [
-      "With a bit of clever _____, they fit all the luggage into the trunk.",
-      "Mastering traditional _____ requires years of disciplined training."
+      "With a little _____, they turned a small closet into a tidy desk.",
+      "Years of daily practice are needed to master _____."
     ],
     "radical": {
       "charIndex": 1,
@@ -2971,7 +4397,17 @@ export const wordPool: PoolWord[] = [
       "icon": "👩",
       "name": "Woman / Family",
       "position": "left",
-      "breakdown": "夫 contains 女 (Woman / Family)"
+      "breakdown": "女 (woman / family)",
+      "parts": [
+        {
+          "charIndex": 1,
+          "glyph": "女",
+          "icon": "👩",
+          "name": "Woman / Family",
+          "meaning": "woman / family",
+          "position": "left"
+        }
+      ]
     }
   },
   {
@@ -2983,8 +4419,8 @@ export const wordPool: PoolWord[] = [
     "relation": "false_friend",
     "fun_fact": "Originally designating the archer's bow-string hand or the domestic kitchen wing, Japanese katte came to express self-serving convenience, unlike Chinese victorious hand.",
     "clues": [
-      "Using someone’s laptop without asking is completely _____.",
-      "The veteran card shark played a brilliant _____ to win the pot."
+      "Changing the team’s schedule without asking was pretty _____.",
+      "The seasoned player made a clever _____ to clinch the round."
     ],
     "radical": {
       "charIndex": 0,
@@ -2992,7 +4428,25 @@ export const wordPool: PoolWord[] = [
       "icon": "💪",
       "name": "Power / Effort",
       "position": "left",
-      "breakdown": "勝 contains 力 (Power / Effort)"
+      "breakdown": "力 (power / effort) + 手 (hand)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "力",
+          "icon": "💪",
+          "name": "Power / Effort",
+          "meaning": "power / effort",
+          "position": "left"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "手",
+          "icon": "✋",
+          "name": "Hand",
+          "meaning": "hand",
+          "position": "whole"
+        }
+      ]
     }
   },
   {
@@ -3004,8 +4458,8 @@ export const wordPool: PoolWord[] = [
     "relation": "false_friend",
     "fun_fact": "A Buddhist doctrine of adapting teachings to listeners' capacities; modern Chinese made it the everyday word for convenience, while Japanese famously gave us uso mo hoben (a lie can be an expedient means).",
     "clues": [
-      "Sometimes a gentle white lie serves as a kind _____.",
-      "Living right next to the subway station is super _____."
+      "Saying the dish tasted great was a harmless white _____.",
+      "Having a grocery store downstairs is super _____."
     ],
     "radical": {
       "charIndex": 1,
@@ -3013,7 +4467,17 @@ export const wordPool: PoolWord[] = [
       "icon": "🧍",
       "name": "Person",
       "position": "left",
-      "breakdown": "便 contains 亻 (Person)"
+      "breakdown": "亻 (person)",
+      "parts": [
+        {
+          "charIndex": 1,
+          "glyph": "亻",
+          "icon": "🧍",
+          "name": "Person",
+          "meaning": "person",
+          "position": "left"
+        }
+      ]
     }
   },
   {
@@ -3025,8 +4489,8 @@ export const wordPool: PoolWord[] = [
     "relation": "false_friend",
     "fun_fact": "In classical Buddhist theology, woman represented the sin of clinging stubbornly to one's ego; in Japan, that obstinate pride transformed into the cardinal virtue of silent perseverance.",
     "clues": [
-      "Despite the freezing wind, hikers showed remarkable _____ without complaining.",
-      "The monk warned against letting _____ blind the mind."
+      "Waiting three hours in the rain tested everyone’s _____.",
+      "Clinging stubbornly to _____ only clouds judgment."
     ],
     "radical": {
       "charIndex": 0,
@@ -3046,8 +4510,8 @@ export const wordPool: PoolWord[] = [
     "relation": "false_friend",
     "fun_fact": "In classical Chinese literature, dazhe denoted an insightful philosopher who understood heaven's fate, but in Japan, it grounded into being physically spry or dexterous at a craft.",
     "clues": [
-      "At ninety years old, her grandfather is still active and _____.",
-      "Ancient scrolls praised the _____ for his serene wisdom."
+      "Despite his age, he remains remarkably spry and _____.",
+      "Ancient texts revered the _____ for seeing beyond worldly cares."
     ],
     "radical": {
       "charIndex": 0,
@@ -3055,7 +4519,17 @@ export const wordPool: PoolWord[] = [
       "icon": "🛤️",
       "name": "Path / Movement",
       "position": "left",
-      "breakdown": "達 contains 辶 (Path / Movement)"
+      "breakdown": "辶 (path / movement)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "辶",
+          "icon": "🛤️",
+          "name": "Path / Movement",
+          "meaning": "path / movement",
+          "position": "left"
+        }
+      ]
     }
   },
   {
@@ -3067,8 +4541,8 @@ export const wordPool: PoolWord[] = [
     "relation": "false_friend",
     "fun_fact": "Contrasted with kuroto (expert), shiroto literally means white person, representing an unpainted clean canvas in Japanese arts, while in Chinese suren means an unranked civilian or herbivore.",
     "clues": [
-      "Even a complete _____ can bake this bread on the first try.",
-      "The restaurant served a light meal tailored for a _____."
+      "Even a total _____ can follow this simple recipe.",
+      "A light, meatless dish was prepared for the _____."
     ],
     "radical": {
       "charIndex": 0,
@@ -3076,7 +4550,25 @@ export const wordPool: PoolWord[] = [
       "icon": "🧵",
       "name": "Thread / Tie",
       "position": "left",
-      "breakdown": "素 contains 糸 (Thread / Tie)"
+      "breakdown": "糸 (thread / tie) + 人 (person)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "糸",
+          "icon": "🧵",
+          "name": "Thread / Tie",
+          "meaning": "thread / tie",
+          "position": "left"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "人",
+          "icon": "🧍",
+          "name": "Person",
+          "meaning": "person",
+          "position": "whole"
+        }
+      ]
     }
   },
   {
@@ -3088,8 +4580,8 @@ export const wordPool: PoolWord[] = [
     "relation": "false_friend",
     "fun_fact": "Derived from xuan (profound dark mystery); Chinese applied it to Daoist spiritual hermits, while Japanese theater applied it to master guild professionals wearing seasoned black garments.",
     "clues": [
-      "Only a seasoned _____ could spot that tiny flaw in the woodwork.",
-      "Legends spoke of a _____ meditating inside a mountain cave."
+      "A trained _____ can spot a forgery at a single glance.",
+      "Stories told of a solitary _____ living high in the mountains."
     ],
     "radical": {
       "charIndex": 1,
@@ -3097,7 +4589,17 @@ export const wordPool: PoolWord[] = [
       "icon": "🧍",
       "name": "Person",
       "position": "whole",
-      "breakdown": "人 contains 人 (Person)"
+      "breakdown": "人 (person)",
+      "parts": [
+        {
+          "charIndex": 1,
+          "glyph": "人",
+          "icon": "🧍",
+          "name": "Person",
+          "meaning": "person",
+          "position": "whole"
+        }
+      ]
     }
   },
   {
@@ -3109,8 +4611,8 @@ export const wordPool: PoolWord[] = [
     "relation": "false_friend",
     "fun_fact": "Originally the gate of entry into Zen Buddhist enlightenment, in Japanese domestic architecture it became the indispensable sunken entryway for removing shoes.",
     "clues": [
-      "Guests unlaced their boots in the tiled _____ before stepping inside.",
-      "General’s troops defended the narrow mountain _____ against invasion."
+      "Guests lined their shoes neatly in the _____ upon entering.",
+      "Sentry guards the narrow mountain _____ day and night."
     ],
     "radical": {
       "charIndex": 1,
@@ -3118,7 +4620,17 @@ export const wordPool: PoolWord[] = [
       "icon": "🚪",
       "name": "Gate / Door",
       "position": "top",
-      "breakdown": "関 contains 門 (Gate / Door)"
+      "breakdown": "門 (gate / door)",
+      "parts": [
+        {
+          "charIndex": 1,
+          "glyph": "門",
+          "icon": "🚪",
+          "name": "Gate / Door",
+          "meaning": "gate / door",
+          "position": "top"
+        }
+      ]
     }
   },
   {
@@ -3130,8 +4642,8 @@ export const wordPool: PoolWord[] = [
     "relation": "false_friend",
     "fun_fact": "Combining part/section (he) and roof/house (ya); in ancient Japan it was a partitioned subordinate quarters, evolving into the standard word for any private room or sumo stable.",
     "clues": [
-      "She decorated her private _____ with posters and bookshelves.",
-      "Officials met inside the ministerial _____ to draft the policy."
+      "She hung framed prints on the wall of her _____.",
+      "Officials met inside the ministerial _____ to review the bill."
     ],
     "radical": {
       "charIndex": 0,
@@ -3151,8 +4663,8 @@ export const wordPool: PoolWord[] = [
     "relation": "false_friend",
     "fun_fact": "Originating from the imperial pedestal platform where court banquets were prepared, Japanese kept daidokoro for the cooking kitchen, while Chinese reads it as a generic platform place.",
     "clues": [
-      "The aroma of simmering curry drifted out from the _____.",
-      "Spectators climbed onto the raised wooden _____ to watch the parade."
+      "Pots clattered as dinner simmered inside the _____.",
+      "Crowds gathered around the raised stone _____ in the square."
     ],
     "radical": {
       "charIndex": 0,
@@ -3172,8 +4684,8 @@ export const wordPool: PoolWord[] = [
     "relation": "false_friend",
     "fun_fact": "An irregular phonetic ateji reading in Japanese evolving from ancient water clepsydras (toki-hakari), now meaning any physical watch, whereas modern Chinese uses zhongbiao.",
     "clues": [
-      "He glanced at the _____ on his wrist to see if he was late.",
-      "Scientists calibrated the precision _____ to measure milliseconds."
+      "He tapped the crystal of his _____ before boarding the train.",
+      "Engineers checked the precision _____ during the lab test."
     ],
     "radical": {
       "charIndex": 0,
@@ -3181,7 +4693,25 @@ export const wordPool: PoolWord[] = [
       "icon": "☀️",
       "name": "Sun / Time",
       "position": "left",
-      "breakdown": "時 contains 日 (Sun / Time)"
+      "breakdown": "日 (sun / time) + 言 (speech)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "日",
+          "icon": "☀️",
+          "name": "Sun / Time",
+          "meaning": "sun / time",
+          "position": "left"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "言",
+          "icon": "💬",
+          "name": "Speech",
+          "meaning": "speech",
+          "position": "left"
+        }
+      ]
     }
   },
   {
@@ -3193,8 +4723,8 @@ export const wordPool: PoolWord[] = [
     "relation": "false_friend",
     "fun_fact": "Formed by compounding fumikiri (stepping across a line), this compound is an everyday transit sight across Japan that looks completely nonsensical to Chinese commuters.",
     "clues": [
-      "Cars stopped behind the lowered gates at the railroad _____.",
-      "The martial artist demonstrated how to _____ and strike cleanly."
+      "Bells chimed and red lights flashed at the _____.",
+      "The instructor showed how to _____ cleanly in one motion."
     ],
     "radical": {
       "charIndex": 1,
@@ -3202,7 +4732,17 @@ export const wordPool: PoolWord[] = [
       "icon": "⚔️",
       "name": "Blade / Cut",
       "position": "left",
-      "breakdown": "切 contains 刀 (Blade / Cut)"
+      "breakdown": "刀 (blade / cut)",
+      "parts": [
+        {
+          "charIndex": 1,
+          "glyph": "刀",
+          "icon": "⚔️",
+          "name": "Blade / Cut",
+          "meaning": "blade / cut",
+          "position": "left"
+        }
+      ]
     }
   },
   {
@@ -3214,8 +4754,8 @@ export const wordPool: PoolWord[] = [
     "relation": "false_friend",
     "fun_fact": "Literally pouring words into text; in China it means written glosses and scholia, whereas Japanese merchants used it for itemized request orders.",
     "clues": [
-      "The waiter wrote down our food _____ on a small notepad.",
-      "Scholars read the ancient text alongside its detailed _____."
+      "The server repeated our _____ to make sure nothing was missed.",
+      "Footnotes at the bottom of the page provided helpful _____."
     ],
     "radical": {
       "charIndex": 0,
@@ -3223,7 +4763,17 @@ export const wordPool: PoolWord[] = [
       "icon": "💧",
       "name": "Water",
       "position": "left",
-      "breakdown": "注 contains 氵 (Water)"
+      "breakdown": "氵 (water)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "氵",
+          "icon": "💧",
+          "name": "Water",
+          "meaning": "water",
+          "position": "left"
+        }
+      ]
     }
   },
   {
@@ -3235,8 +4785,8 @@ export const wordPool: PoolWord[] = [
     "relation": "false_friend",
     "fun_fact": "Literally returning a matter; in Japanese it became the standard universal response when one's name is called, while Chinese uses huida or fankui.",
     "clues": [
-      "When the teacher called attendance, every student gave a clear _____.",
-      "The committee spent weeks _____ the complex complaint."
+      "She waited anxiously by the phone for a _____.",
+      "The board spent days _____ the urgent appeal."
     ],
     "radical": {
       "charIndex": 0,
@@ -3244,7 +4794,17 @@ export const wordPool: PoolWord[] = [
       "icon": "🛤️",
       "name": "Path / Movement",
       "position": "left",
-      "breakdown": "返 contains 辶 (Path / Movement)"
+      "breakdown": "辶 (path / movement)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "辶",
+          "icon": "🛤️",
+          "name": "Path / Movement",
+          "meaning": "path / movement",
+          "position": "left"
+        }
+      ]
     }
   },
   {
@@ -3256,8 +4816,8 @@ export const wordPool: PoolWord[] = [
     "relation": "false_friend",
     "fun_fact": "Evolving from martial arts duels where warriors tested each other's blades (shiahi), it became the primary Japanese word for sports matches, whereas Chinese uses bisai.",
     "clues": [
-      "Thousands of fans cheered during the championship soccer _____.",
-      "The tailor pinned the jacket sleeve for a quick _____."
+      "Rain delayed the start of the championship _____.",
+      "The tailor marked the hem during a quick _____."
     ],
     "radical": {
       "charIndex": 0,
@@ -3265,7 +4825,25 @@ export const wordPool: PoolWord[] = [
       "icon": "💬",
       "name": "Speech",
       "position": "left",
-      "breakdown": "試 contains 言 (Speech)"
+      "breakdown": "言 (speech) + 亻/人 (person)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "言",
+          "icon": "💬",
+          "name": "Speech",
+          "meaning": "speech",
+          "position": "left"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "亻/人",
+          "icon": "🧍",
+          "name": "Person",
+          "meaning": "person",
+          "position": "whole"
+        }
+      ]
     }
   },
   {
@@ -3277,8 +4855,8 @@ export const wordPool: PoolWord[] = [
     "relation": "false_friend",
     "fun_fact": "In Chinese, kanding meant auditing geographical boundaries or documents, while in Edo Japan, kanjo became synonymous with calculating debts and asking for the bill.",
     "clues": [
-      "After finishing dessert, we waved to the waiter to bring the _____.",
-      "Surveyors visited the valley to _____ and verify the land boundary."
+      "Before leaving the table, we asked the server for the _____.",
+      "Surveyors spent the afternoon trying to _____ the boundary lines."
     ],
     "radical": {
       "charIndex": 1,
@@ -3286,7 +4864,17 @@ export const wordPool: PoolWord[] = [
       "icon": "🏠",
       "name": "Roof / House",
       "position": "top",
-      "breakdown": "定 contains 宀 (Roof / House)"
+      "breakdown": "宀 (roof / house)",
+      "parts": [
+        {
+          "charIndex": 1,
+          "glyph": "宀",
+          "icon": "🏠",
+          "name": "Roof / House",
+          "meaning": "roof / house",
+          "position": "top"
+        }
+      ]
     }
   },
   {
@@ -3298,8 +4886,8 @@ export const wordPool: PoolWord[] = [
     "relation": "false_friend",
     "fun_fact": "Historically an official release or exemption granted by the Shogun or Emperor; Japanese everyday speech colloquialized it into gomen nasai (I'm sorry).",
     "clues": [
-      "He squeezed past the crowded train door while saying a polite _____.",
-      "The emperor issued an official _____ releasing the prisoner."
+      "He squeezed past in the narrow aisle with a quick _____.",
+      "An official decree granted _____ to the petitioners."
     ],
     "radical": {
       "charIndex": 1,
@@ -3307,7 +4895,17 @@ export const wordPool: PoolWord[] = [
       "icon": "🧒",
       "name": "Person / Legs",
       "position": "whole",
-      "breakdown": "免 contains 儿 (Person / Legs)"
+      "breakdown": "儿 (person / legs)",
+      "parts": [
+        {
+          "charIndex": 1,
+          "glyph": "儿",
+          "icon": "🧒",
+          "name": "Person / Legs",
+          "meaning": "person / legs",
+          "position": "whole"
+        }
+      ]
     }
   },
   {
@@ -3319,8 +4917,8 @@ export const wordPool: PoolWord[] = [
     "relation": "false_friend",
     "fun_fact": "Japanese etiquette demands referring to one's own gift with extreme humility as coarse goods (soshina), which would sound insultingly literal to a Chinese recipient.",
     "clues": [
-      "The shopkeeper handed out a wrapped towel as a humble _____.",
-      "Inspectors rejected the shipment of _____ from the factory."
+      "The shop handed out a small wrapped towel as a _____.",
+      "Quality control flagged the batch as _____ and pulled it from shelves."
     ],
     "radical": {
       "charIndex": 0,
@@ -3328,7 +4926,25 @@ export const wordPool: PoolWord[] = [
       "icon": "🌾",
       "name": "Grain / Rice",
       "position": "left",
-      "breakdown": "粗 contains 米 (Grain / Rice)"
+      "breakdown": "米 (grain / rice) + 口 (mouth)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "米",
+          "icon": "🌾",
+          "name": "Grain / Rice",
+          "meaning": "grain / rice",
+          "position": "left"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "口",
+          "icon": "👄",
+          "name": "Mouth",
+          "meaning": "mouth",
+          "position": "left"
+        }
+      ]
     }
   },
   {
@@ -3340,8 +4956,8 @@ export const wordPool: PoolWord[] = [
     "relation": "false_friend",
     "fun_fact": "Confucian texts taught jinshen as keeping internal ethical vigilance, but Japanese feudal law and modern schools converted it into punitive disciplinary grounding.",
     "clues": [
-      "After breaking the school rule, the student was placed under home _____.",
-      "A _____ driver always checks mirrors twice before changing lanes."
+      "After the incident, the club placed him under temporary _____.",
+      "A _____ approach kept the team out of unnecessary trouble."
     ],
     "radical": {
       "charIndex": 0,
@@ -3349,7 +4965,25 @@ export const wordPool: PoolWord[] = [
       "icon": "💬",
       "name": "Speech",
       "position": "left",
-      "breakdown": "謹 contains 言 (Speech)"
+      "breakdown": "言 (speech) + 忄 (heart / mind)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "言",
+          "icon": "💬",
+          "name": "Speech",
+          "meaning": "speech",
+          "position": "left"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "忄",
+          "icon": "❤️",
+          "name": "Heart / Mind",
+          "meaning": "heart / mind",
+          "position": "left"
+        }
+      ]
     }
   },
   {
@@ -3361,8 +4995,8 @@ export const wordPool: PoolWord[] = [
     "relation": "false_friend",
     "fun_fact": "Derived from placing healing hands upon a wound, Japanese expanded teate to both first aid and employee monetary allowances, unfamiliar in modern Chinese.",
     "clues": [
-      "The medic applied quick _____ to bandage the hiker’s scraped knee.",
-      "Employees receive a monthly commuting _____ on their paycheck."
+      "The trainer brought a kit to apply quick _____ on the sidelines.",
+      "Monthly paychecks include a separate housing _____."
     ],
     "radical": {
       "charIndex": 0,
@@ -3370,7 +5004,17 @@ export const wordPool: PoolWord[] = [
       "icon": "✋",
       "name": "Hand",
       "position": "whole",
-      "breakdown": "手 contains 手 (Hand)"
+      "breakdown": "手 (hand)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "手",
+          "icon": "✋",
+          "name": "Hand",
+          "meaning": "hand",
+          "position": "whole"
+        }
+      ]
     }
   },
   {
@@ -3382,16 +5026,34 @@ export const wordPool: PoolWord[] = [
     "relation": "false_friend",
     "fun_fact": "Originally the Buddhist foundation of consciousness; Japanese shifted iji into obstinate willpower and stubbornness, as seen in ijippari.",
     "clues": [
-      "Out of sheer _____, he refused to apologize even when proven wrong.",
-      "Meditation calms the restless _____ and brings inner stillness."
+      "Out of sheer _____, neither side agreed to compromise.",
+      "Quiet reflection helps settle a restless _____."
     ],
     "radical": {
       "charIndex": 0,
-      "glyph": "心",
+      "glyph": "忄/心",
       "icon": "❤️",
       "name": "Heart / Mind",
       "position": "whole",
-      "breakdown": "意 contains 心 (Heart / Mind)"
+      "breakdown": "忄/心 (heart / mind) + 土 (earth / ground)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "忄/心",
+          "icon": "❤️",
+          "name": "Heart / Mind",
+          "meaning": "heart / mind",
+          "position": "whole"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "土",
+          "icon": "🌍",
+          "name": "Earth / Ground",
+          "meaning": "earth / ground",
+          "position": "left"
+        }
+      ]
     }
   },
   {
@@ -3403,8 +5065,8 @@ export const wordPool: PoolWord[] = [
     "relation": "false_friend",
     "fun_fact": "In Chinese, fengsu is a strictly sociological academic term for local ethnic traditions, whereas in contemporary Japan, fuzoku commonly designates commercial adult entertainment businesses.",
     "clues": [
-      "Neon signs lined the nightlife district known for adult _____.",
-      "Anthropologists studied the ancient village’s unique _____."
+      "Bright neon signs lined the side streets known for _____.",
+      "Researchers documented the region’s traditional _____."
     ],
     "radical": {
       "charIndex": 0,
@@ -3412,7 +5074,17 @@ export const wordPool: PoolWord[] = [
       "icon": "🌬️",
       "name": "Wind",
       "position": "whole",
-      "breakdown": "風 contains 風 (Wind)"
+      "breakdown": "風 (wind)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "風",
+          "icon": "🌬️",
+          "name": "Wind",
+          "meaning": "wind",
+          "position": "whole"
+        }
+      ]
     }
   },
   {
@@ -3424,16 +5096,26 @@ export const wordPool: PoolWord[] = [
     "relation": "false_friend",
     "fun_fact": "Borrowed phonetically into Japan from a Southern Chinese dialect term for quick-boiling wine pots, kyusu became the standard side-handled Japanese green tea pot.",
     "clues": [
-      "She poured steaming green tea from a small side-handled _____.",
-      "Clean drinking water became an urgent _____ after the storm."
+      "She poured steaming amber liquid from a small side-handled _____.",
+      "Fresh blankets became an urgent _____ after the cold snap."
     ],
     "radical": {
       "charIndex": 0,
-      "glyph": "心",
+      "glyph": "忄/心",
       "icon": "❤️",
       "name": "Heart / Mind",
       "position": "whole",
-      "breakdown": "急 contains 心 (Heart / Mind)"
+      "breakdown": "忄/心 (heart / mind)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "忄/心",
+          "icon": "❤️",
+          "name": "Heart / Mind",
+          "meaning": "heart / mind",
+          "position": "whole"
+        }
+      ]
     }
   },
   {
@@ -3445,8 +5127,8 @@ export const wordPool: PoolWord[] = [
     "relation": "false_friend",
     "fun_fact": "In Japan, densha is the universal word for all electric passenger trains, whereas in China, dianche refers specifically to road-bound streetcars or electric trolleybuses.",
     "clues": [
-      "Commuters packed onto the morning _____ heading toward Tokyo Station.",
-      "Passengers boarded the electric street _____ running along the avenue."
+      "Commuters stood shoulder-to-shoulder on the morning _____.",
+      "Overhead wires powered the _____ gliding down the avenue."
     ],
     "radical": {
       "charIndex": 0,
@@ -3454,7 +5136,25 @@ export const wordPool: PoolWord[] = [
       "icon": "🌧️",
       "name": "Weather / Sky",
       "position": "top",
-      "breakdown": "電 contains 雨 (Weather / Sky)"
+      "breakdown": "雨 (weather / sky) + 車 (vehicle)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "雨",
+          "icon": "🌧️",
+          "name": "Weather / Sky",
+          "meaning": "weather / sky",
+          "position": "top"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "車",
+          "icon": "🚗",
+          "name": "Vehicle",
+          "meaning": "vehicle",
+          "position": "whole"
+        }
+      ]
     }
   },
   {
@@ -3466,8 +5166,8 @@ export const wordPool: PoolWord[] = [
     "relation": "false_friend",
     "fun_fact": "In Chinese medical practice, mayao numbs nerves for surgery, but in Japanese legal enforcement, mayaku designates strictly banned recreational narcotics.",
     "clues": [
-      "Customs officers seized a hidden shipment of illegal _____.",
-      "The surgeon administered a local _____ before stitching the wound."
+      "Border agents intercepted a concealed package of _____.",
+      "The dentist applied a local _____ before starting the procedure."
     ],
     "radical": {
       "charIndex": 1,
@@ -3475,7 +5175,17 @@ export const wordPool: PoolWord[] = [
       "icon": "🌿",
       "name": "Plant / Herb",
       "position": "top",
-      "breakdown": "薬 contains 艹 (Plant / Herb)"
+      "breakdown": "艹 (plant / herb)",
+      "parts": [
+        {
+          "charIndex": 1,
+          "glyph": "艹",
+          "icon": "🌿",
+          "name": "Plant / Herb",
+          "meaning": "plant / herb",
+          "position": "top"
+        }
+      ]
     }
   },
   {
@@ -3487,8 +5197,8 @@ export const wordPool: PoolWord[] = [
     "relation": "half_friend",
     "fun_fact": "In ancient Chinese it meant arranging and managing affairs, a meaning preserved in Taiwan/China, while Japanese specialized it almost entirely into culinary food preparation.",
     "clues": [
-      "She spent all afternoon preparing traditional Japanese _____ for guests.",
-      "While her parents were away, she stayed home to _____ household chores."
+      "Friends complimented the homemade _____ served at the gathering.",
+      "While her parents traveled, she stayed behind to _____ the household."
     ],
     "radical": {
       "charIndex": 0,
@@ -3496,7 +5206,17 @@ export const wordPool: PoolWord[] = [
       "icon": "🌾",
       "name": "Grain / Rice",
       "position": "left",
-      "breakdown": "料 contains 米 (Grain / Rice)"
+      "breakdown": "米 (grain / rice)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "米",
+          "icon": "🌾",
+          "name": "Grain / Rice",
+          "meaning": "grain / rice",
+          "position": "left"
+        }
+      ]
     }
   },
   {
@@ -3508,8 +5228,8 @@ export const wordPool: PoolWord[] = [
     "relation": "half_friend",
     "fun_fact": "Literally consuming tea; Chinese retains it as a literary verb for tea-drinking, while Japanese standardized kissaten into the vintage retro coffee shop institution.",
     "clues": [
-      "They met for iced coffee and toast at a retro neighborhood _____.",
-      "Scholars gathered in the garden pavilion for quiet _____."
+      "Velvet booths and jazz records filled the retro _____.",
+      "Old friends lingered on the porch for unhurried _____."
     ],
     "radical": {
       "charIndex": 0,
@@ -3517,7 +5237,25 @@ export const wordPool: PoolWord[] = [
       "icon": "👄",
       "name": "Mouth",
       "position": "left",
-      "breakdown": "喫 contains 口 (Mouth)"
+      "breakdown": "口 (mouth) + 口 (mouth)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "口",
+          "icon": "👄",
+          "name": "Mouth",
+          "meaning": "mouth",
+          "position": "left"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "口",
+          "icon": "👄",
+          "name": "Mouth",
+          "meaning": "mouth",
+          "position": "left"
+        }
+      ]
     }
   },
   {
@@ -3529,8 +5267,8 @@ export const wordPool: PoolWord[] = [
     "relation": "half_friend",
     "fun_fact": "The kanji smoke herb was coined to phonetically transcribe Portuguese tabaco into Japanese, while Chinese uses yancao primarily for the unprocessed botanical leaf.",
     "clues": [
-      "He stepped outside to the designated smoking area to light a _____.",
-      "Farmers harvested and dried the broad green leaves of _____."
+      "He stepped outside near the ashtray to light a _____.",
+      "Cured leaves of _____ hung drying inside the wooden barn."
     ],
     "radical": {
       "charIndex": 0,
@@ -3538,7 +5276,25 @@ export const wordPool: PoolWord[] = [
       "icon": "🔥",
       "name": "Fire",
       "position": "left",
-      "breakdown": "煙 contains 火 (Fire)"
+      "breakdown": "火 (fire) + 艹 (plant / herb)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "火",
+          "icon": "🔥",
+          "name": "Fire",
+          "meaning": "fire",
+          "position": "left"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "艹",
+          "icon": "🌿",
+          "name": "Plant / Herb",
+          "meaning": "plant / herb",
+          "position": "top"
+        }
+      ]
     }
   },
   {
@@ -3550,8 +5306,8 @@ export const wordPool: PoolWord[] = [
     "relation": "half_friend",
     "fun_fact": "In dynastic China, paiyou were imperial entertainers providing comical musical theater; Meiji Japan resurrected the term to dignifiedly translate modern dramatic stage actors.",
     "clues": [
-      "The lead _____ won an award for his dramatic performance on stage.",
-      "In ancient courts, a royal _____ entertained guests with music and wit."
+      "The lead _____ earned a standing ovation at curtain call.",
+      "Palace chronicles described a court _____ performing for guests."
     ],
     "radical": {
       "charIndex": 0,
@@ -3559,7 +5315,25 @@ export const wordPool: PoolWord[] = [
       "icon": "🧍",
       "name": "Person",
       "position": "left",
-      "breakdown": "俳 contains 亻 (Person)"
+      "breakdown": "亻 (person) + 亻 (person)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "亻",
+          "icon": "🧍",
+          "name": "Person",
+          "meaning": "person",
+          "position": "left"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "亻",
+          "icon": "🧍",
+          "name": "Person",
+          "meaning": "person",
+          "position": "left"
+        }
+      ]
     }
   },
   {
@@ -3571,8 +5345,8 @@ export const wordPool: PoolWord[] = [
     "relation": "half_friend",
     "fun_fact": "In Chinese, jiandu is an oversight official inspecting compliance, while Japanese athletes and movie crews look up to the kantoku as their creative director or manager.",
     "clues": [
-      "The film’s _____ yelled “Cut!” after the final emotional scene.",
-      "A government _____ inspected the factory for safety compliance."
+      "The _____ called for another take before sunset.",
+      "An external _____ reviewed the site’s safety logs."
     ],
     "radical": {
       "charIndex": 0,
@@ -3592,8 +5366,8 @@ export const wordPool: PoolWord[] = [
     "relation": "half_friend",
     "fun_fact": "In Chinese, shiyan predominantly refers to scientific experimentation (for which Japanese uses jikken), whereas Japanese uses shiken for high-stakes school tests.",
     "clues": [
-      "Students sharpened their pencils before the final math _____.",
-      "Chemists ran a controlled laboratory _____ to test the reaction."
+      "Students double-checked their answers before turning in the _____.",
+      "The lab scheduled a second _____ to confirm the data."
     ],
     "radical": {
       "charIndex": 0,
@@ -3601,7 +5375,17 @@ export const wordPool: PoolWord[] = [
       "icon": "💬",
       "name": "Speech",
       "position": "left",
-      "breakdown": "試 contains 言 (Speech)"
+      "breakdown": "言 (speech)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "言",
+          "icon": "💬",
+          "name": "Speech",
+          "meaning": "speech",
+          "position": "left"
+        }
+      ]
     }
   },
   {
@@ -3613,8 +5397,8 @@ export const wordPool: PoolWord[] = [
     "relation": "half_friend",
     "fun_fact": "Asking a shitsumon in a Japanese classroom is routine and polite, but in Chinese, zhiwen implies confronting an accused person with accusatory questioning.",
     "clues": [
-      "Raise your hand if you have a _____ about today’s homework.",
-      "Detectives subjected the suspect to hours of intense _____."
+      "Several hands went up when the speaker invited a _____.",
+      "The panel subjected the witness to pointed _____."
     ],
     "radical": {
       "charIndex": 0,
@@ -3622,7 +5406,25 @@ export const wordPool: PoolWord[] = [
       "icon": "💰",
       "name": "Value / Wealth",
       "position": "left",
-      "breakdown": "質 contains 貝 (Value / Wealth)"
+      "breakdown": "貝 (value / wealth) + 口 (mouth)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "貝",
+          "icon": "💰",
+          "name": "Value / Wealth",
+          "meaning": "value / wealth",
+          "position": "left"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "口",
+          "icon": "👄",
+          "name": "Mouth",
+          "meaning": "mouth",
+          "position": "left"
+        }
+      ]
     }
   },
   {
@@ -3634,8 +5436,8 @@ export const wordPool: PoolWord[] = [
     "relation": "half_friend",
     "fun_fact": "While Chinese xiangtan means two people simply talking amicably, Japanese sodan is an institutional cultural pillar of Japanese corporate consensus building (Ho-Ren-So).",
     "clues": [
-      "Before changing careers, she had a long _____ with her mentor.",
-      "Old friends sat by the fireplace _____ late into the night."
+      "She arranged a brief _____ with her advisor before registering.",
+      "They sat on the bench _____ quietly until dusk."
     ],
     "radical": {
       "charIndex": 0,
@@ -3643,7 +5445,25 @@ export const wordPool: PoolWord[] = [
       "icon": "👁️",
       "name": "Eye / Sight",
       "position": "left",
-      "breakdown": "相 contains 目 (Eye / Sight)"
+      "breakdown": "目 (eye / sight) + 言 (speech)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "目",
+          "icon": "👁️",
+          "name": "Eye / Sight",
+          "meaning": "eye / sight",
+          "position": "left"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "言",
+          "icon": "💬",
+          "name": "Speech",
+          "meaning": "speech",
+          "position": "left"
+        }
+      ]
     }
   },
   {
@@ -3655,8 +5475,8 @@ export const wordPool: PoolWord[] = [
     "relation": "half_friend",
     "fun_fact": "In Japanese, jisho is the primary everyday word for any pocket or desk language dictionary, whereas Chinese more commonly uses cidian or zidian.",
     "clues": [
-      "Whenever he encounters an unfamiliar kanji, he looks it up in a _____.",
-      "The library’s reference section houses multi-volume _____."
+      "He kept a worn pocket _____ beside his notebook while reading.",
+      "The reference desk housed multi-volume _____ behind glass."
     ],
     "radical": {
       "charIndex": 0,
@@ -3676,8 +5496,8 @@ export const wordPool: PoolWord[] = [
     "relation": "half_friend",
     "fun_fact": "A picturesque Meiji Japanese coinage describing a pen whose continuous ink supply makes it write for ten thousand years, subsequently recognized in China.",
     "clues": [
-      "She signed the official letter with a gold-nibbed _____.",
-      "Calligraphers admired the finely crafted _____ on the desk."
+      "Ink flowed smoothly across the page from her gold-nibbed _____.",
+      "Collectors admired the vintage _____ displayed in the case."
     ],
     "radical": {
       "charIndex": 2,
@@ -3685,7 +5505,17 @@ export const wordPool: PoolWord[] = [
       "icon": "🎋",
       "name": "Bamboo",
       "position": "top",
-      "breakdown": "筆 contains 竹 (Bamboo)"
+      "breakdown": "竹 (bamboo)",
+      "parts": [
+        {
+          "charIndex": 2,
+          "glyph": "竹",
+          "icon": "🎋",
+          "name": "Bamboo",
+          "meaning": "bamboo",
+          "position": "top"
+        }
+      ]
     }
   },
   {
@@ -3697,8 +5527,8 @@ export const wordPool: PoolWord[] = [
     "relation": "half_friend",
     "fun_fact": "In ancient China and Japan, eki/yi were horse stations for government dispatches; modern Japan preserved eki for train stops, while Chinese transitioned to chezhan.",
     "clues": [
-      "Thousands of commuters rush through Shinjuku _____ every morning.",
-      "Imperial messengers changed horses at each highway _____."
+      "Passengers hurried down the escalator to reach the _____.",
+      "Couriers swapped fresh horses at every post _____."
     ],
     "radical": {
       "charIndex": 0,
@@ -3718,8 +5548,8 @@ export const wordPool: PoolWord[] = [
     "relation": "half_friend",
     "fun_fact": "Both mean without incident; Japanese frequently uses buji as a relieved sigh that someone arrived safely without harm, while Chinese often means having nothing to do.",
     "clues": [
-      "We were relieved to hear everyone landed _____ after the turbulent flight.",
-      "With no chores left on Sunday afternoon, he felt completely _____."
+      "Everyone breathed a sigh of relief once the crew returned _____.",
+      "With all errands finished early, his afternoon was _____."
     ],
     "radical": {
       "charIndex": 0,
@@ -3727,7 +5557,17 @@ export const wordPool: PoolWord[] = [
       "icon": "🔥",
       "name": "Fire",
       "position": "whole",
-      "breakdown": "無 contains 灬 (Fire)"
+      "breakdown": "灬 (fire)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "灬",
+          "icon": "🔥",
+          "name": "Fire",
+          "meaning": "fire",
+          "position": "whole"
+        }
+      ]
     }
   },
   {
@@ -3739,8 +5579,8 @@ export const wordPool: PoolWord[] = [
     "relation": "half_friend",
     "fun_fact": "Both express the spatial directions left and right, but Chinese uses zuoyou as a ubiquitous numerical approximation adverb (about/around), while Japanese uses sayu suru as to dominate or sway.",
     "clues": [
-      "Weather conditions heavily _____ whether outdoor concerts proceed.",
-      "The package weighs two kilograms, give or take a little _____."
+      "Small shifts in humidity can heavily _____ the final result.",
+      "The box weighs five kilograms, give or take a little _____."
     ],
     "radical": {
       "charIndex": 0,
@@ -3760,8 +5600,8 @@ export const wordPool: PoolWord[] = [
     "relation": "half_friend",
     "fun_fact": "Literally certain death; Chinese retains the fatal literal consequence, whereas Japanese idiomatically shifted it to trying with all one's might as if facing death.",
     "clues": [
-      "The goalkeeper made a _____ dive to block the last-second penalty kick.",
-      "Trapped without supplies, the garrison faced _____."
+      "She made a _____ sprint to catch the last ferry of the night.",
+      "Cut off from reinforcements, the unit faced _____."
     ],
     "radical": {
       "charIndex": 0,
@@ -3781,16 +5621,26 @@ export const wordPool: PoolWord[] = [
     "relation": "half_friend",
     "fun_fact": "In Chinese, niantou describes a spontaneous notion or whim, whereas Japanese nento ni oku means solemnly keeping a strategic concept firmly fixed in mind.",
     "clues": [
-      "Keep your long-term goals firmly in _____ when making decisions.",
-      "A sudden _____ popped into her head while walking home."
+      "Keep that warning in _____ before signing anything.",
+      "A sudden _____ crossed her mind while waiting at the light."
     ],
     "radical": {
       "charIndex": 0,
-      "glyph": "心",
+      "glyph": "忄/心",
       "icon": "❤️",
       "name": "Heart / Mind",
       "position": "whole",
-      "breakdown": "念 contains 心 (Heart / Mind)"
+      "breakdown": "忄/心 (heart / mind)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "忄/心",
+          "icon": "❤️",
+          "name": "Heart / Mind",
+          "meaning": "heart / mind",
+          "position": "whole"
+        }
+      ]
     }
   },
   {
@@ -3802,8 +5652,8 @@ export const wordPool: PoolWord[] = [
     "relation": "true_friend",
     "fun_fact": "Literally lead brush; adopted during the early modern era across East Asia based on the misconception that graphite was a form of lead.",
     "clues": [
-      "Sketch artists prefer a soft graphite _____ for shading drawings.",
-      "Sketch artists prefer a soft graphite _____ for shading drawings."
+      "A sharp point on a soft _____ makes shading effortless.",
+      "A sharp point on a soft _____ makes shading effortless."
     ],
     "radical": {
       "charIndex": 0,
@@ -3811,7 +5661,25 @@ export const wordPool: PoolWord[] = [
       "icon": "🪙",
       "name": "Metal",
       "position": "left",
-      "breakdown": "鉛 contains 钅 (Metal)"
+      "breakdown": "钅 (metal) + 竹 (bamboo)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "钅",
+          "icon": "🪙",
+          "name": "Metal",
+          "meaning": "metal",
+          "position": "left"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "竹",
+          "icon": "🎋",
+          "name": "Bamboo",
+          "meaning": "bamboo",
+          "position": "top"
+        }
+      ]
     }
   },
   {
@@ -3823,8 +5691,8 @@ export const wordPool: PoolWord[] = [
     "relation": "true_friend",
     "fun_fact": "Originally meaning miscellaneous anecdotal records in imperial dynastic libraries, it was adapted in the 19th century to denote periodical print magazines.",
     "clues": [
-      "She picked up a glossy fashion _____ at the airport newsstand.",
-      "She picked up a glossy fashion _____ at the airport newsstand."
+      "She flipped through a glossy _____ while waiting in the lobby.",
+      "She flipped through a glossy _____ while waiting in the lobby."
     ],
     "radical": {
       "charIndex": 0,
@@ -3844,8 +5712,8 @@ export const wordPool: PoolWord[] = [
     "relation": "true_friend",
     "fun_fact": "Found in the ancient Zhuangzi meaning petty trivial talk; revived in modern East Asia to translate the substantial Western literary genre of the novel.",
     "clues": [
-      "He stayed up all night reading the final chapters of a mystery _____.",
-      "He stayed up all night reading the final chapters of a mystery _____."
+      "He stayed up past midnight to finish the final chapter of the _____.",
+      "He stayed up past midnight to finish the final chapter of the _____."
     ],
     "radical": {
       "charIndex": 1,
@@ -3853,7 +5721,17 @@ export const wordPool: PoolWord[] = [
       "icon": "💬",
       "name": "Speech",
       "position": "left",
-      "breakdown": "説 contains 言 (Speech)"
+      "breakdown": "言 (speech)",
+      "parts": [
+        {
+          "charIndex": 1,
+          "glyph": "言",
+          "icon": "💬",
+          "name": "Speech",
+          "meaning": "speech",
+          "position": "left"
+        }
+      ]
     }
   },
   {
@@ -3865,8 +5743,8 @@ export const wordPool: PoolWord[] = [
     "relation": "true_friend",
     "fun_fact": "An esteemed shared literary title dating back over two millennia, applied with equal reverence to classical bards like Li Bai and modern poets.",
     "clues": [
-      "The _____ recited verses about autumn leaves and moonlight.",
-      "The _____ recited verses about autumn leaves and moonlight."
+      "The _____ scribbled lines of verse onto the back of a napkin.",
+      "The _____ scribbled lines of verse onto the back of a napkin."
     ],
     "radical": {
       "charIndex": 0,
@@ -3874,7 +5752,25 @@ export const wordPool: PoolWord[] = [
       "icon": "💬",
       "name": "Speech",
       "position": "left",
-      "breakdown": "詩 contains 言 (Speech)"
+      "breakdown": "言 (speech) + 人 (person)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "言",
+          "icon": "💬",
+          "name": "Speech",
+          "meaning": "speech",
+          "position": "left"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "人",
+          "icon": "🧍",
+          "name": "Person",
+          "meaning": "person",
+          "position": "whole"
+        }
+      ]
     }
   },
   {
@@ -3886,8 +5782,8 @@ export const wordPool: PoolWord[] = [
     "relation": "true_friend",
     "fun_fact": "Combining painting (hua/ga) with expert master (jia/ka), shared identically across both civilizations to celebrate fine artists.",
     "clues": [
-      "The _____ mixed oil colors on a wooden palette in his studio.",
-      "The _____ mixed oil colors on a wooden palette in his studio."
+      "Turpentine and linseed oil scented the _____’s studio.",
+      "Turpentine and linseed oil scented the _____’s studio."
     ],
     "radical": {
       "charIndex": 1,
@@ -3895,7 +5791,17 @@ export const wordPool: PoolWord[] = [
       "icon": "🏠",
       "name": "Roof / House",
       "position": "top",
-      "breakdown": "家 contains 宀 (Roof / House)"
+      "breakdown": "宀 (roof / house)",
+      "parts": [
+        {
+          "charIndex": 1,
+          "glyph": "宀",
+          "icon": "🏠",
+          "name": "Roof / House",
+          "meaning": "roof / house",
+          "position": "top"
+        }
+      ]
     }
   },
   {
@@ -3907,8 +5813,8 @@ export const wordPool: PoolWord[] = [
     "relation": "true_friend",
     "fun_fact": "Utilizing the professional agent suffix hand (shu/te), this term serves as the standard word for modern vocalists and pop stars across East Asia.",
     "clues": [
-      "The pop _____ sang an encore to a cheering stadium crowd.",
-      "The pop _____ sang an encore to a cheering stadium crowd."
+      "The _____ adjusted the microphone stand before the encore.",
+      "The _____ adjusted the microphone stand before the encore."
     ],
     "radical": {
       "charIndex": 1,
@@ -3916,7 +5822,17 @@ export const wordPool: PoolWord[] = [
       "icon": "✋",
       "name": "Hand",
       "position": "whole",
-      "breakdown": "手 contains 手 (Hand)"
+      "breakdown": "手 (hand)",
+      "parts": [
+        {
+          "charIndex": 1,
+          "glyph": "手",
+          "icon": "✋",
+          "name": "Hand",
+          "meaning": "hand",
+          "position": "whole"
+        }
+      ]
     }
   },
   {
@@ -3928,8 +5844,8 @@ export const wordPool: PoolWord[] = [
     "relation": "true_friend",
     "fun_fact": "Literally selected hand; designated across both languages for team members selected to represent a school, club, or Olympic nation.",
     "clues": [
-      "Olympic _____ marched into the stadium behind their national flags.",
-      "Olympic _____ marched into the stadium behind their national flags."
+      "Every _____ stretched along the sideline before the whistle blew.",
+      "Every _____ stretched along the sideline before the whistle blew."
     ],
     "radical": {
       "charIndex": 0,
@@ -3937,7 +5853,25 @@ export const wordPool: PoolWord[] = [
       "icon": "🛤️",
       "name": "Path / Movement",
       "position": "left",
-      "breakdown": "選 contains 辶 (Path / Movement)"
+      "breakdown": "辶 (path / movement) + 手 (hand)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "辶",
+          "icon": "🛤️",
+          "name": "Path / Movement",
+          "meaning": "path / movement",
+          "position": "left"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "手",
+          "icon": "✋",
+          "name": "Hand",
+          "meaning": "hand",
+          "position": "whole"
+        }
+      ]
     }
   },
   {
@@ -3949,8 +5883,8 @@ export const wordPool: PoolWord[] = [
     "relation": "true_friend",
     "fun_fact": "Combining drilling silk (lian) with repetitive practicing (xi), shared without difference in sports, musical arts, and academic exercises.",
     "clues": [
-      "Daily piano _____ helped her master the difficult concerto.",
-      "Daily piano _____ helped her master the difficult concerto."
+      "An hour of daily _____ smoothed out the trickiest passages.",
+      "An hour of daily _____ smoothed out the trickiest passages."
     ],
     "radical": {
       "charIndex": 0,
@@ -3958,7 +5892,17 @@ export const wordPool: PoolWord[] = [
       "icon": "🧵",
       "name": "Thread / Tie",
       "position": "left",
-      "breakdown": "練 contains 糸 (Thread / Tie)"
+      "breakdown": "糸 (thread / tie)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "糸",
+          "icon": "🧵",
+          "name": "Thread / Tie",
+          "meaning": "thread / tie",
+          "position": "left"
+        }
+      ]
     }
   },
   {
@@ -3970,8 +5914,8 @@ export const wordPool: PoolWord[] = [
     "relation": "true_friend",
     "fun_fact": "The pedagogical pairing of pre-studying before a lecture, practiced with rigorous discipline in schools throughout both countries.",
     "clues": [
-      "Reading the chapter tonight as _____ makes tomorrow’s lecture easier.",
-      "Reading the chapter tonight as _____ makes tomorrow’s lecture easier."
+      "Skimming the next unit tonight as _____ makes tomorrow easier.",
+      "Skimming the next unit tonight as _____ makes tomorrow easier."
     ],
     "radical": {
       "charIndex": 0,
@@ -3991,8 +5935,8 @@ export const wordPool: PoolWord[] = [
     "relation": "true_friend",
     "fun_fact": "The complementary counterpart to yoshu/yuxi, encouraging students across East Asia to review classroom notes to consolidate memory.",
     "clues": [
-      "Doing ten minutes of _____ after class locks vocabulary into memory.",
-      "Doing ten minutes of _____ after class locks vocabulary into memory."
+      "Setting aside twenty minutes for _____ keeps formulas fresh.",
+      "Setting aside twenty minutes for _____ keeps formulas fresh."
     ],
     "radical": {
       "charIndex": 0,
@@ -4012,8 +5956,8 @@ export const wordPool: PoolWord[] = [
     "relation": "true_friend",
     "fun_fact": "Combining connecting and twine; ubiquitous in East Asian business culture for keeping colleagues continuously informed of developments.",
     "clues": [
-      "Please stay in _____ and message us once your flight lands.",
-      "Please stay in _____ and message us once your flight lands."
+      "Drop us a quick note to stay in _____ while you’re away.",
+      "Drop us a quick note to stay in _____ while you’re away."
     ],
     "radical": {
       "charIndex": 0,
@@ -4033,16 +5977,26 @@ export const wordPool: PoolWord[] = [
     "relation": "true_friend",
     "fun_fact": "Used identically for groups of people gathering at a rendezvous point as well as mathematical set theory in classrooms.",
     "clues": [
-      "All tour participants will _____ in front of the hotel lobby at eight.",
-      "All tour participants will _____ in front of the hotel lobby at eight."
+      "Everyone agreed to _____ by the fountain ten minutes early.",
+      "Everyone agreed to _____ by the fountain ten minutes early."
     ],
     "radical": {
       "charIndex": 1,
-      "glyph": "人",
+      "glyph": "亻/人",
       "icon": "🧍",
       "name": "Person",
       "position": "whole",
-      "breakdown": "合 contains 人 (Person)"
+      "breakdown": "亻/人 (person)",
+      "parts": [
+        {
+          "charIndex": 1,
+          "glyph": "亻/人",
+          "icon": "🧍",
+          "name": "Person",
+          "meaning": "person",
+          "position": "whole"
+        }
+      ]
     }
   },
   {
@@ -4054,8 +6008,8 @@ export const wordPool: PoolWord[] = [
     "relation": "true_friend",
     "fun_fact": "Used universally for adjourning a crowd after an event, ending a military formation, or formally dissolving a legislative parliament.",
     "clues": [
-      "Once the coach blew the final whistle, the team was free to _____.",
-      "Once the coach blew the final whistle, the team was free to _____."
+      "Once the announcement ended, the crowd began to _____.",
+      "Once the announcement ended, the crowd began to _____."
     ],
     "radical": {
       "charIndex": 0,
@@ -4075,8 +6029,8 @@ export const wordPool: PoolWord[] = [
     "relation": "true_friend",
     "fun_fact": "Combining beforehand (yo/yu) and covenant agreement (yaku/yue), essential for reserving hotel rooms and restaurant tables in both nations.",
     "clues": [
-      "We made a dinner _____ for four people at seven o’clock.",
-      "We made a dinner _____ for four people at seven o’clock."
+      "Tables fill up on weekends unless you call ahead for a _____.",
+      "Tables fill up on weekends unless you call ahead for a _____."
     ],
     "radical": {
       "charIndex": 1,
@@ -4084,7 +6038,17 @@ export const wordPool: PoolWord[] = [
       "icon": "🧵",
       "name": "Thread / Tie",
       "position": "left",
-      "breakdown": "約 contains 糸 (Thread / Tie)"
+      "breakdown": "糸 (thread / tie)",
+      "parts": [
+        {
+          "charIndex": 1,
+          "glyph": "糸",
+          "icon": "🧵",
+          "name": "Thread / Tie",
+          "meaning": "thread / tie",
+          "position": "left"
+        }
+      ]
     }
   },
   {
@@ -4096,8 +6060,8 @@ export const wordPool: PoolWord[] = [
     "relation": "true_friend",
     "fun_fact": "Literally food matter; used politely across both languages to elevate the act of eating into formal dining.",
     "clues": [
-      "The family gathered around the table to enjoy a warm _____.",
-      "The family gathered around the table to enjoy a warm _____."
+      "They paused their errands to sit down for a proper _____.",
+      "They paused their errands to sit down for a proper _____."
     ],
     "radical": {
       "charIndex": 0,
@@ -4105,7 +6069,17 @@ export const wordPool: PoolWord[] = [
       "icon": "🍜",
       "name": "Food",
       "position": "whole",
-      "breakdown": "食 contains 食 (Food)"
+      "breakdown": "食 (food)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "食",
+          "icon": "🍜",
+          "name": "Food",
+          "meaning": "food",
+          "position": "whole"
+        }
+      ]
     }
   },
   {
@@ -4117,8 +6091,8 @@ export const wordPool: PoolWord[] = [
     "relation": "true_friend",
     "fun_fact": "Literally dry the cup; while Japanese kanpai is a general friendly cheers without requiring emptying the glass, Chinese ganbei literally challenges you to drain the entire cup.",
     "clues": [
-      "Everyone raised their glasses and shouted “_____!” to celebrate.",
-      "Everyone raised their glasses and shouted “_____!” to celebrate."
+      "Glasses clinked around the table as everyone called out “_____!”",
+      "Glasses clinked around the table as everyone called out “_____!”"
     ],
     "radical": {
       "charIndex": 0,
@@ -4138,8 +6112,8 @@ export const wordPool: PoolWord[] = [
     "relation": "true_friend",
     "fun_fact": "Literally sand sugar, reflecting the granular crystallization process that revolutionized sweet confectionery across early modern East Asia.",
     "clues": [
-      "She stirred a spoonful of white _____ into her hot tea.",
-      "She stirred a spoonful of white _____ into her hot tea."
+      "A pinch of _____ balanced the tartness of the sauce.",
+      "A pinch of _____ balanced the tartness of the sauce."
     ],
     "radical": {
       "charIndex": 0,
@@ -4159,8 +6133,8 @@ export const wordPool: PoolWord[] = [
     "relation": "true_friend",
     "fun_fact": "Literally ferment oil; the quintessential culinary liquid seasoning of East Asia, shared identically in character composition and kitchen pride.",
     "clues": [
-      "Dip the sushi lightly into the small dish of salty _____.",
-      "Dip the sushi lightly into the small dish of salty _____."
+      "A splash of _____ darkened the broth and added savory depth.",
+      "A splash of _____ darkened the broth and added savory depth."
     ],
     "radical": {
       "charIndex": 1,
@@ -4168,7 +6142,17 @@ export const wordPool: PoolWord[] = [
       "icon": "💧",
       "name": "Water",
       "position": "left",
-      "breakdown": "油 contains 氵 (Water)"
+      "breakdown": "氵 (water)",
+      "parts": [
+        {
+          "charIndex": 1,
+          "glyph": "氵",
+          "icon": "💧",
+          "name": "Water",
+          "meaning": "water",
+          "position": "left"
+        }
+      ]
     }
   },
   {
@@ -4180,8 +6164,8 @@ export const wordPool: PoolWord[] = [
     "relation": "true_friend",
     "fun_fact": "Literally diagram of the earth; standard cartographic term uniting Chinese and Japanese navigation for centuries.",
     "clues": [
-      "Hikers unfolded a paper _____ to find the trail back to camp.",
-      "Hikers unfolded a paper _____ to find the trail back to camp."
+      "They spread the creased _____ across the hood of the car.",
+      "They spread the creased _____ across the hood of the car."
     ],
     "radical": {
       "charIndex": 0,
@@ -4189,7 +6173,17 @@ export const wordPool: PoolWord[] = [
       "icon": "🌍",
       "name": "Earth / Ground",
       "position": "left",
-      "breakdown": "地 contains 土 (Earth / Ground)"
+      "breakdown": "土 (earth / ground)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "土",
+          "icon": "🌍",
+          "name": "Earth / Ground",
+          "meaning": "earth / ground",
+          "position": "left"
+        }
+      ]
     }
   },
   {
@@ -4201,8 +6195,8 @@ export const wordPool: PoolWord[] = [
     "relation": "true_friend",
     "fun_fact": "Literally air harbor, poeticizing aviation runways as maritime ports for aircraft, shared harmoniously across both modern languages.",
     "clues": [
-      "Passengers cleared security at the _____ two hours before boarding.",
-      "Passengers cleared security at the _____ two hours before boarding."
+      "Shuttles run every ten minutes between downtown and the _____.",
+      "Shuttles run every ten minutes between downtown and the _____."
     ],
     "radical": {
       "charIndex": 1,
@@ -4210,7 +6204,17 @@ export const wordPool: PoolWord[] = [
       "icon": "💧",
       "name": "Water",
       "position": "left",
-      "breakdown": "港 contains 氵 (Water)"
+      "breakdown": "氵 (water)",
+      "parts": [
+        {
+          "charIndex": 1,
+          "glyph": "氵",
+          "icon": "💧",
+          "name": "Water",
+          "meaning": "water",
+          "position": "left"
+        }
+      ]
     }
   },
   {
@@ -4222,8 +6226,8 @@ export const wordPool: PoolWord[] = [
     "relation": "false_friend",
     "fun_fact": "Formed in Japanese as water wear, it serves as the everyday word for swimwear, whereas in Chinese it reads as a verb-particle combination for contact with water.",
     "clues": [
-      "Pack your _____ and towel before heading to the beach.",
-      "Drops of _____ clung to the glass windowpane after the shower."
+      "Hang the damp _____ on the balcony rail to dry in the sun.",
+      "Beads of moisture lingered where _____ the cold glass."
     ],
     "radical": {
       "charIndex": 0,
@@ -4231,7 +6235,25 @@ export const wordPool: PoolWord[] = [
       "icon": "💧",
       "name": "Water",
       "position": "whole",
-      "breakdown": "水 contains 水 (Water)"
+      "breakdown": "水 (water) + 目 (eye / sight)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "水",
+          "icon": "💧",
+          "name": "Water",
+          "meaning": "water",
+          "position": "whole"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "目",
+          "icon": "👁️",
+          "name": "Eye / Sight",
+          "meaning": "eye / sight",
+          "position": "left"
+        }
+      ]
     }
   },
   {
@@ -4243,16 +6265,34 @@ export const wordPool: PoolWord[] = [
     "relation": "false_friend",
     "fun_fact": "Since yu retained its archaic meaning of hot bath water in Japan, yuge means rising steam, whereas Chinese tangqi refers specifically to boiling soup vapor.",
     "clues": [
-      "Clouds of white _____ rose from the hot spring water in winter.",
-      "Rich savory _____ drifted up from the simmering pot of broth."
+      "Swirls of _____ rose off the outdoor pool in the crisp air.",
+      "Fragrant _____ curled upward from the covered ceramic tureen."
     ],
     "radical": {
       "charIndex": 0,
       "glyph": "氵",
       "icon": "💧",
-      "name": "Water",
+      "name": "Water (水)",
       "position": "left",
-      "breakdown": "湯 contains 氵 (Water)"
+      "breakdown": "氵 (water) + 昜 (heat / warmth)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "氵",
+          "icon": "💧",
+          "name": "Water (水)",
+          "meaning": "water",
+          "position": "left"
+        },
+        {
+          "charIndex": 0,
+          "glyph": "昜",
+          "icon": "☀️",
+          "name": "Sun / Heat",
+          "meaning": "heat / warmth",
+          "position": "right"
+        }
+      ]
     }
   },
   {
@@ -4264,16 +6304,26 @@ export const wordPool: PoolWord[] = [
     "relation": "false_friend",
     "fun_fact": "Literally bird dwelling, these iconic vermilion Shinto gates mark the boundary to sacred grounds, while Chinese reads them purely as bird perches.",
     "clues": [
-      "Visitors walked beneath the tall vermilion _____ entering the shrine.",
-      "Sparrows nested peacefully in the quiet forest _____."
+      "Sunlight slanted through the tall wooden _____ along the hillside path.",
+      "Doves settled onto the branches of their evening _____."
     ],
     "radical": {
       "charIndex": 0,
       "glyph": "鳥",
       "icon": "🐦",
       "name": "Bird",
-      "position": "left",
-      "breakdown": "鳥 contains 鳥 (Bird)"
+      "position": "whole",
+      "breakdown": "鳥 (bird)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "鳥",
+          "icon": "🐦",
+          "name": "Bird",
+          "meaning": "bird",
+          "position": "whole"
+        }
+      ]
     }
   },
   {
@@ -4285,8 +6335,8 @@ export const wordPool: PoolWord[] = [
     "relation": "false_friend",
     "fun_fact": "Derived from the classical Japanese verb kawasu (to exchange), it is the backbone of Japanese foreign exchange banking, looking completely cryptic in Chinese.",
     "clues": [
-      "Check today’s foreign _____ rate before converting dollars to yen.",
-      "He volunteered to step in _____ his sick coworker."
+      "Banks post daily _____ rates on an electronic board by the counter.",
+      "She offered to step in _____ her colleague during the trip."
     ],
     "radical": {
       "charIndex": 0,
@@ -4306,8 +6356,8 @@ export const wordPool: PoolWord[] = [
     "relation": "false_friend",
     "fun_fact": "Originally meaning simply things to wear in Japanese, it became the globally recognized robe, whereas in Chinese it means articles adhering to surfaces.",
     "clues": [
-      "She wore a silk _____ tied with an ornate sash for New Year.",
-      "Dust particles easily _____ to a statically charged screen."
+      "She folded the silk _____ carefully along its seams after the festival.",
+      "Lint tends to _____ dark wool coats in dry weather."
     ],
     "radical": {
       "charIndex": 0,
@@ -4315,7 +6365,17 @@ export const wordPool: PoolWord[] = [
       "icon": "👁️",
       "name": "Eye / Sight",
       "position": "left",
-      "breakdown": "着 contains 目 (Eye / Sight)"
+      "breakdown": "目 (eye / sight)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "目",
+          "icon": "👁️",
+          "name": "Eye / Sight",
+          "meaning": "eye / sight",
+          "position": "left"
+        }
+      ]
     }
   },
   {
@@ -4327,8 +6387,8 @@ export const wordPool: PoolWord[] = [
     "relation": "false_friend",
     "fun_fact": "In Chinese, ao is a warm padded winter coat, but Japanese interior architecture appropriated the character for paper-covered sliding partition doors.",
     "clues": [
-      "Slide open the painted paper _____ to connect the two tatami rooms.",
-      "She buttoned up her thick padded _____ before stepping into the snow."
+      "Slide the painted _____ aside to open up the adjoining room.",
+      "He layered a warm quilted _____ over his sweater before going out."
     ],
     "radical": {
       "charIndex": 0,
@@ -4348,8 +6408,8 @@ export const wordPool: PoolWord[] = [
     "relation": "false_friend",
     "fun_fact": "Originally a savory Chinese lamb broth that solidified into gelatin when cooled, Zen Buddhist monks in vegetarian Japan adapted it into sweet bean jelly.",
     "clues": [
-      "Slices of sweet jellied red-bean _____ were served with bitter green tea.",
-      "A steaming bowl of spiced _____ warmed them up on a freezing night."
+      "Small squares of chilled _____ accompanied the bitter matcha.",
+      "A bowl of spiced _____ took the chill off after the snowstorm."
     ],
     "radical": {
       "charIndex": 0,
@@ -4369,8 +6429,8 @@ export const wordPool: PoolWord[] = [
     "relation": "false_friend",
     "fun_fact": "Combining fee/coin (sen) and hot bath (to), it is Japan's traditional paid public bath, sounding humorously like broth boiled with money to Chinese speakers.",
     "clues": [
-      "Locals brought towels and soap to soak at the neighborhood _____.",
-      "The prank sounded as absurd as boiling a pot of _____."
+      "Neighbors walked down the street carrying towels to the _____.",
+      "The joke sounded as nonsensical as simmering a pot of _____."
     ],
     "radical": {
       "charIndex": 0,
@@ -4378,7 +6438,33 @@ export const wordPool: PoolWord[] = [
       "icon": "🪙",
       "name": "Metal",
       "position": "left",
-      "breakdown": "銭 contains 钅 (Metal)"
+      "breakdown": "钅 (metal) + 氵 (water) + 昜 (heat / warmth)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "钅",
+          "icon": "🪙",
+          "name": "Metal",
+          "meaning": "metal",
+          "position": "left"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "氵",
+          "icon": "💧",
+          "name": "Water (水)",
+          "meaning": "water",
+          "position": "left"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "昜",
+          "icon": "☀️",
+          "name": "Sun / Heat",
+          "meaning": "heat / warmth",
+          "position": "right"
+        }
+      ]
     }
   },
   {
@@ -4390,8 +6476,8 @@ export const wordPool: PoolWord[] = [
     "relation": "false_friend",
     "fun_fact": "Combining soaking/pickling (tsuke) with things (mono), this ubiquitous Japanese side dish is read literally by Chinese readers as soaked objects.",
     "clues": [
-      "Crunchy salted _____ are served alongside almost every bowl of rice.",
-      "Herbs left _____ in the jar infused the vinegar with flavor."
+      "A small dish of crisp _____ sat beside the miso soup.",
+      "Herbs left _____ in oil slowly infused the bottle with aroma."
     ],
     "radical": {
       "charIndex": 0,
@@ -4399,7 +6485,17 @@ export const wordPool: PoolWord[] = [
       "icon": "💧",
       "name": "Water",
       "position": "left",
-      "breakdown": "漬 contains 氵 (Water)"
+      "breakdown": "氵 (water)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "氵",
+          "icon": "💧",
+          "name": "Water",
+          "meaning": "water",
+          "position": "left"
+        }
+      ]
     }
   },
   {
@@ -4411,8 +6507,8 @@ export const wordPool: PoolWord[] = [
     "relation": "false_friend",
     "fun_fact": "Originated on Tsukuda Island in Edo by preserving small fish in sweet soy sauce; to Chinese readers, the characters suggest tenant farmers cooking.",
     "clues": [
-      "Sweet-salty simmered _____ makes a classic savory bento topping.",
-      "Historical records described _____ preparing meals in the field."
+      "A spoonful of savory _____ went right on top of the steamed rice.",
+      "Old records mentioned _____ over open fires in the countryside."
     ],
     "radical": {
       "charIndex": 0,
@@ -4432,8 +6528,8 @@ export const wordPool: PoolWord[] = [
     "relation": "false_friend",
     "fun_fact": "Using the kanji for pledge/hostage (shichi/zhi), Japanese combines it with shop (ya) for pawnshops, whereas modern Chinese uses dangpu.",
     "clues": [
-      "He brought an antique watch to the _____ to get a quick cash loan.",
-      "Envoys were housed inside the guarded _____."
+      "Vintage guitars and watches lined the window of the _____.",
+      "Envoys were lodged inside the guarded _____."
     ],
     "radical": {
       "charIndex": 0,
@@ -4441,7 +6537,17 @@ export const wordPool: PoolWord[] = [
       "icon": "💰",
       "name": "Value / Wealth",
       "position": "left",
-      "breakdown": "質 contains 貝 (Value / Wealth)"
+      "breakdown": "貝 (value / wealth)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "貝",
+          "icon": "💰",
+          "name": "Value / Wealth",
+          "meaning": "value / wealth",
+          "position": "left"
+        }
+      ]
     }
   },
   {
@@ -4453,8 +6559,8 @@ export const wordPool: PoolWord[] = [
     "relation": "false_friend",
     "fun_fact": "In Japanese, kifu is the standard term for contributing funds to charity, while in Chinese postal context, jifu historically meant sending items on deposit.",
     "clues": [
-      "Generous alumni made a large _____ to fund student scholarships.",
-      "Please _____ the parcel to the front desk if nobody is home."
+      "Alumni organized a drive to collect a generous _____.",
+      "Please _____ the package to the front office for safekeeping."
     ],
     "radical": {
       "charIndex": 0,
@@ -4474,16 +6580,34 @@ export const wordPool: PoolWord[] = [
     "relation": "false_friend",
     "fun_fact": "In Japanese medicine, okan refers to the uncontrollable shivering that precedes a high fever, whereas Chinese ehan describes disliking cold climates.",
     "clues": [
-      "Sudden shivering _____ warned him that a high fever was coming on.",
-      "Tropical birds suffer from an acute _____ during winter frosts."
+      "Sudden _____ made him reach for an extra blanket before the fever hit.",
+      "Tropical plants suffer from _____ when temperatures drop."
     ],
     "radical": {
       "charIndex": 0,
-      "glyph": "心",
+      "glyph": "忄/心",
       "icon": "❤️",
       "name": "Heart / Mind",
       "position": "whole",
-      "breakdown": "悪 contains 心 (Heart / Mind)"
+      "breakdown": "忄/心 (heart / mind) + 宀 (roof / house)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "忄/心",
+          "icon": "❤️",
+          "name": "Heart / Mind",
+          "meaning": "heart / mind",
+          "position": "whole"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "宀",
+          "icon": "🏠",
+          "name": "Roof / House",
+          "meaning": "roof / house",
+          "position": "top"
+        }
+      ]
     }
   },
   {
@@ -4495,8 +6619,8 @@ export const wordPool: PoolWord[] = [
     "relation": "false_friend",
     "fun_fact": "Beyond literal muddy water, Japanese literature idiomatically calls working in the pleasure quarters living in the mud-water world (doromizu-kagyō).",
     "clues": [
-      "Novels depicted the bittersweet lives of performers in the _____.",
-      "Heavy rain turned the unpaved country lane into thick _____."
+      "Stories portrayed the bittersweet lives of entertainers in the _____.",
+      "Heavy wagons churned the unpaved lane into _____."
     ],
     "radical": {
       "charIndex": 0,
@@ -4504,7 +6628,25 @@ export const wordPool: PoolWord[] = [
       "icon": "💧",
       "name": "Water",
       "position": "left",
-      "breakdown": "泥 contains 氵 (Water)"
+      "breakdown": "氵 (water) + 水 (water)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "氵",
+          "icon": "💧",
+          "name": "Water",
+          "meaning": "water",
+          "position": "left"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "水",
+          "icon": "💧",
+          "name": "Water",
+          "meaning": "water",
+          "position": "whole"
+        }
+      ]
     }
   },
   {
@@ -4516,8 +6658,8 @@ export const wordPool: PoolWord[] = [
     "relation": "half_friend",
     "fun_fact": "Both derive from Buddhist active worldly karma, developing into secular descriptions of promising youth with bright futures.",
     "clues": [
-      "Mentors praised her as a _____ young engineer with a bright future.",
-      "Mentors praised her as a _____ young engineer with a bright future."
+      "Advisors recognized her early on as a _____ researcher.",
+      "Advisors recognized her early on as a _____ researcher."
     ],
     "radical": {
       "charIndex": 0,
@@ -4537,8 +6679,8 @@ export const wordPool: PoolWord[] = [
     "relation": "half_friend",
     "fun_fact": "Imported from Ming China, Japan modified the beads from a 2:5 configuration to a 1:4 design, keeping the classical name intact.",
     "clues": [
-      "Shopkeepers clicked wooden beads on an _____ to tally prices.",
-      "Shopkeepers clicked wooden beads on an _____ to tally prices."
+      "Wooden beads clicked rapidly as the clerk tallied totals on an _____.",
+      "Wooden beads clicked rapidly as the clerk tallied totals on an _____."
     ],
     "radical": {
       "charIndex": 0,
@@ -4546,7 +6688,17 @@ export const wordPool: PoolWord[] = [
       "icon": "🎋",
       "name": "Bamboo",
       "position": "top",
-      "breakdown": "算 contains 竹 (Bamboo)"
+      "breakdown": "竹 (bamboo)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "竹",
+          "icon": "🎋",
+          "name": "Bamboo",
+          "meaning": "bamboo",
+          "position": "top"
+        }
+      ]
     }
   },
   {
@@ -4558,8 +6710,8 @@ export const wordPool: PoolWord[] = [
     "relation": "half_friend",
     "fun_fact": "Originally written as Chinese hand in Okinawa, the first character was changed in 1930s Japan to empty hand, aligning with Chinese kongshou.",
     "clues": [
-      "Students practiced high kicks and blocks in their _____ dojo.",
-      "He showed up at the front door completely _____."
+      "White belts lined up in rows at the start of _____ class.",
+      "He arrived at the doorstep completely _____."
     ],
     "radical": {
       "charIndex": 1,
@@ -4567,7 +6719,17 @@ export const wordPool: PoolWord[] = [
       "icon": "✋",
       "name": "Hand",
       "position": "whole",
-      "breakdown": "手 contains 手 (Hand)"
+      "breakdown": "手 (hand)",
+      "parts": [
+        {
+          "charIndex": 1,
+          "glyph": "手",
+          "icon": "✋",
+          "name": "Hand",
+          "meaning": "hand",
+          "position": "whole"
+        }
+      ]
     }
   },
   {
@@ -4579,8 +6741,8 @@ export const wordPool: PoolWord[] = [
     "relation": "half_friend",
     "fun_fact": "Literally practitioner of arts; Chinese applies it widely to theatrical performers and artisans, while Japanese made it a globally recognized icon.",
     "clues": [
-      "Guests admired the traditional dance and shamisen music of the _____.",
-      "The museum honored the master _____ for decades of fine craftsmanship."
+      "Guests watched a graceful shamisen performance by the _____.",
+      "The gallery honored the veteran _____ for decades of craft."
     ],
     "radical": {
       "charIndex": 0,
@@ -4588,7 +6750,17 @@ export const wordPool: PoolWord[] = [
       "icon": "🌿",
       "name": "Plant / Herb",
       "position": "top",
-      "breakdown": "芸 contains 艹 (Plant / Herb)"
+      "breakdown": "艹 (plant / herb)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "艹",
+          "icon": "🌿",
+          "name": "Plant / Herb",
+          "meaning": "plant / herb",
+          "position": "top"
+        }
+      ]
     }
   },
   {
@@ -4600,8 +6772,8 @@ export const wordPool: PoolWord[] = [
     "relation": "half_friend",
     "fun_fact": "In Chinese, renzhe is an ethically self-controlled person who endures hardship, while Japanese shinobi/ninja emphasized covert stealth.",
     "clues": [
-      "Legends tell of a stealthy _____ scaling castle walls under moonlight.",
-      "Proverbs praise a patient _____ who stays calm under provocation."
+      "Tales described a shadowy _____ slipping unseen across the rooftops.",
+      "A true _____ stays composed no matter how loud the provocation."
     ],
     "radical": {
       "charIndex": 0,
@@ -4621,8 +6793,8 @@ export const wordPool: PoolWord[] = [
     "relation": "half_friend",
     "fun_fact": "Derived from the classical Japanese verb saburau (to serve closely), turning royal bodyguards into warrior nobles, while Chinese kept the serving verb.",
     "clues": [
-      "Armored _____ swore loyalty to their feudal lord in battle.",
-      "Palace attendants stood ready to _____ the royal family."
+      "Stories of feudal _____ still inspire period dramas today.",
+      "Attendants stood quietly ready to _____ the guests."
     ],
     "radical": {
       "charIndex": 0,
@@ -4630,7 +6802,17 @@ export const wordPool: PoolWord[] = [
       "icon": "🧍",
       "name": "Person",
       "position": "left",
-      "breakdown": "侍 contains 亻 (Person)"
+      "breakdown": "亻 (person)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "亻",
+          "icon": "🧍",
+          "name": "Person",
+          "meaning": "person",
+          "position": "left"
+        }
+      ]
     }
   },
   {
@@ -4642,8 +6824,8 @@ export const wordPool: PoolWord[] = [
     "relation": "half_friend",
     "fun_fact": "In Chinese, jiangjun is any general rank officer or chess check, whereas in Japanese history, Shogun specifically designated the supreme military ruler.",
     "clues": [
-      "For centuries, the _____ ruled Japan from Edo Castle.",
-      "The _____ moved his knight forward to put the king in check."
+      "For generations, the _____ held supreme authority from Edo.",
+      "One clever move put the opponent’s piece in _____."
     ],
     "radical": {
       "charIndex": 1,
@@ -4651,7 +6833,17 @@ export const wordPool: PoolWord[] = [
       "icon": "🚗",
       "name": "Vehicle",
       "position": "left",
-      "breakdown": "軍 contains 車 (Vehicle)"
+      "breakdown": "車 (vehicle)",
+      "parts": [
+        {
+          "charIndex": 1,
+          "glyph": "車",
+          "icon": "🚗",
+          "name": "Vehicle",
+          "meaning": "vehicle",
+          "position": "left"
+        }
+      ]
     }
   },
   {
@@ -4663,8 +6855,8 @@ export const wordPool: PoolWord[] = [
     "relation": "half_friend",
     "fun_fact": "Literally wave man; originally displaced wandering peasants in China, later masterless samurai, and now students studying another year for college entry.",
     "clues": [
-      "After his lord’s fall, the masterless _____ wandered the countryside.",
-      "A carefree _____ traveled from town to town with only a backpack."
+      "After the clan disbanded, the _____ traveled without a master.",
+      "He spent his twenties as a carefree _____, drifting from city to city."
     ],
     "radical": {
       "charIndex": 0,
@@ -4672,7 +6864,25 @@ export const wordPool: PoolWord[] = [
       "icon": "💧",
       "name": "Water",
       "position": "left",
-      "breakdown": "浪 contains 氵 (Water)"
+      "breakdown": "氵 (water) + 人 (person)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "氵",
+          "icon": "💧",
+          "name": "Water",
+          "meaning": "water",
+          "position": "left"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "人",
+          "icon": "🧍",
+          "name": "Person",
+          "meaning": "person",
+          "position": "whole"
+        }
+      ]
     }
   },
   {
@@ -4684,16 +6894,34 @@ export const wordPool: PoolWord[] = [
     "relation": "half_friend",
     "fun_fact": "Both languages associate goosebumps with plucked fowl, though Chinese more commonly says chicken skin (jipi) while Japanese prefers bird skin (torihada).",
     "clues": [
-      "The spooky ghost story gave everyone _____ on their arms.",
-      "The spooky ghost story gave everyone _____ on their arms."
+      "A sudden draft raised _____ along her arms.",
+      "A sudden draft raised _____ along her arms."
     ],
     "radical": {
       "charIndex": 0,
       "glyph": "鳥",
       "icon": "🐦",
       "name": "Bird",
-      "position": "left",
-      "breakdown": "鳥 contains 鳥 (Bird)"
+      "position": "whole",
+      "breakdown": "鳥 (bird) + 月 (moon / body)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "鳥",
+          "icon": "🐦",
+          "name": "Bird",
+          "meaning": "bird",
+          "position": "whole"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "月",
+          "icon": "🌙",
+          "name": "Moon / Body",
+          "meaning": "moon / body",
+          "position": "left"
+        }
+      ]
     }
   },
   {
@@ -4705,8 +6933,8 @@ export const wordPool: PoolWord[] = [
     "relation": "half_friend",
     "fun_fact": "Read as kōyō or momiji in Japanese to encompass all deciduous autumn color changes, whereas Chinese hongye focuses explicitly on red maple foliage.",
     "clues": [
-      "Tourists hiked Kyoto’s hills in November to admire the _____.",
-      "Crimson _____ drifted down onto the stone garden path."
+      "Hillsides turned brilliant crimson and gold at the peak of _____.",
+      "A single pressed _____ lay between the pages of the book."
     ],
     "radical": {
       "charIndex": 1,
@@ -4714,7 +6942,17 @@ export const wordPool: PoolWord[] = [
       "icon": "🌿",
       "name": "Plant / Herb",
       "position": "top",
-      "breakdown": "葉 contains 艹 (Plant / Herb)"
+      "breakdown": "艹 (plant / herb)",
+      "parts": [
+        {
+          "charIndex": 1,
+          "glyph": "艹",
+          "icon": "🌿",
+          "name": "Plant / Herb",
+          "meaning": "plant / herb",
+          "position": "top"
+        }
+      ]
     }
   },
   {
@@ -4726,16 +6964,26 @@ export const wordPool: PoolWord[] = [
     "relation": "half_friend",
     "fun_fact": "Originating as an aristocrat's steam-bath undergarment, yukata evolved into festival wear in Japan, while Chinese uses yuyi for modern bathrobes.",
     "clues": [
-      "Festival-goers wore colorful cotton _____ while watching fireworks.",
-      "She wrapped herself in a plush towel _____ after stepping out of the tub."
+      "Cotton _____ and wooden clogs filled the summer festival streets.",
+      "She wrapped herself in a thick terry _____ after the shower."
     ],
     "radical": {
       "charIndex": 1,
       "glyph": "衣",
       "icon": "👘",
       "name": "Clothing",
-      "position": "left",
-      "breakdown": "衣 contains 衣 (Clothing)"
+      "position": "whole",
+      "breakdown": "衣 (clothing)",
+      "parts": [
+        {
+          "charIndex": 1,
+          "glyph": "衣",
+          "icon": "👘",
+          "name": "Clothing",
+          "meaning": "clothing",
+          "position": "whole"
+        }
+      ]
     }
   },
   {
@@ -4747,8 +6995,8 @@ export const wordPool: PoolWord[] = [
     "relation": "half_friend",
     "fun_fact": "The wooden clogs invented in ancient southern China to traverse muddy roads survived continuously in Japanese geta footwear.",
     "clues": [
-      "The clack-clack of wooden _____ echoed along the stone pavement.",
-      "The clack-clack of wooden _____ echoed along the stone pavement."
+      "Two wooden teeth beneath the sole give _____ their distinct clack.",
+      "Two wooden teeth beneath the sole give _____ their distinct clack."
     ],
     "radical": {
       "charIndex": 0,
@@ -4768,8 +7016,8 @@ export const wordPool: PoolWord[] = [
     "relation": "half_friend",
     "fun_fact": "Derived from the Japanese verb tatamu (to fold up portable mats), while Chinese preserves the original verbal meaning of folding and stacking.",
     "clues": [
-      "Take off your slippers before stepping onto the woven _____ mat.",
-      "She neatly _____ the freshly washed laundry into a stack."
+      "The faint scent of woven rush grass filled the _____ room.",
+      "She neatly _____ the dry sheets before putting them away."
     ],
     "radical": {
       "charIndex": 0,
@@ -4789,16 +7037,26 @@ export const wordPool: PoolWord[] = [
     "relation": "half_friend",
     "fun_fact": "In ancient China, zhangzi shielded people from cold drafts, which Japan refined into delicate wooden latticework pasted with translucent washi paper.",
     "clues": [
-      "Soft morning sunlight filtered through the paper-latticed _____.",
-      "Workers placed a wooden _____ to block the cold draft."
+      "Soft diffused daylight glowed through the lattice of the _____.",
+      "They set up a folding _____ to shield the corner from drafts."
     ],
     "radical": {
       "charIndex": 1,
       "glyph": "子",
       "icon": "👶",
       "name": "Child",
-      "position": "left",
-      "breakdown": "子 contains 子 (Child)"
+      "position": "whole",
+      "breakdown": "子 (child)",
+      "parts": [
+        {
+          "charIndex": 1,
+          "glyph": "子",
+          "icon": "👶",
+          "name": "Child",
+          "meaning": "child",
+          "position": "whole"
+        }
+      ]
     }
   },
   {
@@ -4810,8 +7068,8 @@ export const wordPool: PoolWord[] = [
     "relation": "half_friend",
     "fun_fact": "Originally thermal doorway drapes in Zen temples, noren became shopkeeper branding banners in Japan, symbolizing corporate reputation.",
     "clues": [
-      "Part the split fabric _____ at the doorway to enter the ramen shop.",
-      "Hang a heavy insulated _____ across the door to keep heat inside."
+      "Duck beneath the split cloth _____ to step inside the shop.",
+      "Hang a heavy _____ across the doorway to keep the warmth in."
     ],
     "radical": {
       "charIndex": 0,
@@ -4819,7 +7077,17 @@ export const wordPool: PoolWord[] = [
       "icon": "☀️",
       "name": "Sun / Time",
       "position": "left",
-      "breakdown": "暖 contains 日 (Sun / Time)"
+      "breakdown": "日 (sun / time)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "日",
+          "icon": "☀️",
+          "name": "Sun / Time",
+          "meaning": "sun / time",
+          "position": "left"
+        }
+      ]
     }
   },
   {
@@ -4831,8 +7099,8 @@ export const wordPool: PoolWord[] = [
     "relation": "half_friend",
     "fun_fact": "Literally carrying a lamp; in Japanese it represents the distinct bamboo-ribbed collapsible cylindrical paper lantern hung outside taverns.",
     "clues": [
-      "Red paper _____ swayed gently outside the izakaya entrance.",
-      "Watchmen walked the dark alleyways _____ to light the path."
+      "Warm light glowed through the ribbed paper _____ outside the stall.",
+      "Guards patrolled the dark courtyard _____ in hand."
     ],
     "radical": {
       "charIndex": 0,
@@ -4840,7 +7108,25 @@ export const wordPool: PoolWord[] = [
       "icon": "✋",
       "name": "Hand",
       "position": "left",
-      "breakdown": "提 contains 扌 (Hand)"
+      "breakdown": "扌 (hand) + 火 (fire)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "扌",
+          "icon": "✋",
+          "name": "Hand",
+          "meaning": "hand",
+          "position": "left"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "火",
+          "icon": "🔥",
+          "name": "Fire",
+          "meaning": "fire",
+          "position": "left"
+        }
+      ]
     }
   },
   {
@@ -4852,8 +7138,8 @@ export const wordPool: PoolWord[] = [
     "relation": "half_friend",
     "fun_fact": "While Northern Chinese jianbing is a soft rolled breakfast crepe, Japanese senbei evolved into hard, savory baked or grilled rice crackers.",
     "clues": [
-      "Crunchy soy-glazed _____ crackers make a classic tea-time snack.",
-      "Street vendors folded egg and scallions inside a hot _____."
+      "A crisp snap echoed as she broke the soy-glazed _____ in half.",
+      "Street vendors folded eggs and herbs into a warm _____."
     ],
     "radical": {
       "charIndex": 0,
@@ -4861,7 +7147,25 @@ export const wordPool: PoolWord[] = [
       "icon": "🔥",
       "name": "Fire",
       "position": "whole",
-      "breakdown": "煎 contains 灬 (Fire)"
+      "breakdown": "灬 (fire) + 飠 (food)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "灬",
+          "icon": "🔥",
+          "name": "Fire",
+          "meaning": "fire",
+          "position": "whole"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "飠",
+          "icon": "🍜",
+          "name": "Food",
+          "meaning": "food",
+          "position": "left"
+        }
+      ]
     }
   },
   {
@@ -4873,8 +7177,8 @@ export const wordPool: PoolWord[] = [
     "relation": "half_friend",
     "fun_fact": "Literally pierced flesh; Edo culinary masters coined sashimi to avoid cutting the fish's body (kirimi), while in Chinese it evokes skin tattooing.",
     "clues": [
-      "Slices of fresh raw tuna _____ were arranged neatly over ice.",
-      "Ancient warriors practiced ritual _____ on their arms."
+      "Chilled slices of _____ were arranged neatly over shredded daikon.",
+      "Ancient customs involved ritual _____ among warriors."
     ],
     "radical": {
       "charIndex": 0,
@@ -4894,8 +7198,8 @@ export const wordPool: PoolWord[] = [
     "relation": "half_friend",
     "fun_fact": "Derived from early Chinese fermented seasonings (jiang), Japan standardized miso into an indispensable soup paste and savory cooking foundation.",
     "clues": [
-      "Whisk a spoonful of fermented _____ paste into the simmering dashi.",
-      "Whisk a spoonful of fermented _____ paste into the simmering dashi."
+      "A spoonful of aged _____ dissolved smoothly into the hot broth.",
+      "A spoonful of aged _____ dissolved smoothly into the hot broth."
     ],
     "radical": {
       "charIndex": 0,
@@ -4903,7 +7207,17 @@ export const wordPool: PoolWord[] = [
       "icon": "👄",
       "name": "Mouth",
       "position": "left",
-      "breakdown": "味 contains 口 (Mouth)"
+      "breakdown": "口 (mouth)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "口",
+          "icon": "👄",
+          "name": "Mouth",
+          "meaning": "mouth",
+          "position": "left"
+        }
+      ]
     }
   },
   {
@@ -4915,8 +7229,8 @@ export const wordPool: PoolWord[] = [
     "relation": "half_friend",
     "fun_fact": "In Edo Japan, customers would stay at the sake shop (i-zake) to drink directly on premise, creating the modern izakaya culture.",
     "clues": [
-      "Coworkers stopped by a lively _____ after work for skewers and drinks.",
-      "Coworkers stopped by a lively _____ after work for skewers and drinks."
+      "Lanterns lit up the alley outside the bustling neighborhood _____.",
+      "Lanterns lit up the alley outside the bustling neighborhood _____."
     ],
     "radical": {
       "charIndex": 1,
@@ -4924,7 +7238,17 @@ export const wordPool: PoolWord[] = [
       "icon": "💧",
       "name": "Water",
       "position": "left",
-      "breakdown": "酒 contains 氵 (Water)"
+      "breakdown": "氵 (water)",
+      "parts": [
+        {
+          "charIndex": 1,
+          "glyph": "氵",
+          "icon": "💧",
+          "name": "Water",
+          "meaning": "water",
+          "position": "left"
+        }
+      ]
     }
   },
   {
@@ -4936,8 +7260,8 @@ export const wordPool: PoolWord[] = [
     "relation": "half_friend",
     "fun_fact": "In Japan, yatai famous in Fukuoka are open-air wheeled street stalls serving ramen and skewers, while Chinese reads it as a roof pavilion.",
     "clues": [
-      "Steam rose from bowls of ramen at the street-side _____.",
-      "Neighbors set up chairs on the open rooftop _____ to watch the sunset."
+      "Stools lined the counter of the late-night street _____.",
+      "Chairs were arranged on the open-air _____ overlooking the harbor."
     ],
     "radical": {
       "charIndex": 0,
@@ -4957,8 +7281,8 @@ export const wordPool: PoolWord[] = [
     "relation": "half_friend",
     "fun_fact": "While Chinese lvguan is an umbrella word for modern hotels, Japanese ryokan strictly implies traditional hot springs, futons, and kaiseki dining.",
     "clues": [
-      "Guests slept on soft futons in a traditional hot-spring _____.",
-      "Travelers booked a clean room at a downtown _____."
+      "Futons were laid out while guests soaked at the _____.",
+      "Travelers checked into a quiet downtown _____ for the night."
     ],
     "radical": {
       "charIndex": 1,
@@ -4966,7 +7290,17 @@ export const wordPool: PoolWord[] = [
       "icon": "🍜",
       "name": "Food",
       "position": "left",
-      "breakdown": "館 contains 飠 (Food)"
+      "breakdown": "飠 (food)",
+      "parts": [
+        {
+          "charIndex": 1,
+          "glyph": "飠",
+          "icon": "🍜",
+          "name": "Food",
+          "meaning": "food",
+          "position": "left"
+        }
+      ]
     }
   },
   {
@@ -4978,8 +7312,8 @@ export const wordPool: PoolWord[] = [
     "relation": "half_friend",
     "fun_fact": "In Japan, ryotei are discreet, high-class establishments hosting top politicians and corporate executives, far more formal than Chinese dining pavilions.",
     "clues": [
-      "Executives hosted a private kaiseki dinner at an exclusive _____.",
-      "Guests rested inside the lakeside garden _____."
+      "Private rooms and seasonal courses define a traditional _____.",
+      "A shaded _____ overlooked the lotus pond in the garden."
     ],
     "radical": {
       "charIndex": 0,
@@ -4987,7 +7321,17 @@ export const wordPool: PoolWord[] = [
       "icon": "🌾",
       "name": "Grain / Rice",
       "position": "left",
-      "breakdown": "料 contains 米 (Grain / Rice)"
+      "breakdown": "米 (grain / rice)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "米",
+          "icon": "🌾",
+          "name": "Grain / Rice",
+          "meaning": "grain / rice",
+          "position": "left"
+        }
+      ]
     }
   },
   {
@@ -4999,8 +7343,8 @@ export const wordPool: PoolWord[] = [
     "relation": "half_friend",
     "fun_fact": "In Chinese, gongyang means dutifully feeding elders or monks, whereas Japanese kuyō includes memorializing expired household needles and broken dolls.",
     "clues": [
-      "Temples hold an annual _____ ceremony to honor departed spirits.",
-      "Filial children work hard to _____ their aging parents."
+      "Families gathered at the temple for an annual _____ service.",
+      "They worked hard to _____ their aging parents comfortably."
     ],
     "radical": {
       "charIndex": 0,
@@ -5008,7 +7352,25 @@ export const wordPool: PoolWord[] = [
       "icon": "🧍",
       "name": "Person",
       "position": "left",
-      "breakdown": "供 contains 亻 (Person)"
+      "breakdown": "亻 (person) + 飠 (food)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "亻",
+          "icon": "🧍",
+          "name": "Person",
+          "meaning": "person",
+          "position": "left"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "飠",
+          "icon": "🍜",
+          "name": "Food",
+          "meaning": "food",
+          "position": "left"
+        }
+      ]
     }
   },
   {
@@ -5020,8 +7382,8 @@ export const wordPool: PoolWord[] = [
     "relation": "half_friend",
     "fun_fact": "Using yaku (public service duties), Japan standardized shiyakusho for municipal civic offices, while modern China uses shizhengfu.",
     "clues": [
-      "Residents visited _____ to register their new home address.",
-      "Residents visited _____ to register their new home address."
+      "Residents queued at _____ to update their registration cards.",
+      "Residents queued at _____ to update their registration cards."
     ],
     "radical": {
       "charIndex": 0,
@@ -5041,8 +7403,8 @@ export const wordPool: PoolWord[] = [
     "relation": "half_friend",
     "fun_fact": "In Japan, saibansho is the constitutional court of justice, whereas Chinese reserves fayuan for legal courts and caipansuo for arbitration or sports judging.",
     "clues": [
-      "Both lawyers presented their evidence before the _____.",
-      "Athletes checked the match schedule at the _____."
+      "Both sides presented documents before the _____.",
+      "Players checked the bracket posted at the _____."
     ],
     "radical": {
       "charIndex": 1,
@@ -5050,7 +7412,17 @@ export const wordPool: PoolWord[] = [
       "icon": "⚔️",
       "name": "Blade / Cut",
       "position": "left",
-      "breakdown": "判 contains 刀 (Blade / Cut)"
+      "breakdown": "刀 (blade / cut)",
+      "parts": [
+        {
+          "charIndex": 1,
+          "glyph": "刀",
+          "icon": "⚔️",
+          "name": "Blade / Cut",
+          "meaning": "blade / cut",
+          "position": "left"
+        }
+      ]
     }
   },
   {
@@ -5062,8 +7434,8 @@ export const wordPool: PoolWord[] = [
     "relation": "half_friend",
     "fun_fact": "In Japan, saiban is an official trial before a judge, while in China, caipan is the sports referee blowing a whistle on the pitch.",
     "clues": [
-      "The high-profile _____ lasted three weeks before the verdict.",
-      "The _____ blew his whistle to signal an offside foul."
+      "Public interest followed every day of the high-profile _____.",
+      "The _____ raised a flag to signal an infraction on the field."
     ],
     "radical": {
       "charIndex": 1,
@@ -5071,7 +7443,17 @@ export const wordPool: PoolWord[] = [
       "icon": "⚔️",
       "name": "Blade / Cut",
       "position": "left",
-      "breakdown": "判 contains 刀 (Blade / Cut)"
+      "breakdown": "刀 (blade / cut)",
+      "parts": [
+        {
+          "charIndex": 1,
+          "glyph": "刀",
+          "icon": "⚔️",
+          "name": "Blade / Cut",
+          "meaning": "blade / cut",
+          "position": "left"
+        }
+      ]
     }
   },
   {
@@ -5083,8 +7465,8 @@ export const wordPool: PoolWord[] = [
     "relation": "half_friend",
     "fun_fact": "Early Japanese diplomats coined daitōryō for American presidents; modern Chinese adapted zongtong for heads of state, leaving datongling historical.",
     "clues": [
-      "Voters elected a new _____ to serve a four-year term in office.",
-      "Chronicles recorded the _____ commanding the northern frontier."
+      "Inauguration ceremonies welcomed the newly elected _____.",
+      "Records chronicled the _____ leading the frontier garrison."
     ],
     "radical": {
       "charIndex": 0,
@@ -5104,8 +7486,8 @@ export const wordPool: PoolWord[] = [
     "relation": "half_friend",
     "fun_fact": "Originated from merchant guilds sharing stump equity in Edo markets, kabu became the Japanese word for corporate equities and stocks.",
     "clues": [
-      "Investors checked the daily price of tech company _____.",
-      "A woodpecker tapped loudly on the hollow tree _____."
+      "Analysts tracked fluctuations in tech _____ all morning.",
+      "Moss grew thickly around the base of the old _____."
     ],
     "radical": {
       "charIndex": 0,
@@ -5113,7 +7495,17 @@ export const wordPool: PoolWord[] = [
       "icon": "🌳",
       "name": "Wood / Tree",
       "position": "left",
-      "breakdown": "株 contains 木 (Wood / Tree)"
+      "breakdown": "木 (wood / tree)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "木",
+          "icon": "🌳",
+          "name": "Wood / Tree",
+          "meaning": "wood / tree",
+          "position": "left"
+        }
+      ]
     }
   },
   {
@@ -5125,8 +7517,8 @@ export const wordPool: PoolWord[] = [
     "relation": "half_friend",
     "fun_fact": "Coined in Meiji Japan to establish modern corporate shareholder law (kabushiki kaisha), while Chinese adopted the translation gupiao.",
     "clues": [
-      "Founders issued _____ shares to raise capital for the new corporation.",
-      "Founders issued _____ shares to raise capital for the new corporation."
+      "Early investors held _____ stakes in the growing enterprise.",
+      "Early investors held _____ stakes in the growing enterprise."
     ],
     "radical": {
       "charIndex": 0,
@@ -5134,7 +7526,17 @@ export const wordPool: PoolWord[] = [
       "icon": "🌳",
       "name": "Wood / Tree",
       "position": "left",
-      "breakdown": "株 contains 木 (Wood / Tree)"
+      "breakdown": "木 (wood / tree)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "木",
+          "icon": "🌳",
+          "name": "Wood / Tree",
+          "meaning": "wood / tree",
+          "position": "left"
+        }
+      ]
     }
   },
   {
@@ -5146,8 +7548,8 @@ export const wordPool: PoolWord[] = [
     "relation": "half_friend",
     "fun_fact": "Both mean borrowing money, but Japanese shakkin serves as a heavy everyday noun for being in debt or owing financial obligations.",
     "clues": [
-      "It took five years of budgeting to pay off his student _____.",
-      "It took five years of budgeting to pay off his student _____."
+      "Setting aside savings each month helped clear his _____.",
+      "Setting aside savings each month helped clear his _____."
     ],
     "radical": {
       "charIndex": 0,
@@ -5155,7 +7557,25 @@ export const wordPool: PoolWord[] = [
       "icon": "🧍",
       "name": "Person",
       "position": "left",
-      "breakdown": "借 contains 亻 (Person)"
+      "breakdown": "亻 (person) + 金 (metal / gold)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "亻",
+          "icon": "🧍",
+          "name": "Person",
+          "meaning": "person",
+          "position": "left"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "金",
+          "icon": "🪙",
+          "name": "Metal / Gold",
+          "meaning": "metal / gold",
+          "position": "whole"
+        }
+      ]
     }
   },
   {
@@ -5167,8 +7587,8 @@ export const wordPool: PoolWord[] = [
     "relation": "half_friend",
     "fun_fact": "In Chinese, jiyu is a formal verb for giving or granting, while Japanese labor law uses kyūyo as the legal term for employee wages.",
     "clues": [
-      "Employees receive their monthly _____ via direct bank deposit.",
-      "The foundation decided to _____ grants to young researchers."
+      "Direct deposits for monthly _____ arrive on the twenty-fifth.",
+      "The council voted to _____ additional aid to the clinic."
     ],
     "radical": {
       "charIndex": 0,
@@ -5188,8 +7608,8 @@ export const wordPool: PoolWord[] = [
     "relation": "half_friend",
     "fun_fact": "In Japan, zangyo is the institutionalized culture of staying late at the office, while Chinese uses jiaban for overtime shifts.",
     "clues": [
-      "During tax season, accountants often work two hours of _____.",
-      "During tax season, accountants often work two hours of _____."
+      "Year-end deadlines meant several evenings of _____.",
+      "Year-end deadlines meant several evenings of _____."
     ],
     "radical": {
       "charIndex": 1,
@@ -5197,7 +7617,17 @@ export const wordPool: PoolWord[] = [
       "icon": "🌳",
       "name": "Wood / Tree",
       "position": "left",
-      "breakdown": "業 contains 木 (Wood / Tree)"
+      "breakdown": "木 (wood / tree)",
+      "parts": [
+        {
+          "charIndex": 1,
+          "glyph": "木",
+          "icon": "🌳",
+          "name": "Wood / Tree",
+          "meaning": "wood / tree",
+          "position": "left"
+        }
+      ]
     }
   },
   {
@@ -5209,8 +7639,8 @@ export const wordPool: PoolWord[] = [
     "relation": "half_friend",
     "fun_fact": "Derived from pitching military field tents forward, Japanese shucho is an everyday business trip, whereas Chinese uses chuchai.",
     "clues": [
-      "She flew to Osaka on a three-day _____ to meet clients.",
-      "She flew to Osaka on a three-day _____ to meet clients."
+      "He packed a carry-on bag for a two-day _____ to Osaka.",
+      "He packed a carry-on bag for a two-day _____ to Osaka."
     ],
     "radical": {
       "charIndex": 1,
@@ -5218,7 +7648,17 @@ export const wordPool: PoolWord[] = [
       "icon": "🏹",
       "name": "Bow / Lineage",
       "position": "left",
-      "breakdown": "張 contains 弓 (Bow / Lineage)"
+      "breakdown": "弓 (bow / lineage)",
+      "parts": [
+        {
+          "charIndex": 1,
+          "glyph": "弓",
+          "icon": "🏹",
+          "name": "Bow / Lineage",
+          "meaning": "bow / lineage",
+          "position": "left"
+        }
+      ]
     }
   },
   {
@@ -5230,8 +7670,8 @@ export const wordPool: PoolWord[] = [
     "relation": "half_friend",
     "fun_fact": "In Chinese, zuhe is a mathematical combination or musical group, whereas Japanese kumiai specifically denotes labor unions and agricultural co-ops.",
     "clues": [
-      "Factory workers formed a labor _____ to negotiate better wages.",
-      "Students calculated every possible _____ in probability class."
+      "Representatives from the local _____ met with management.",
+      "Math students listed every possible _____ of the three digits."
     ],
     "radical": {
       "charIndex": 0,
@@ -5239,7 +7679,25 @@ export const wordPool: PoolWord[] = [
       "icon": "🧵",
       "name": "Thread / Tie",
       "position": "left",
-      "breakdown": "組 contains 糸 (Thread / Tie)"
+      "breakdown": "糸 (thread / tie) + 亻/人 (person)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "糸",
+          "icon": "🧵",
+          "name": "Thread / Tie",
+          "meaning": "thread / tie",
+          "position": "left"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "亻/人",
+          "icon": "🧍",
+          "name": "Person",
+          "meaning": "person",
+          "position": "whole"
+        }
+      ]
     }
   },
   {
@@ -5251,16 +7709,34 @@ export const wordPool: PoolWord[] = [
     "relation": "half_friend",
     "fun_fact": "Inverting Chinese shehui (society), Japanese scholars created kaisha to denote commercial joint-stock business corporations.",
     "clues": [
-      "Over five hundred engineers work at that software _____.",
-      "Merchants formed a local _____ to support community festivals."
+      "She joined a mid-sized engineering _____ right after graduation.",
+      "Merchants organized a neighborhood _____ to fund the festival."
     ],
     "radical": {
       "charIndex": 0,
-      "glyph": "人",
+      "glyph": "亻/人",
       "icon": "🧍",
       "name": "Person",
       "position": "whole",
-      "breakdown": "会 contains 人 (Person)"
+      "breakdown": "亻/人 (person) + 礻/示 (sacred / ritual)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "亻/人",
+          "icon": "🧍",
+          "name": "Person",
+          "meaning": "person",
+          "position": "whole"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "礻/示",
+          "icon": "⛩️",
+          "name": "Sacred / Ritual",
+          "meaning": "sacred / ritual",
+          "position": "left"
+        }
+      ]
     }
   },
   {
@@ -5272,16 +7748,26 @@ export const wordPool: PoolWord[] = [
     "relation": "half_friend",
     "fun_fact": "In China, shezhang directs newspaper publishing agencies or communal organizations, while in Japan, shacho is the ultimate executive boss of any firm.",
     "clues": [
-      "The _____ delivered a keynote speech to all company employees.",
-      "The _____ approved the newspaper’s front-page editorial."
+      "The _____ opened the annual meeting with remarks on growth.",
+      "The _____ reviewed tomorrow’s front-page layout."
     ],
     "radical": {
       "charIndex": 0,
-      "glyph": "示",
+      "glyph": "礻/示",
       "icon": "⛩️",
       "name": "Sacred / Ritual",
       "position": "left",
-      "breakdown": "社 contains 示 (Sacred / Ritual)"
+      "breakdown": "礻/示 (sacred / ritual)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "礻/示",
+          "icon": "⛩️",
+          "name": "Sacred / Ritual",
+          "meaning": "sacred / ritual",
+          "position": "left"
+        }
+      ]
     }
   },
   {
@@ -5293,8 +7779,8 @@ export const wordPool: PoolWord[] = [
     "relation": "half_friend",
     "fun_fact": "Calling someone bucho in a Tokyo office addresses a middle department manager, while in Beijing, buzhang addresses a top government minister.",
     "clues": [
-      "Our sales _____ signed off on the quarterly budget report.",
-      "The _____ of Education announced new national school reforms."
+      "Our _____ approved the new hiring plan for the division.",
+      "The _____ addressed reporters outside the ministry building."
     ],
     "radical": {
       "charIndex": 0,
@@ -5314,8 +7800,8 @@ export const wordPool: PoolWord[] = [
     "relation": "half_friend",
     "fun_fact": "While Chinese mianjie simply means meeting someone directly in person, Japanese mensetsu is the formal gauntlet of school and job interviews.",
     "clues": [
-      "He wore his best tie for tomorrow morning’s job _____.",
-      "The ambassador arrived at the palace for a formal _____ with the leader."
+      "He reviewed common questions ahead of tomorrow’s _____.",
+      "The envoy requested a private _____ with the minister."
     ],
     "radical": {
       "charIndex": 1,
@@ -5323,7 +7809,17 @@ export const wordPool: PoolWord[] = [
       "icon": "✋",
       "name": "Hand",
       "position": "left",
-      "breakdown": "接 contains 扌 (Hand)"
+      "breakdown": "扌 (hand)",
+      "parts": [
+        {
+          "charIndex": 1,
+          "glyph": "扌",
+          "icon": "✋",
+          "name": "Hand",
+          "meaning": "hand",
+          "position": "left"
+        }
+      ]
     }
   },
   {
@@ -5335,8 +7831,8 @@ export const wordPool: PoolWord[] = [
     "relation": "true_friend",
     "fun_fact": "The philosophical pursuit of spiritual harmony through tea preparation, celebrated across centuries of East Asian cultural aesthetics.",
     "clues": [
-      "Guests knelt quietly on tatami mats during the traditional _____.",
-      "Guests knelt quietly on tatami mats during the traditional _____."
+      "A bamboo whisk and ceramic bowl sat ready for _____.",
+      "A bamboo whisk and ceramic bowl sat ready for _____."
     ],
     "radical": {
       "charIndex": 0,
@@ -5344,7 +7840,25 @@ export const wordPool: PoolWord[] = [
       "icon": "👄",
       "name": "Mouth",
       "position": "left",
-      "breakdown": "茶 contains 口 (Mouth)"
+      "breakdown": "口 (mouth) + 辶 (path / movement)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "口",
+          "icon": "👄",
+          "name": "Mouth",
+          "meaning": "mouth",
+          "position": "left"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "辶",
+          "icon": "🛤️",
+          "name": "Path / Movement",
+          "meaning": "path / movement",
+          "position": "left"
+        }
+      ]
     }
   },
   {
@@ -5356,8 +7870,8 @@ export const wordPool: PoolWord[] = [
     "relation": "true_friend",
     "fun_fact": "Literally the way of flowers, both languages recognize it as an elevated discipline of balance, form, and natural appreciation.",
     "clues": [
-      "She arranged pine branches and lilies in a ceramic vase for _____.",
-      "She arranged pine branches and lilies in a ceramic vase for _____."
+      "Minimalist branches and blossoms were balanced carefully in _____.",
+      "Minimalist branches and blossoms were balanced carefully in _____."
     ],
     "radical": {
       "charIndex": 0,
@@ -5365,7 +7879,25 @@ export const wordPool: PoolWord[] = [
       "icon": "🌿",
       "name": "Plant / Herb",
       "position": "top",
-      "breakdown": "華 contains 艹 (Plant / Herb)"
+      "breakdown": "艹 (plant / herb) + 辶 (path / movement)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "艹",
+          "icon": "🌿",
+          "name": "Plant / Herb",
+          "meaning": "plant / herb",
+          "position": "top"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "辶",
+          "icon": "🛤️",
+          "name": "Path / Movement",
+          "meaning": "path / movement",
+          "position": "left"
+        }
+      ]
     }
   },
   {
@@ -5377,8 +7909,8 @@ export const wordPool: PoolWord[] = [
     "relation": "true_friend",
     "fun_fact": "Founded by Kano Jigoro based on the principle of softness overcoming hard force (ju yoku go o seisu), shared worldwide.",
     "clues": [
-      "Black-belt competitors scored points with clean throws in _____.",
-      "Black-belt competitors scored points with clean throws in _____."
+      "A clean hip throw earned the winning point in _____.",
+      "A clean hip throw earned the winning point in _____."
     ],
     "radical": {
       "charIndex": 1,
@@ -5386,7 +7918,17 @@ export const wordPool: PoolWord[] = [
       "icon": "🛤️",
       "name": "Path / Movement",
       "position": "left",
-      "breakdown": "道 contains 辶 (Path / Movement)"
+      "breakdown": "辶 (path / movement)",
+      "parts": [
+        {
+          "charIndex": 1,
+          "glyph": "辶",
+          "icon": "🛤️",
+          "name": "Path / Movement",
+          "meaning": "path / movement",
+          "position": "left"
+        }
+      ]
     }
   },
   {
@@ -5398,8 +7940,8 @@ export const wordPool: PoolWord[] = [
     "relation": "true_friend",
     "fun_fact": "The classical martial path of swordsmanship, codified with bamboo shinai swords and protective bōgu armor.",
     "clues": [
-      "Masked practitioners shouted loudly while sparring with bamboo swords in _____.",
-      "Masked practitioners shouted loudly while sparring with bamboo swords in _____."
+      "The sharp clack of bamboo echoed across the _____ hall.",
+      "The sharp clack of bamboo echoed across the _____ hall."
     ],
     "radical": {
       "charIndex": 0,
@@ -5407,7 +7949,25 @@ export const wordPool: PoolWord[] = [
       "icon": "🪙",
       "name": "Metal",
       "position": "left",
-      "breakdown": "剣 contains 钅 (Metal)"
+      "breakdown": "钅 (metal) + 辶 (path / movement)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "钅",
+          "icon": "🪙",
+          "name": "Metal",
+          "meaning": "metal",
+          "position": "left"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "辶",
+          "icon": "🛤️",
+          "name": "Path / Movement",
+          "meaning": "path / movement",
+          "position": "left"
+        }
+      ]
     }
   },
   {
@@ -5419,8 +7979,8 @@ export const wordPool: PoolWord[] = [
     "relation": "true_friend",
     "fun_fact": "Originally meaning out-of-the-ordinary (kabuku), it was assigned elegant kanji for singing (ka), dancing (bu), and acting skill (ki).",
     "clues": [
-      "Actors in bold red-and-white face paint performed classical _____.",
-      "Actors in bold red-and-white face paint performed classical _____."
+      "Elaborate wigs and stylized poses are hallmarks of _____.",
+      "Elaborate wigs and stylized poses are hallmarks of _____."
     ],
     "radical": {
       "charIndex": 0,
@@ -5440,8 +8000,8 @@ export const wordPool: PoolWord[] = [
     "relation": "true_friend",
     "fun_fact": "Originally the field headquarters of Chinese commanding generals in battle, it became the established title of Japan's warrior governments.",
     "clues": [
-      "For over 260 years, the Tokugawa _____ governed Japan from Edo.",
-      "For over 260 years, the Tokugawa _____ governed Japan from Edo."
+      "Edo served as the administrative capital under the _____.",
+      "Edo served as the administrative capital under the _____."
     ],
     "radical": {
       "charIndex": 1,
@@ -5449,7 +8009,17 @@ export const wordPool: PoolWord[] = [
       "icon": "🏛️",
       "name": "Building",
       "position": "top",
-      "breakdown": "府 contains 广 (Building)"
+      "breakdown": "广 (building)",
+      "parts": [
+        {
+          "charIndex": 1,
+          "glyph": "广",
+          "icon": "🏛️",
+          "name": "Building",
+          "meaning": "building",
+          "position": "top"
+        }
+      ]
     }
   },
   {
@@ -5461,8 +8031,8 @@ export const wordPool: PoolWord[] = [
     "relation": "true_friend",
     "fun_fact": "Bred from wild carp in Song Dynasty China and transported to Japan in 1502, sparking centuries of summer festival scooping games.",
     "clues": [
-      "Children scooped bright orange _____ using paper nets at the summer festival.",
-      "Children scooped bright orange _____ using paper nets at the summer festival."
+      "Orange fins darted beneath the water in the _____ tank.",
+      "Orange fins darted beneath the water in the _____ tank."
     ],
     "radical": {
       "charIndex": 0,
@@ -5470,7 +8040,25 @@ export const wordPool: PoolWord[] = [
       "icon": "🪙",
       "name": "Metal / Gold",
       "position": "whole",
-      "breakdown": "金 contains 金 (Metal / Gold)"
+      "breakdown": "金 (metal / gold) + 魚 (fish)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "金",
+          "icon": "🪙",
+          "name": "Metal / Gold",
+          "meaning": "metal / gold",
+          "position": "whole"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "魚",
+          "icon": "🐟",
+          "name": "Fish",
+          "meaning": "fish",
+          "position": "whole"
+        }
+      ]
     }
   },
   {
@@ -5482,8 +8070,8 @@ export const wordPool: PoolWord[] = [
     "relation": "true_friend",
     "fun_fact": "A symbol of perseverance across East Asia, celebrated for swimming up waterfalls to transform into mighty dragons.",
     "clues": [
-      "Colorful _____ swam lazily beneath the wooden garden bridge.",
-      "Colorful _____ swam lazily beneath the wooden garden bridge."
+      "Ripples spread as large _____ surfaced near the bridge.",
+      "Ripples spread as large _____ surfaced near the bridge."
     ],
     "radical": {
       "charIndex": 0,
@@ -5491,7 +8079,17 @@ export const wordPool: PoolWord[] = [
       "icon": "🐟",
       "name": "Fish",
       "position": "left",
-      "breakdown": "鯉 contains 魚 (Fish)"
+      "breakdown": "魚 (fish)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "魚",
+          "icon": "🐟",
+          "name": "Fish",
+          "meaning": "fish",
+          "position": "left"
+        }
+      ]
     }
   },
   {
@@ -5503,8 +8101,8 @@ export const wordPool: PoolWord[] = [
     "relation": "true_friend",
     "fun_fact": "The national floral emblem of spring in Japan, appreciated throughout East Asian classical literature for transient beauty.",
     "clues": [
-      "Families spread picnic blankets under blooming pink _____ trees in April.",
-      "Families spread picnic blankets under blooming pink _____ trees in April."
+      "Pale pink petals drifted across the path beneath the _____.",
+      "Pale pink petals drifted across the path beneath the _____."
     ],
     "radical": {
       "charIndex": 0,
@@ -5512,7 +8110,17 @@ export const wordPool: PoolWord[] = [
       "icon": "🌳",
       "name": "Wood / Tree",
       "position": "left",
-      "breakdown": "桜 contains 木 (Wood / Tree)"
+      "breakdown": "木 (wood / tree)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "木",
+          "icon": "🌳",
+          "name": "Wood / Tree",
+          "meaning": "wood / tree",
+          "position": "left"
+        }
+      ]
     }
   },
   {
@@ -5524,8 +8132,8 @@ export const wordPool: PoolWord[] = [
     "relation": "true_friend",
     "fun_fact": "Originating from Chinese penjing tray plantings over a thousand years ago, it was perfected in Japan into the global art of miniature trees.",
     "clues": [
-      "He spent twenty years shaping a tiny pine tree in a shallow _____ pot.",
-      "He spent twenty years shaping a tiny pine tree in a shallow _____ pot."
+      "Tiny shears are used to trim the needles of a _____ tree.",
+      "Tiny shears are used to trim the needles of a _____ tree."
     ],
     "radical": {
       "charIndex": 0,
@@ -5545,8 +8153,8 @@ export const wordPool: PoolWord[] = [
     "relation": "true_friend",
     "fun_fact": "Shared universally across both cultures to describe sophisticated landscaped courtyards integrating rocks, water, and flora.",
     "clues": [
-      "Raked gravel, moss, and stone lanterns decorated the peaceful _____.",
-      "Raked gravel, moss, and stone lanterns decorated the peaceful _____."
+      "Stone lanterns and raked gravel framed the quiet _____.",
+      "Stone lanterns and raked gravel framed the quiet _____."
     ],
     "radical": {
       "charIndex": 0,
@@ -5554,7 +8162,17 @@ export const wordPool: PoolWord[] = [
       "icon": "🏛️",
       "name": "Building",
       "position": "top",
-      "breakdown": "庭 contains 广 (Building)"
+      "breakdown": "广 (building)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "广",
+          "icon": "🏛️",
+          "name": "Building",
+          "meaning": "building",
+          "position": "top"
+        }
+      ]
     }
   },
   {
@@ -5566,8 +8184,8 @@ export const wordPool: PoolWord[] = [
     "relation": "true_friend",
     "fun_fact": "Literally warm spring; celebrated across East Asia's volcanic geology as therapeutic destinations for health and relaxation.",
     "clues": [
-      "After skiing in the snow, nothing beats soaking in a steaming _____.",
-      "After skiing in the snow, nothing beats soaking in a steaming _____."
+      "Mineral-rich waters draw winter visitors to mountain _____.",
+      "Mineral-rich waters draw winter visitors to mountain _____."
     ],
     "radical": {
       "charIndex": 0,
@@ -5575,7 +8193,25 @@ export const wordPool: PoolWord[] = [
       "icon": "💧",
       "name": "Water",
       "position": "left",
-      "breakdown": "温 contains 氵 (Water)"
+      "breakdown": "氵 (water) + 氵 (water)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "氵",
+          "icon": "💧",
+          "name": "Water",
+          "meaning": "water",
+          "position": "left"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "氵",
+          "icon": "💧",
+          "name": "Water",
+          "meaning": "water",
+          "position": "left"
+        }
+      ]
     }
   },
   {
@@ -5587,8 +8223,8 @@ export const wordPool: PoolWord[] = [
     "relation": "true_friend",
     "fun_fact": "Ancient round hand-fans symbolizing completeness and unity, carried during summer evening festivals in both nations.",
     "clues": [
-      "She cooled herself with a round, non-folding paper _____ at the fireworks.",
-      "She cooled herself with a round, non-folding paper _____ at the fireworks."
+      "A flat round _____ kept the breeze moving on a humid evening.",
+      "A flat round _____ kept the breeze moving on a humid evening."
     ],
     "radical": {
       "charIndex": 0,
@@ -5608,16 +8244,26 @@ export const wordPool: PoolWord[] = [
     "relation": "true_friend",
     "fun_fact": "Invented in Japan during the Heian period as folding slats, it was subsequently gifted to the Chinese imperial court and adopted broadly.",
     "clues": [
-      "He snapped open his folding bamboo _____ on a humid summer afternoon.",
-      "He snapped open his folding bamboo _____ on a humid summer afternoon."
+      "He tucked a slim folding _____ into his sleeve.",
+      "He tucked a slim folding _____ into his sleeve."
     ],
     "radical": {
       "charIndex": 1,
       "glyph": "子",
       "icon": "👶",
       "name": "Child",
-      "position": "left",
-      "breakdown": "子 contains 子 (Child)"
+      "position": "whole",
+      "breakdown": "子 (child)",
+      "parts": [
+        {
+          "charIndex": 1,
+          "glyph": "子",
+          "icon": "👶",
+          "name": "Child",
+          "meaning": "child",
+          "position": "whole"
+        }
+      ]
     }
   },
   {
@@ -5629,8 +8275,8 @@ export const wordPool: PoolWord[] = [
     "relation": "true_friend",
     "fun_fact": "Combining folding (ori/zhe) and paper (kami/zhi), this delicate art form bridges childhood games and high-tech aerospace folding design.",
     "clues": [
-      "Kids folded colorful squares of paper into cranes during _____ class.",
-      "Kids folded colorful squares of paper into cranes during _____ class."
+      "Crisp creases turned a single square sheet into an _____ crane.",
+      "Crisp creases turned a single square sheet into an _____ crane."
     ],
     "radical": {
       "charIndex": 0,
@@ -5638,7 +8284,25 @@ export const wordPool: PoolWord[] = [
       "icon": "✋",
       "name": "Hand",
       "position": "left",
-      "breakdown": "折 contains 扌 (Hand)"
+      "breakdown": "扌 (hand) + 糸 (thread / tie)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "扌",
+          "icon": "✋",
+          "name": "Hand",
+          "meaning": "hand",
+          "position": "left"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "糸",
+          "icon": "🧵",
+          "name": "Thread / Tie",
+          "meaning": "thread / tie",
+          "position": "left"
+        }
+      ]
     }
   },
   {
@@ -5650,8 +8314,8 @@ export const wordPool: PoolWord[] = [
     "relation": "true_friend",
     "fun_fact": "The revered East Asian craft of coating wooden bowls with purified Toxicodendron vernicifluum tree resin for water-resistant sheen.",
     "clues": [
-      "Miso soup was served in glossy red-and-black wooden _____ bowls.",
-      "Miso soup was served in glossy red-and-black wooden _____ bowls."
+      "Polished red-and-black _____ bowls gleamed on the tray.",
+      "Polished red-and-black _____ bowls gleamed on the tray."
     ],
     "radical": {
       "charIndex": 1,
@@ -5659,7 +8323,17 @@ export const wordPool: PoolWord[] = [
       "icon": "👄",
       "name": "Mouth",
       "position": "left",
-      "breakdown": "器 contains 口 (Mouth)"
+      "breakdown": "口 (mouth)",
+      "parts": [
+        {
+          "charIndex": 1,
+          "glyph": "口",
+          "icon": "👄",
+          "name": "Mouth",
+          "meaning": "mouth",
+          "position": "left"
+        }
+      ]
     }
   },
   {
@@ -5671,8 +8345,8 @@ export const wordPool: PoolWord[] = [
     "relation": "true_friend",
     "fun_fact": "Low to medium-fire clay ware fired in kilns, representing millennia of continuous shared ceramic culture.",
     "clues": [
-      "The artisan shaped wet clay on a spinning wheel to craft _____.",
-      "The artisan shaped wet clay on a spinning wheel to craft _____."
+      "Glazed _____ mugs cooled beside the brick kiln.",
+      "Glazed _____ mugs cooled beside the brick kiln."
     ],
     "radical": {
       "charIndex": 1,
@@ -5680,7 +8354,17 @@ export const wordPool: PoolWord[] = [
       "icon": "👄",
       "name": "Mouth",
       "position": "left",
-      "breakdown": "器 contains 口 (Mouth)"
+      "breakdown": "口 (mouth)",
+      "parts": [
+        {
+          "charIndex": 1,
+          "glyph": "口",
+          "icon": "👄",
+          "name": "Mouth",
+          "meaning": "mouth",
+          "position": "left"
+        }
+      ]
     }
   },
   {
@@ -5692,8 +8376,8 @@ export const wordPool: PoolWord[] = [
     "relation": "true_friend",
     "fun_fact": "High-fired vitrified translucent ceramic ware made with kaolin clay, prized along global trade routes as china.",
     "clues": [
-      "Collectors admired the delicate blue-and-white translucent _____.",
-      "Collectors admired the delicate blue-and-white translucent _____."
+      "Light shone faintly through the thin walls of the _____ cup.",
+      "Light shone faintly through the thin walls of the _____ cup."
     ],
     "radical": {
       "charIndex": 1,
@@ -5701,7 +8385,17 @@ export const wordPool: PoolWord[] = [
       "icon": "👄",
       "name": "Mouth",
       "position": "left",
-      "breakdown": "器 contains 口 (Mouth)"
+      "breakdown": "口 (mouth)",
+      "parts": [
+        {
+          "charIndex": 1,
+          "glyph": "口",
+          "icon": "👄",
+          "name": "Mouth",
+          "meaning": "mouth",
+          "position": "left"
+        }
+      ]
     }
   },
   {
@@ -5713,8 +8407,8 @@ export const wordPool: PoolWord[] = [
     "relation": "true_friend",
     "fun_fact": "Literally mosquito curtain; hung over family sleeping beds in hot summer nights throughout ancient East Asian villages.",
     "clues": [
-      "They hung a fine mesh _____ around the bed on humid summer nights.",
-      "They hung a fine mesh _____ around the bed on humid summer nights."
+      "A sheer _____ hung suspended from the four corners above the bed.",
+      "A sheer _____ hung suspended from the four corners above the bed."
     ],
     "radical": {
       "charIndex": 0,
@@ -5734,16 +8428,26 @@ export const wordPool: PoolWord[] = [
     "relation": "true_friend",
     "fun_fact": "A shared character compound describing small round spherical dumplings, immortalized in the Japanese proverb hana yori dango.",
     "clues": [
-      "Three sweet chewy _____ rice balls were skewered on a bamboo stick.",
-      "Three sweet chewy _____ rice balls were skewered on a bamboo stick."
+      "Three chewy _____ on a bamboo skewer were brushed with sweet glaze.",
+      "Three chewy _____ on a bamboo skewer were brushed with sweet glaze."
     ],
     "radical": {
       "charIndex": 1,
       "glyph": "子",
       "icon": "👶",
       "name": "Child",
-      "position": "left",
-      "breakdown": "子 contains 子 (Child)"
+      "position": "whole",
+      "breakdown": "子 (child)",
+      "parts": [
+        {
+          "charIndex": 1,
+          "glyph": "子",
+          "icon": "👶",
+          "name": "Child",
+          "meaning": "child",
+          "position": "whole"
+        }
+      ]
     }
   },
   {
@@ -5755,8 +8459,8 @@ export const wordPool: PoolWord[] = [
     "relation": "true_friend",
     "fun_fact": "Written with auspicious characters wishing long life (su-shi), this world-famous dish traces back to Southeast Asian fermented fish narezushi.",
     "clues": [
-      "Fresh slices of salmon rested atop bite-sized vinegared rice _____.",
-      "Fresh slices of salmon rested atop bite-sized vinegared rice _____."
+      "Vinegared rice and fresh seafood were pressed neatly into _____.",
+      "Vinegared rice and fresh seafood were pressed neatly into _____."
     ],
     "radical": {
       "charIndex": 0,
@@ -5776,8 +8480,8 @@ export const wordPool: PoolWord[] = [
     "relation": "true_friend",
     "fun_fact": "Literally temple kitchen beans, recognized across both cultures for its pungent probiotic stringiness and exceptional nutrient density.",
     "clues": [
-      "She stirred sticky fermented _____ with mustard and soy sauce over rice.",
-      "She stirred sticky fermented _____ with mustard and soy sauce over rice."
+      "Thin threads stretched as she stirred the _____ with chopsticks.",
+      "Thin threads stretched as she stirred the _____ with chopsticks."
     ],
     "radical": {
       "charIndex": 0,
@@ -5797,8 +8501,8 @@ export const wordPool: PoolWord[] = [
     "relation": "true_friend",
     "fun_fact": "Invented during the Han Dynasty in China and introduced to Japan during the Nara period, it remains an indispensable East Asian staple.",
     "clues": [
-      "Soft white cubes of _____ simmered gently in the vegetable hotpot.",
-      "Soft white cubes of _____ simmered gently in the vegetable hotpot."
+      "Cubed _____ simmered gently alongside greens in the clay pot.",
+      "Cubed _____ simmered gently alongside greens in the clay pot."
     ],
     "radical": {
       "charIndex": 0,
@@ -5818,8 +8522,8 @@ export const wordPool: PoolWord[] = [
     "relation": "true_friend",
     "fun_fact": "Both writing systems use these characters for Fagopyrum esculentum, famous in Tokyo as slender noodles slurped for longevity.",
     "clues": [
-      "Chilled buckwheat _____ noodles are dipped into savory tsuyu broth.",
-      "Chilled buckwheat _____ noodles are dipped into savory tsuyu broth."
+      "A bamboo mat held chilled _____ served with dipping sauce.",
+      "A bamboo mat held chilled _____ served with dipping sauce."
     ],
     "radical": {
       "charIndex": 0,
@@ -5839,8 +8543,8 @@ export const wordPool: PoolWord[] = [
     "relation": "true_friend",
     "fun_fact": "Thick wheat flour noodles eaten in hot savory broth, whose kanji spelling is shared across Chinese and Japanese menus.",
     "clues": [
-      "Thick, chewy white _____ noodles arrived in a steaming bowl of broth.",
-      "Thick, chewy white _____ noodles arrived in a steaming bowl of broth."
+      "Thick chewy _____ rested in a steaming bowl of dashi broth.",
+      "Thick chewy _____ rested in a steaming bowl of dashi broth."
     ],
     "radical": {
       "charIndex": 0,
@@ -5860,8 +8564,8 @@ export const wordPool: PoolWord[] = [
     "relation": "true_friend",
     "fun_fact": "The Song Dynasty method of grinding steamed green tea leaves on stone mills, famously preserved through the Japanese tea ceremony.",
     "clues": [
-      "She whisked bright green _____ powder with hot water using a bamboo whisk.",
-      "She whisked bright green _____ powder with hot water using a bamboo whisk."
+      "A frothy green layer formed as she whisked the _____.",
+      "A frothy green layer formed as she whisked the _____."
     ],
     "radical": {
       "charIndex": 1,
@@ -5869,7 +8573,17 @@ export const wordPool: PoolWord[] = [
       "icon": "👄",
       "name": "Mouth",
       "position": "left",
-      "breakdown": "茶 contains 口 (Mouth)"
+      "breakdown": "口 (mouth)",
+      "parts": [
+        {
+          "charIndex": 1,
+          "glyph": "口",
+          "icon": "👄",
+          "name": "Mouth",
+          "meaning": "mouth",
+          "position": "left"
+        }
+      ]
     }
   },
   {
@@ -5881,8 +8595,8 @@ export const wordPool: PoolWord[] = [
     "relation": "true_friend",
     "fun_fact": "Literally jade dew; celebrated as the highest grade of shaded green tea in Japan, echoing classical poetic Chinese terminology.",
     "clues": [
-      "Tea connoisseurs brewed shaded _____ leaves at a low temperature for umami.",
-      "Tea connoisseurs brewed shaded _____ leaves at a low temperature for umami."
+      "Low-temperature water brought out the sweet umami of _____.",
+      "Low-temperature water brought out the sweet umami of _____."
     ],
     "radical": {
       "charIndex": 1,
@@ -5890,7 +8604,17 @@ export const wordPool: PoolWord[] = [
       "icon": "🌧️",
       "name": "Weather / Sky",
       "position": "top",
-      "breakdown": "露 contains 雨 (Weather / Sky)"
+      "breakdown": "雨 (weather / sky)",
+      "parts": [
+        {
+          "charIndex": 1,
+          "glyph": "雨",
+          "icon": "🌧️",
+          "name": "Weather / Sky",
+          "meaning": "weather / sky",
+          "position": "top"
+        }
+      ]
     }
   },
   {
@@ -5902,8 +8626,8 @@ export const wordPool: PoolWord[] = [
     "relation": "true_friend",
     "fun_fact": "Contrasted with cloudy nigorizake, this classical compound designates clarified, filtered rice wine brewed to perfection.",
     "clues": [
-      "They poured chilled, crystal-clear _____ into small ceramic cups.",
-      "They poured chilled, crystal-clear _____ into small ceramic cups."
+      "Chilled _____ was poured from a porcelain flask into small cups.",
+      "Chilled _____ was poured from a porcelain flask into small cups."
     ],
     "radical": {
       "charIndex": 0,
@@ -5911,7 +8635,25 @@ export const wordPool: PoolWord[] = [
       "icon": "💧",
       "name": "Water",
       "position": "left",
-      "breakdown": "清 contains 氵 (Water)"
+      "breakdown": "氵 (water) + 氵 (water)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "氵",
+          "icon": "💧",
+          "name": "Water",
+          "meaning": "water",
+          "position": "left"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "氵",
+          "icon": "💧",
+          "name": "Water",
+          "meaning": "water",
+          "position": "left"
+        }
+      ]
     }
   },
   {
@@ -5923,8 +8665,8 @@ export const wordPool: PoolWord[] = [
     "relation": "true_friend",
     "fun_fact": "Combining burning distillation (shō/shāo) with liquor (chū/zhǒu), representing clear, potent distilled spirits.",
     "clues": [
-      "He ordered a glass of distilled sweet-potato _____ on the rocks.",
-      "He ordered a glass of distilled sweet-potato _____ on the rocks."
+      "A single ice sphere clinked inside the glass of _____.",
+      "A single ice sphere clinked inside the glass of _____."
     ],
     "radical": {
       "charIndex": 0,
@@ -5932,7 +8674,17 @@ export const wordPool: PoolWord[] = [
       "icon": "🔥",
       "name": "Fire",
       "position": "left",
-      "breakdown": "焼 contains 火 (Fire)"
+      "breakdown": "火 (fire)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "火",
+          "icon": "🔥",
+          "name": "Fire",
+          "meaning": "fire",
+          "position": "left"
+        }
+      ]
     }
   },
   {
@@ -5944,8 +8696,8 @@ export const wordPool: PoolWord[] = [
     "relation": "true_friend",
     "fun_fact": "Literally dew heaven; used identically for outdoor markets (roten) and open-air hot spring baths (rotenburo).",
     "clues": [
-      "Guests soaked in an _____ hot-spring bath while gazing at the stars.",
-      "Guests soaked in an _____ hot-spring bath while gazing at the stars."
+      "Snowflakes melted before touching the warm _____ water.",
+      "Snowflakes melted before touching the warm _____ water."
     ],
     "radical": {
       "charIndex": 0,
@@ -5953,7 +8705,17 @@ export const wordPool: PoolWord[] = [
       "icon": "🌧️",
       "name": "Weather / Sky",
       "position": "top",
-      "breakdown": "露 contains 雨 (Weather / Sky)"
+      "breakdown": "雨 (weather / sky)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "雨",
+          "icon": "🌧️",
+          "name": "Weather / Sky",
+          "meaning": "weather / sky",
+          "position": "top"
+        }
+      ]
     }
   },
   {
@@ -5965,16 +8727,34 @@ export const wordPool: PoolWord[] = [
     "relation": "true_friend",
     "fun_fact": "Combining kami/spirit (shin/shén) with communal gathering place (sha/shè), designating sacred grounds in both languages.",
     "clues": [
-      "Visitors clapped twice and bowed before the wooden _____.",
-      "Visitors clapped twice and bowed before the wooden _____."
+      "Lanterns lined the stone steps leading up to the _____.",
+      "Lanterns lined the stone steps leading up to the _____."
     ],
     "radical": {
       "charIndex": 0,
-      "glyph": "示",
+      "glyph": "礻/示",
       "icon": "⛩️",
       "name": "Sacred / Ritual",
       "position": "left",
-      "breakdown": "神 contains 示 (Sacred / Ritual)"
+      "breakdown": "礻/示 (sacred / ritual) + 礻/示 (sacred / ritual)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "礻/示",
+          "icon": "⛩️",
+          "name": "Sacred / Ritual",
+          "meaning": "sacred / ritual",
+          "position": "left"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "礻/示",
+          "icon": "⛩️",
+          "name": "Sacred / Ritual",
+          "meaning": "sacred / ritual",
+          "position": "left"
+        }
+      ]
     }
   },
   {
@@ -5986,8 +8766,8 @@ export const wordPool: PoolWord[] = [
     "relation": "true_friend",
     "fun_fact": "A formal ecclesiastical compound combining temple (ji/sì) and institutional precinct (in/yuàn), identical across both realms.",
     "clues": [
-      "The tolling of a bronze bell echoed across the quiet Buddhist _____.",
-      "The tolling of a bronze bell echoed across the quiet Buddhist _____."
+      "Incense drifted across the courtyard of the ancient _____.",
+      "Incense drifted across the courtyard of the ancient _____."
     ],
     "radical": {
       "charIndex": 0,
@@ -6007,8 +8787,8 @@ export const wordPool: PoolWord[] = [
     "relation": "true_friend",
     "fun_fact": "Combining sangha monk (sō) with collective companions (ryo), used with identical religious solemnity in both societies.",
     "clues": [
-      "Robed _____ chanted sutras in unison at dawn inside the monastery.",
-      "Robed _____ chanted sutras in unison at dawn inside the monastery."
+      "A line of robed _____ walked quietly through the morning mist.",
+      "A line of robed _____ walked quietly through the morning mist."
     ],
     "radical": {
       "charIndex": 0,
@@ -6016,7 +8796,17 @@ export const wordPool: PoolWord[] = [
       "icon": "🧍",
       "name": "Person",
       "position": "left",
-      "breakdown": "僧 contains 亻 (Person)"
+      "breakdown": "亻 (person)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "亻",
+          "icon": "🧍",
+          "name": "Person",
+          "meaning": "person",
+          "position": "left"
+        }
+      ]
     }
   },
   {
@@ -6028,8 +8818,8 @@ export const wordPool: PoolWord[] = [
     "relation": "true_friend",
     "fun_fact": "Sanskrit Bodhisattva transliterated into shared characters, representing compassionate beings striving for universal salvation.",
     "clues": [
-      "Statues of the compassionate _____ stood along the temple path.",
-      "Statues of the compassionate _____ stood along the temple path."
+      "Carved stone figures of a compassionate _____ lined the trail.",
+      "Carved stone figures of a compassionate _____ lined the trail."
     ],
     "radical": {
       "charIndex": 0,
@@ -6049,8 +8839,8 @@ export const wordPool: PoolWord[] = [
     "relation": "true_friend",
     "fun_fact": "Abbreviated from Guanshiyin (Perceiver of the World's Cries), worshipped universally as the embodiment of infinite mercy.",
     "clues": [
-      "Pilgrims prayed to _____, the Bodhisattva of Mercy, for protection.",
-      "Pilgrims prayed to _____, the Bodhisattva of Mercy, for protection."
+      "Devotees lit incense before the altar of _____.",
+      "Devotees lit incense before the altar of _____."
     ],
     "radical": {
       "charIndex": 0,
@@ -6070,8 +8860,8 @@ export const wordPool: PoolWord[] = [
     "relation": "true_friend",
     "fun_fact": "Sanskrit Yama phonetically rendered into characters, ruling the Buddhist afterlife courts with an unforgiving mirror.",
     "clues": [
-      "Folktales warn that _____ judges every soul’s deeds in the afterlife.",
-      "Folktales warn that _____ judges every soul’s deeds in the afterlife."
+      "Old murals depicted _____ weighing deeds on a bronze scale.",
+      "Old murals depicted _____ weighing deeds on a bronze scale."
     ],
     "radical": {
       "charIndex": 1,
@@ -6079,7 +8869,17 @@ export const wordPool: PoolWord[] = [
       "icon": "👹",
       "name": "Spirit / Demon",
       "position": "left",
-      "breakdown": "魔 contains 鬼 (Spirit / Demon)"
+      "breakdown": "鬼 (spirit / demon)",
+      "parts": [
+        {
+          "charIndex": 1,
+          "glyph": "鬼",
+          "icon": "👹",
+          "name": "Spirit / Demon",
+          "meaning": "spirit / demon",
+          "position": "left"
+        }
+      ]
     }
   },
   {
@@ -6091,8 +8891,8 @@ export const wordPool: PoolWord[] = [
     "relation": "true_friend",
     "fun_fact": "Translating Sanskrit Sukhavati as utmost bliss, this realm of Amitabha Buddha provides salvation in East Asian Pure Land Buddhism.",
     "clues": [
-      "Paintings depict _____ as a peaceful lotus paradise free of sorrow.",
-      "Paintings depict _____ as a peaceful lotus paradise free of sorrow."
+      "Scrolls illustrated _____ with lotus ponds and golden pavilions.",
+      "Scrolls illustrated _____ with lotus ponds and golden pavilions."
     ],
     "radical": {
       "charIndex": 1,
@@ -6100,7 +8900,17 @@ export const wordPool: PoolWord[] = [
       "icon": "🌳",
       "name": "Wood / Tree",
       "position": "left",
-      "breakdown": "楽 contains 木 (Wood / Tree)"
+      "breakdown": "木 (wood / tree)",
+      "parts": [
+        {
+          "charIndex": 1,
+          "glyph": "木",
+          "icon": "🌳",
+          "name": "Wood / Tree",
+          "meaning": "wood / tree",
+          "position": "left"
+        }
+      ]
     }
   },
   {
@@ -6112,8 +8922,8 @@ export const wordPool: PoolWord[] = [
     "relation": "true_friend",
     "fun_fact": "Literally earth prison; translating Sanskrit Naraka as the fiery punitive underworld realm of karmic retribution.",
     "clues": [
-      "Myths describe _____ as a fiery underworld of karmic punishment.",
-      "Myths describe _____ as a fiery underworld of karmic punishment."
+      "Cautionary tales warned wrongdoers of the trials of _____.",
+      "Cautionary tales warned wrongdoers of the trials of _____."
     ],
     "radical": {
       "charIndex": 0,
@@ -6121,7 +8931,17 @@ export const wordPool: PoolWord[] = [
       "icon": "🌍",
       "name": "Earth / Ground",
       "position": "left",
-      "breakdown": "地 contains 土 (Earth / Ground)"
+      "breakdown": "土 (earth / ground)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "土",
+          "icon": "🌍",
+          "name": "Earth / Ground",
+          "meaning": "earth / ground",
+          "position": "left"
+        }
+      ]
     }
   },
   {
@@ -6133,8 +8953,8 @@ export const wordPool: PoolWord[] = [
     "relation": "true_friend",
     "fun_fact": "Literally turning wheel; depicting the eternal cyclic transmigration of souls across the six realms of existence.",
     "clues": [
-      "Buddhism teaches that souls pass through an endless cycle of _____.",
-      "Buddhism teaches that souls pass through an endless cycle of _____."
+      "The wheel motif symbolizes the continuous turning of _____.",
+      "The wheel motif symbolizes the continuous turning of _____."
     ],
     "radical": {
       "charIndex": 0,
@@ -6142,7 +8962,17 @@ export const wordPool: PoolWord[] = [
       "icon": "🚗",
       "name": "Vehicle",
       "position": "left",
-      "breakdown": "輪 contains 車 (Vehicle)"
+      "breakdown": "車 (vehicle)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "車",
+          "icon": "🚗",
+          "name": "Vehicle",
+          "meaning": "vehicle",
+          "position": "left"
+        }
+      ]
     }
   },
   {
@@ -6154,8 +8984,8 @@ export const wordPool: PoolWord[] = [
     "relation": "true_friend",
     "fun_fact": "The classical phonetic transcription of Sanskrit Nirvana, signifying the ultimate quenching of all worldly suffering and illusion.",
     "clues": [
-      "Meditation aims to free the mind from desire and attain _____.",
-      "Meditation aims to free the mind from desire and attain _____."
+      "Years of quiet practice sought the stillness of _____.",
+      "Years of quiet practice sought the stillness of _____."
     ],
     "radical": {
       "charIndex": 0,
@@ -6175,8 +9005,8 @@ export const wordPool: PoolWord[] = [
     "relation": "true_friend",
     "fun_fact": "Used identically to designate memorial grave plots where ancestors are venerated during annual remembrance festivals.",
     "clues": [
-      "Families brought fresh flowers and incense to clean stones at the _____.",
-      "Families brought fresh flowers and incense to clean stones at the _____."
+      "Stone markers stood shaded by old pines throughout the _____.",
+      "Stone markers stood shaded by old pines throughout the _____."
     ],
     "radical": {
       "charIndex": 0,
@@ -6184,7 +9014,25 @@ export const wordPool: PoolWord[] = [
       "icon": "🌍",
       "name": "Earth / Ground",
       "position": "left",
-      "breakdown": "墓 contains 土 (Earth / Ground)"
+      "breakdown": "土 (earth / ground) + 土 (earth / ground)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "土",
+          "icon": "🌍",
+          "name": "Earth / Ground",
+          "meaning": "earth / ground",
+          "position": "left"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "土",
+          "icon": "🌍",
+          "name": "Earth / Ground",
+          "meaning": "earth / ground",
+          "position": "left"
+        }
+      ]
     }
   },
   {
@@ -6196,8 +9044,8 @@ export const wordPool: PoolWord[] = [
     "relation": "true_friend",
     "fun_fact": "Literally bequeathed words; carries full legal status as a testamentary document and emotional resonance as dying wishes.",
     "clues": [
-      "The lawyer read the late millionaire’s _____ aloud to the heirs.",
-      "The lawyer read the late millionaire’s _____ aloud to the heirs."
+      "The envelope remained sealed until the reading of the _____.",
+      "The envelope remained sealed until the reading of the _____."
     ],
     "radical": {
       "charIndex": 0,
@@ -6217,8 +9065,8 @@ export const wordPool: PoolWord[] = [
     "relation": "true_friend",
     "fun_fact": "Applied identically to financial property inherited from deceased family as well as UNESCO World Heritage sites (sekai isan).",
     "clues": [
-      "The ancient temple complex was named a UNESCO World Heritage _____.",
-      "The ancient temple complex was named a UNESCO World Heritage _____."
+      "Preservation committees work to protect cultural _____.",
+      "Preservation committees work to protect cultural _____."
     ],
     "radical": {
       "charIndex": 0,
@@ -6238,16 +9086,42 @@ export const wordPool: PoolWord[] = [
     "relation": "true_friend",
     "fun_fact": "Deeply respected in East Asian filial piety, honoring preceding generations through seasonal offerings and prayers.",
     "clues": [
-      "During the autumn festival, families honor their departed _____.",
-      "During the autumn festival, families honor their departed _____."
+      "Old family scrolls recorded names of _____ going back centuries.",
+      "Old family scrolls recorded names of _____ going back centuries."
     ],
     "radical": {
       "charIndex": 0,
-      "glyph": "示",
+      "glyph": "礻",
       "icon": "⛩️",
-      "name": "Sacred / Ritual",
+      "name": "Altar (示)",
       "position": "left",
-      "breakdown": "祖 contains 示 (Sacred / Ritual)"
+      "breakdown": "礻 (sacred / ritual) + 且 (ancestral tablet) + 儿 (person / legs)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "礻",
+          "icon": "⛩️",
+          "name": "Altar (示)",
+          "meaning": "sacred / ritual",
+          "position": "left"
+        },
+        {
+          "charIndex": 0,
+          "glyph": "且",
+          "icon": "🪦",
+          "name": "Tablet",
+          "meaning": "ancestral tablet",
+          "position": "right"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "儿",
+          "icon": "🧒",
+          "name": "Person / Legs",
+          "meaning": "person / legs",
+          "position": "whole"
+        }
+      ]
     }
   },
   {
@@ -6259,16 +9133,34 @@ export const wordPool: PoolWord[] = [
     "relation": "true_friend",
     "fun_fact": "Combining children (shi/zǐ) and grandchildren (son/sūn), representing unbroken familial lineage into the future.",
     "clues": [
-      "She hoped her _____ would cherish the family heirlooms for generations.",
-      "She hoped her _____ would cherish the family heirlooms for generations."
+      "He planted oak trees for his _____ to enjoy decades later.",
+      "He planted oak trees for his _____ to enjoy decades later."
     ],
     "radical": {
       "charIndex": 0,
       "glyph": "子",
       "icon": "👶",
       "name": "Child",
-      "position": "left",
-      "breakdown": "子 contains 子 (Child)"
+      "position": "whole",
+      "breakdown": "子 (child) + 子 (child)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "子",
+          "icon": "👶",
+          "name": "Child",
+          "meaning": "child",
+          "position": "whole"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "子",
+          "icon": "👶",
+          "name": "Child",
+          "meaning": "child",
+          "position": "left"
+        }
+      ]
     }
   },
   {
@@ -6280,8 +9172,8 @@ export const wordPool: PoolWord[] = [
     "relation": "true_friend",
     "fun_fact": "The universal social term across both cultures for aunts, uncles, cousins, and in-laws who gather during New Year holidays.",
     "clues": [
-      "Aunts, uncles, and cousins—all the extended _____—gathered for New Year.",
-      "Aunts, uncles, and cousins—all the extended _____—gathered for New Year."
+      "Extra chairs were pulled up when all the _____ arrived.",
+      "Extra chairs were pulled up when all the _____ arrived."
     ],
     "radical": {
       "charIndex": 0,
@@ -6301,16 +9193,26 @@ export const wordPool: PoolWord[] = [
     "relation": "true_friend",
     "fun_fact": "Specifically designates the elder brother of one's father or mother according to classical Confucian kinship taxonomy.",
     "clues": [
-      "My father’s older brother—my _____—took us fishing every summer.",
-      "My father’s older brother—my _____—took us fishing every summer."
+      "We always looked forward to summer visits from my _____.",
+      "We always looked forward to summer visits from my _____."
     ],
     "radical": {
       "charIndex": 1,
       "glyph": "父",
       "icon": "👨",
       "name": "Father / Elder",
-      "position": "top",
-      "breakdown": "父 contains 父 (Father / Elder)"
+      "position": "whole",
+      "breakdown": "父 (father / elder)",
+      "parts": [
+        {
+          "charIndex": 1,
+          "glyph": "父",
+          "icon": "👨",
+          "name": "Father / Elder",
+          "meaning": "father / elder",
+          "position": "whole"
+        }
+      ]
     }
   },
   {
@@ -6322,8 +9224,8 @@ export const wordPool: PoolWord[] = [
     "relation": "true_friend",
     "fun_fact": "The precise female counterpart to oji/bofu, designating one's parent's older sister in legal and family documentation.",
     "clues": [
-      "My father’s older sister—my _____—sent birthday gifts every year.",
-      "My father’s older sister—my _____—sent birthday gifts every year."
+      "Postcards from abroad arrived regularly from my _____.",
+      "Postcards from abroad arrived regularly from my _____."
     ],
     "radical": {
       "charIndex": 1,
@@ -6331,7 +9233,17 @@ export const wordPool: PoolWord[] = [
       "icon": "👨",
       "name": "Father / Elder",
       "position": "top",
-      "breakdown": "母 contains 父 (Father / Elder)"
+      "breakdown": "父 (father / elder)",
+      "parts": [
+        {
+          "charIndex": 1,
+          "glyph": "父",
+          "icon": "👨",
+          "name": "Father / Elder",
+          "meaning": "father / elder",
+          "position": "top"
+        }
+      ]
     }
   },
   {
@@ -6343,16 +9255,26 @@ export const wordPool: PoolWord[] = [
     "relation": "true_friend",
     "fun_fact": "Contrasts with bofu by specifically denoting the younger brother of one's mother or father.",
     "clues": [
-      "My mother’s younger brother—my _____—taught me to ride a bike.",
-      "My mother’s younger brother—my _____—taught me to ride a bike."
+      "My _____ taught me how to skip stones across the lake.",
+      "My _____ taught me how to skip stones across the lake."
     ],
     "radical": {
       "charIndex": 1,
       "glyph": "父",
       "icon": "👨",
       "name": "Father / Elder",
-      "position": "top",
-      "breakdown": "父 contains 父 (Father / Elder)"
+      "position": "whole",
+      "breakdown": "父 (father / elder)",
+      "parts": [
+        {
+          "charIndex": 1,
+          "glyph": "父",
+          "icon": "👨",
+          "name": "Father / Elder",
+          "meaning": "father / elder",
+          "position": "whole"
+        }
+      ]
     }
   },
   {
@@ -6364,8 +9286,8 @@ export const wordPool: PoolWord[] = [
     "relation": "true_friend",
     "fun_fact": "Distinguishes the younger sister of one's mother or father from elder aunts in traditional family tree records.",
     "clues": [
-      "My mother’s younger sister—my _____—baked cookies whenever we visited.",
-      "My mother’s younger sister—my _____—baked cookies whenever we visited."
+      "We stopped by my _____’s house on the way back from school.",
+      "We stopped by my _____’s house on the way back from school."
     ],
     "radical": {
       "charIndex": 1,
@@ -6373,7 +9295,17 @@ export const wordPool: PoolWord[] = [
       "icon": "👨",
       "name": "Father / Elder",
       "position": "top",
-      "breakdown": "母 contains 父 (Father / Elder)"
+      "breakdown": "父 (father / elder)",
+      "parts": [
+        {
+          "charIndex": 1,
+          "glyph": "父",
+          "icon": "👨",
+          "name": "Father / Elder",
+          "meaning": "father / elder",
+          "position": "top"
+        }
+      ]
     }
   },
   {
@@ -6385,16 +9317,42 @@ export const wordPool: PoolWord[] = [
     "relation": "true_friend",
     "fun_fact": "Combines filial collateral branch (cóng) with elder and younger brothers to specify male cousins.",
     "clues": [
-      "My uncle’s two sons are my favorite male _____.",
-      "My uncle’s two sons are my favorite male _____."
+      "All the _____ teamed up for a backyard match at the reunion.",
+      "All the _____ teamed up for a backyard match at the reunion."
     ],
     "radical": {
       "charIndex": 1,
-      "glyph": "儿",
-      "icon": "🧒",
-      "name": "Person / Legs",
-      "position": "whole",
-      "breakdown": "兄 contains 儿 (Person / Legs)"
+      "glyph": "口",
+      "icon": "👄",
+      "name": "Mouth",
+      "position": "top",
+      "breakdown": "口 (mouth / speaking) + 儿 (person / legs) + 弓 (bow / lineage)",
+      "parts": [
+        {
+          "charIndex": 1,
+          "glyph": "口",
+          "icon": "👄",
+          "name": "Mouth",
+          "meaning": "mouth / speaking",
+          "position": "top"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "儿",
+          "icon": "🧒",
+          "name": "Person / Legs",
+          "meaning": "person / legs",
+          "position": "bottom"
+        },
+        {
+          "charIndex": 2,
+          "glyph": "弓",
+          "icon": "🏹",
+          "name": "Bow / Lineage",
+          "meaning": "bow / lineage",
+          "position": "left"
+        }
+      ]
     }
   },
   {
@@ -6406,16 +9364,50 @@ export const wordPool: PoolWord[] = [
     "relation": "true_friend",
     "fun_fact": "The parallel female compound used for daughters of one's aunts and uncles across both family systems.",
     "clues": [
-      "My aunt’s two daughters are my closest female _____.",
-      "My aunt’s two daughters are my closest female _____."
+      "The _____ stayed up late trading stories during the holiday.",
+      "The _____ stayed up late trading stories during the holiday."
     ],
     "radical": {
       "charIndex": 1,
       "glyph": "女",
       "icon": "👩",
-      "name": "Woman / Family",
+      "name": "Woman",
       "position": "left",
-      "breakdown": "姉 contains 女 (Woman / Family)"
+      "breakdown": "女 (woman) + 市 (market / town) + 女 (woman) + 未 (not yet / young)",
+      "parts": [
+        {
+          "charIndex": 1,
+          "glyph": "女",
+          "icon": "👩",
+          "name": "Woman",
+          "meaning": "woman",
+          "position": "left"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "市",
+          "icon": "🏪",
+          "name": "Market",
+          "meaning": "market / town",
+          "position": "right"
+        },
+        {
+          "charIndex": 2,
+          "glyph": "女",
+          "icon": "👩",
+          "name": "Woman",
+          "meaning": "woman",
+          "position": "left"
+        },
+        {
+          "charIndex": 2,
+          "glyph": "未",
+          "icon": "🌱",
+          "name": "Not Yet",
+          "meaning": "not yet / young",
+          "position": "right"
+        }
+      ]
     }
   },
   {
@@ -6427,16 +9419,26 @@ export const wordPool: PoolWord[] = [
     "relation": "true_friend",
     "fun_fact": "Using the righteousness/duty character (gi/yì), indicating kinship established through legal marriage or adoption rather than blood.",
     "clues": [
-      "After the wedding, he became close friends with his _____.",
-      "After the wedding, he became close friends with his _____."
+      "He helped his _____ fix the garden fence after the wedding.",
+      "He helped his _____ fix the garden fence after the wedding."
     ],
     "radical": {
       "charIndex": 1,
       "glyph": "父",
       "icon": "👨",
       "name": "Father / Elder",
-      "position": "top",
-      "breakdown": "父 contains 父 (Father / Elder)"
+      "position": "whole",
+      "breakdown": "父 (father / elder)",
+      "parts": [
+        {
+          "charIndex": 1,
+          "glyph": "父",
+          "icon": "👨",
+          "name": "Father / Elder",
+          "meaning": "father / elder",
+          "position": "whole"
+        }
+      ]
     }
   },
   {
@@ -6448,8 +9450,8 @@ export const wordPool: PoolWord[] = [
     "relation": "true_friend",
     "fun_fact": "The maternal parallel for legally recognized mothers through matrimony or official adoption procedures.",
     "clues": [
-      "She shared family recipes with her supportive _____.",
-      "She shared family recipes with her supportive _____."
+      "She exchanged handwritten recipes with her _____.",
+      "She exchanged handwritten recipes with her _____."
     ],
     "radical": {
       "charIndex": 1,
@@ -6457,7 +9459,17 @@ export const wordPool: PoolWord[] = [
       "icon": "👨",
       "name": "Father / Elder",
       "position": "top",
-      "breakdown": "母 contains 父 (Father / Elder)"
+      "breakdown": "父 (father / elder)",
+      "parts": [
+        {
+          "charIndex": 1,
+          "glyph": "父",
+          "icon": "👨",
+          "name": "Father / Elder",
+          "meaning": "father / elder",
+          "position": "top"
+        }
+      ]
     }
   },
   {
@@ -6469,8 +9481,8 @@ export const wordPool: PoolWord[] = [
     "relation": "true_friend",
     "fun_fact": "Practiced widely in Japanese merchant families (muko-yoshi) and Chinese lineages to preserve house names and businesses.",
     "clues": [
-      "The couple welcomed their newly _____ into the family home.",
-      "The couple welcomed their newly _____ into the family home."
+      "Official papers finalized the welcome for their _____.",
+      "Official papers finalized the welcome for their _____."
     ],
     "radical": {
       "charIndex": 0,
@@ -6478,7 +9490,25 @@ export const wordPool: PoolWord[] = [
       "icon": "🍜",
       "name": "Food",
       "position": "left",
-      "breakdown": "養 contains 飠 (Food)"
+      "breakdown": "飠 (food) + 子 (child)",
+      "parts": [
+        {
+          "charIndex": 0,
+          "glyph": "飠",
+          "icon": "🍜",
+          "name": "Food",
+          "meaning": "food",
+          "position": "left"
+        },
+        {
+          "charIndex": 1,
+          "glyph": "子",
+          "icon": "👶",
+          "name": "Child",
+          "meaning": "child",
+          "position": "whole"
+        }
+      ]
     }
   }
 ];

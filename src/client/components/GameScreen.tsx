@@ -41,7 +41,6 @@ export function GameScreen() {
   const handleStart = (dir: Direction, practice = false) => {
     setDirection(dir);
     game.startGame(practice);
-    sound.playCardSwoosh();
   };
 
   const handleSelect = (idx: number) => {
@@ -55,7 +54,6 @@ export function GameScreen() {
 
   const handlePlayAgain = () => {
     game.startGame(true);
-    sound.playCardSwoosh();
   };
 
   const handleShare = (onStatus: (status: "loading" | "success" | "error", error?: string) => void) => {
@@ -87,7 +85,7 @@ export function GameScreen() {
   const cardStats = game.daily.stats?.[`card_${game.currentCard}`];
 
   return (
-    <div className="min-h-[100dvh] overflow-y-auto flex flex-col">
+    <div className="h-[100dvh] overflow-y-auto flex flex-col">
       {game.phase === "start" && (
         <StartScreen
           puzzleNumber={game.daily.puzzleNumber}
@@ -99,7 +97,8 @@ export function GameScreen() {
         <div className="flex-1 min-h-0 flex flex-col items-center justify-between p-2.5 sm:p-4 gap-2">
           <CardView
             card={currentCard}
-            direction={direction}
+            direction={game.effectiveDirection}
+            score={game.score}
             timer={game.timer}
             timerEnabled={game.timerEnabled}
             onToggleTimer={game.toggleTimer}
@@ -113,17 +112,18 @@ export function GameScreen() {
             canAskSubreddit={!game.lifelinesUsed.askSubreddit}
             showRadicalOverlay={game.showRadicalOverlay}
             showClues={game.showClues}
+            showCommunityStats={game.showCommunityStats}
             communityStats={cardStats}
             directionMode={direction}
           />
           <div className="shrink-0 w-full p-1 sm:p-2">
             <ChoiceButtons
               card={currentCard}
-              direction={direction}
+              direction={game.effectiveDirection}
               eliminatedIndices={game.eliminatedIndices}
               onSelect={handleSelect}
               disabled={game.revealed}
-              stats={cardStats}
+              stats={game.showCommunityStats ? (cardStats ?? {}) : undefined}
             />
           </div>
         </div>
@@ -135,7 +135,7 @@ export function GameScreen() {
             selectedIdx={game.answers[game.answers.length - 1]?.choiceIdx ?? -1}
             correct={game.answers[game.answers.length - 1]?.correct ?? false}
             stats={cardStats}
-            directionMode={direction}
+            directionMode={game.effectiveDirection}
             onNext={game.nextCard}
             isLastCard={game.currentCard === 4}
           />

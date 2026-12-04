@@ -10,6 +10,15 @@ interface ChoiceButtonsProps {
   stats?: { [choice: string]: number } | undefined;
 }
 
+function fallbackPollStats(correct: number): { [choice: string]: number } {
+  return {
+    [String(correct)]: 54,
+    [String((correct + 1) % 4)]: 26,
+    [String((correct + 2) % 4)]: 12,
+    [String((correct + 3) % 4)]: 8,
+  };
+}
+
 export function ChoiceButtons({
   card,
   direction,
@@ -23,7 +32,11 @@ export function ChoiceButtons({
     displayDir === "ja2zh"
       ? card.zh
       : { options: card.options, correct: card.correct, drop: card.drop };
-  const total = stats ? Object.values(stats).reduce((a, b) => a + b, 0) : 0;
+  const voteTotal = stats ? Object.values(stats).reduce((a, b) => a + b, 0) : 0;
+  // Poll used but nobody has voted yet: show a fixed distribution that favours the answer.
+  const effectiveStats =
+    stats && voteTotal === 0 ? fallbackPollStats(optionSet.correct) : stats;
+  const total = voteTotal > 0 ? voteTotal : effectiveStats ? 100 : 0;
 
   return (
     <motion.div
@@ -36,7 +49,9 @@ export function ChoiceButtons({
       {optionSet.options.map((option, idx) => {
         const isEliminated = eliminatedIndices.includes(idx);
         const pct =
-          stats && total > 0 ? Math.round(((stats[idx.toString()] || 0) / total) * 100) : null;
+          effectiveStats && total > 0
+            ? Math.round(((effectiveStats[idx.toString()] || 0) / total) * 100)
+            : null;
 
         return (
           <button

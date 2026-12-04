@@ -6,6 +6,24 @@ export type OptionSet = {
   drop: number[];
 };
 
+export type RadicalPosition = "left" | "right" | "top" | "bottom" | "whole";
+export type RadicalPart = {
+  charIndex: number;
+  glyph: string;
+  icon: string;
+  name: string;
+  meaning: string;
+  position: RadicalPosition;
+};
+export type RadicalInfo = {
+  charIndex: number;
+  glyph: string;
+  icon: string;
+  name: string;
+  position: RadicalPosition;
+  breakdown: string;
+  parts?: RadicalPart[];
+};
 export interface Word {
   id: number;
   form: string;
@@ -22,14 +40,7 @@ export interface Word {
   by?: string;
   trap?: boolean;
   clues?: [string, string];
-  radical?: {
-    charIndex: number;
-    glyph: string;
-    icon: string;
-    name: string;
-    position: "left" | "top" | "whole";
-    breakdown: string;
-  };
+  radical?: RadicalInfo;
 }
 
 export type RoundContent = OptionSet & {

@@ -28,28 +28,37 @@ export function EndScreen({ score, streak, answers, daily, onShare, onPlayAgain 
   };
 
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center px-4 py-12" style={{ background: 'var(--scene)' }}>
-      <div className="glass rounded-3xl p-8 sm:p-12 max-w-lg w-full text-center space-y-8">
-        {/* Victory/Defeat - Gold gradient Cormorant */}
-        <h1 className="font-display text-4xl sm:text-5xl font-bold gold-text">
+    <div
+      className="h-full w-full flex flex-col items-center justify-center px-3 py-3 overflow-y-auto"
+      style={{ background: "var(--scene)" }}
+    >
+      <div className="glass rounded-2xl p-5 sm:p-7 max-w-md w-full text-center space-y-4">
+        <h1 className="font-display text-3xl sm:text-4xl font-bold gold-text">
           {score === 500 ? "Perfect!" : score >= 300 ? "Good Job!" : "Keep Learning!"}
         </h1>
 
-        {/* Similarity Meter - glass progress bar */}
-        <motion.div className="glass rounded-xl p-6 space-y-4" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.2 }}>
-          <p className="font-sans text-xs uppercase tracking-wide text-gold/60">Similarity</p>
-          
-          <div className="relative h-3 bg-paper-ink/10 rounded-full overflow-hidden">
+        {/* Similarity Meter */}
+        <motion.div
+          className="glass rounded-xl p-4 space-y-2.5 text-white"
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.4 }}
+        >
+          <div className="flex items-center justify-between text-xs uppercase tracking-wider text-gold font-bold">
+            <span>Similarity</span>
+            <span>{sim.pct}%</span>
+          </div>
+
+          <div className="relative h-2.5 bg-white/15 rounded-full overflow-hidden">
             <motion.div
-              className="similarity-fill"
+              className="h-full rounded-full bg-primary"
               initial={{ width: 0 }}
               animate={{ width: `${sim.pct}%` }}
-              transition={{ duration: 1.2, ease: [0.25, 0.1, 0.25, 1] }}
+              transition={{ duration: 0.9, ease: [0.25, 0.1, 0.25, 1] }}
             />
           </div>
-          
-          {/* Breakdown sentence from existing similarity() helper */}
-          <p className="font-sans text-sm text-paper-ink/80 leading-relaxed">
+
+          <p className="font-sans text-xs sm:text-sm text-white/90 leading-snug">
             {score === 500
               ? "Perfect harmony — every meaning aligned across both languages."
               : score >= 300
@@ -59,55 +68,52 @@ export function EndScreen({ score, streak, answers, daily, onShare, onPlayAgain 
         </motion.div>
 
         {/* Scorecard Box */}
-        <motion.div className="glass rounded-xl p-4 space-y-2" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.4 }}>
+        <motion.div
+          className="glass rounded-xl p-4 space-y-2 text-white"
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.4, delay: 0.1 }}
+        >
           <div className="flex justify-between font-sans text-sm">
-            <span className="text-paper-ink/60">Score</span>
+            <span className="text-white/80">Score</span>
             <span className="font-bold text-gold">{score}/500</span>
           </div>
           <div className="flex justify-between font-sans text-sm">
-            <span className="text-paper-ink/60">Streak</span>
-            <span className="font-bold text-gold">{streak} day{streak !== 1 ? "s" : ""}</span>
+            <span className="text-white/80">Streak</span>
+            <span className="font-bold text-gold">
+              {streak} day{streak !== 1 ? "s" : ""}
+            </span>
           </div>
-          <div className="flex justify-between font-sans text-sm">
-            <span className="text-paper-ink/60">Emoji</span>
+          <div className="flex justify-between items-center font-sans text-sm">
+            <span className="text-white/80">Results</span>
             <span className="font-mono text-base">{emoji}</span>
           </div>
         </motion.div>
 
         {/* Gold Share Button */}
-        <motion.button
+        <button
+          type="button"
           onClick={handleShare}
           disabled={shareStatus !== "idle"}
-          className="w-full bg-primary text-primary-foreground font-sans font-semibold py-3.5 rounded-full text-base shadow-[0_4px_20px_-4px_oklch(0.78_0.13_80/0.5)] hover:shadow-[0_6px_30px_-6px_oklch(0.78_0.13_80/0.7)] transition-all duration-200 focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-          whileHover={{ scale: 1.02 }}
-          whileTap={{ scale: 0.98 }}
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.6 }}
+          className="w-full cursor-pointer bg-primary text-primary-foreground font-sans font-semibold py-3 rounded-full text-sm sm:text-base shadow-[0_4px_20px_-4px_oklch(0.78_0.13_80/0.5)] hover:brightness-110 transition-all"
         >
           {shareStatus === "loading" && "Posting..."}
           {shareStatus === "success" && "✅ Shared to Comments!"}
           {shareStatus === "error" && "❌ Failed — Tap to Retry"}
           {shareStatus === "idle" && "Share Score to Comments"}
-        </motion.button>
-        
-        {shareStatus === "error" && (
-          <p className="text-xs text-rose-500 text-center">{shareError}</p>
-        )}
+        </button>
 
-{/* Gold Play Again Button */}
-        <motion.button
+        {shareStatus === "error" && <p className="text-xs text-rose-400 text-center">{shareError}</p>}
+
+        {/* Gold Play Again Button */}
+        <button
+          type="button"
           onClick={onPlayAgain}
-          className="w-full border-2 border-primary text-primary font-sans font-semibold py-3.5 rounded-full text-base hover:bg-primary/10 transition-colors"
-          whileHover={{ scale: 1.02 }}
-          whileTap={{ scale: 0.98 }}
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.8 }}
           data-testid="play-again-button"
+          className="w-full cursor-pointer border-2 border-primary text-primary font-sans font-semibold py-2.5 rounded-full text-sm sm:text-base hover:bg-primary/15 transition-colors"
         >
           Play Again
-        </motion.button>
+        </button>
       </div>
     </div>
   );

@@ -232,3 +232,23 @@
   .cine-grain, .cine-haze, .cine-tension, .camera-push { animation: none; }
 }
 
+/* Tandem Felt & Gold Custom Scrollbar */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: oklch(0.78 0.13 80 / 45%) oklch(0.14 0.03 160);
+}
+*::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+*::-webkit-scrollbar-track {
+  background: oklch(0.14 0.03 160);
+}
+*::-webkit-scrollbar-thumb {
+  background: oklch(0.78 0.13 80 / 45%);
+  border-radius: 9999px;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: oklch(0.78 0.13 80 / 75%);
+}
+

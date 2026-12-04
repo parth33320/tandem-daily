@@ -22,11 +22,13 @@ function isFalseFriend(word: Word): boolean {
 }
 
 function getSeededRandom(seed: number) {
-  let s = seed >>> 0;
+  // xorshift32; a zero state would stay zero forever, so start from 1 instead.
+  let s = seed >>> 0 || 1;
   return () => {
-    s = Math.imul(s ^ (s << 13), 0x5bd1e995) >>> 0;
-    s = Math.imul(s ^ (s >> 17), 0x5bd1e995) >>> 0;
-    return s;
+    s ^= s << 13;
+    s ^= s >>> 17;
+    s ^= s << 5;
+    return s >>> 0;
   };
 }
 

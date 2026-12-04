@@ -49,6 +49,35 @@ const TIMER_DURATION = 15;
 const LIFELINE_PAUSE_MS = 2000;
 const DAILY_FETCH_TIMEOUT_MS = 8000;
 
+const getActiveOptionSet = (card: NonNullable<DailyResponse["cards"][number]>, dir: Direction) =>
+  dir === "ja2zh" ? card.zh : { options: card.options, correct: card.correct, drop: card.drop };
+/** "I speak neither" (en) plays each card as zh2ja or ja2zh, chosen from the game seed. */
+export function resolveEffectiveDirection(
+  dir: Direction,
+  seed: number | undefined,
+  cardIdx: number
+): "zh2ja" | "ja2zh" {
+  if (dir === "zh2ja" || dir === "ja2zh") return dir;
+  let x = ((seed ?? 1) ^ Math.imul(cardIdx + 1, 2654435761)) >>> 0;
+  // murmur3 fmix32: without it the low bit is just seed^cardIdx parity, giving only
+  // two possible zh/ja patterns for a whole game.
+  x ^= x >>> 16;
+  x = Math.imul(x, 0x85ebca6b);
+  x ^= x >>> 13;
+  x = Math.imul(x, 0xc2b2ae35);
+  x ^= x >>> 16;
+  return ((x >>> 0) & 1) === 0 ? "zh2ja" : "ja2zh";
+}
+
+export function createRandomSeed(): number {
+  if (typeof crypto !== "undefined" && typeof crypto.getRandomValues === "function") {
+    const buf = new Uint32Array(1);
+    crypto.getRandomValues(buf);
+    return ((buf[0] ?? 0) >>> 0) || 1;
+  }
+  return ((Math.floor(Math.random() * 0xffffffff) ^ Date.now()) >>> 0) || 1;
+}
+
 export function useDailyGame(direction: Direction) {
   const [state, setState] = useState<UseDailyGameState>({
     loading: true,
@@ -87,6 +116,13 @@ export function useDailyGame(direction: Direction) {
   useEffect(() => {
     directionRef.current = direction;
   }, [direction]);
+
+  /** The zh2ja/ja2zh direction the current card is played in (en resolves per card). */
+  const currentEffectiveDirection = useCallback(
+    () =>
+      resolveEffectiveDirection(directionRef.current, stateRef.current._practiceSeed, stateRef.current.currentCard),
+    []
+  );
 
   const clearTimers = useCallback(() => {
     if (timerRef.current) {
@@ -156,8 +192,10 @@ export function useDailyGame(direction: Direction) {
     if (state.pendingStartGame && state.daily) {
       const seed = state._practiceSeed;
       const practice = state.pendingPractice;
+      const newCards = dealDailyCards(state.daily.puzzleNumber, directionRef.current, WORDS, seed ?? Date.now());
       setState((s) => ({
         ...s,
+        daily: s.daily ? { ...s.daily, cards: newCards } : s.daily,
         phase: "playing",
         currentCard: 0,
         score: 0,
@@ -189,12 +227,10 @@ export function useDailyGame(direction: Direction) {
   const startGame = useCallback(
     (practice = false) => {
       clearTimers();
-      const seed = practice ? Date.now() : undefined;
+      const seed = createRandomSeed();
       setState((s) => {
         if (s.daily) {
-          const newCards = practice
-            ? dealDailyCards(s.daily.puzzleNumber, directionRef.current, WORDS, seed)
-            : s.daily.cards;
+          const newCards = dealDailyCards(s.daily.puzzleNumber, directionRef.current, WORDS, seed);
           return {
             ...s,
             phase: "playing",
@@ -252,7 +288,8 @@ export function useDailyGame(direction: Direction) {
       clearTimers();
       const card = daily.cards[currentCard];
       if (!card) return;
-      const correct = choiceIdx === card.correct;
+      const activeSet = getActiveOptionSet(card, currentEffectiveDirection());
+      const correct = choiceIdx === activeSet.correct;
       const points = calculateRoundPoints(correct, usedHints, lifelinesUsed);
 
       setState((s) => ({
@@ -262,7 +299,7 @@ export function useDailyGame(direction: Direction) {
         answers: [...s.answers, { cardIdx: s.currentCard, choiceIdx, correct }],
       }));
     },
-    [clearTimers, calculateRoundPoints]
+    [clearTimers, calculateRoundPoints, currentEffectiveDirection]
   );
 
   const useHint = useCallback((hint: "eliminate") => {
@@ -272,7 +309,8 @@ export function useDailyGame(direction: Direction) {
     const card = daily.cards[currentCard];
     if (!card) return;
     if (hint === "eliminate") {
-      const wrong = [0, 1, 2, 3].filter((i) => i !== card.correct);
+      const activeSet = getActiveOptionSet(card, currentEffectiveDirection());
+      const wrong = [0, 1, 2, 3].filter((i) => i !== activeSet.correct);
       const keep = wrong[Math.floor(Math.random() * wrong.length)];
       const newEliminated = wrong.filter((i) => i !== keep);
       setState((s) => ({
@@ -281,7 +319,7 @@ export function useDailyGame(direction: Direction) {
         eliminatedIndices: newEliminated,
       }));
     }
-  }, []);
+  }, [currentEffectiveDirection]);
 
   const useLifeline = useCallback(
     (type: "fiftyFifty" | "xray" | "twentyQuestions" | "askSubreddit") => {
@@ -293,7 +331,8 @@ export function useDailyGame(direction: Direction) {
 
       if (type === "fiftyFifty") {
         if (lifelinesUsed.fiftyFifty) return;
-        const wrong = [0, 1, 2, 3].filter((i) => i !== card.correct);
+        const activeSet = getActiveOptionSet(card, currentEffectiveDirection());
+      const wrong = [0, 1, 2, 3].filter((i) => i !== activeSet.correct);
         const keep = wrong[Math.floor(Math.random() * wrong.length)];
         const newEliminated = wrong.filter((i) => i !== keep);
         setState((s) => ({
@@ -312,7 +351,7 @@ export function useDailyGame(direction: Direction) {
         pauseTimer();
       } else if (type === "twentyQuestions") {
         if (lifelinesUsed.twentyQuestions >= MAX_TWENTY_QUESTIONS) return;
-        const hintIdx = directionRef.current === "ja2zh" ? 1 : 0;
+        const hintIdx = currentEffectiveDirection() === "ja2zh" ? 1 : 0;
         const sentence = card.word.clues?.[hintIdx] || card.word.clues?.[0] || "";
         setState((s) => ({
           ...s,
@@ -330,7 +369,7 @@ export function useDailyGame(direction: Direction) {
         pauseTimer();
       }
     },
-    [pauseTimer]
+    [pauseTimer, currentEffectiveDirection]
   );
 
   const toggleTimer = useCallback(() => {
@@ -466,6 +505,7 @@ export function useDailyGame(direction: Direction) {
 
   return {
     ...state,
+    effectiveDirection: resolveEffectiveDirection(direction, state._practiceSeed, state.currentCard),
     fetchDaily,
     startGame,
     selectAnswer,

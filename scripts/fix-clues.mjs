@@ -76,32 +76,124 @@ for (const group of RADICAL_GROUPS) {
   }
 }
 
+const LEFT_FORM = {
+  '示': '礻',
+  '水': '氵',
+  '手': '扌',
+  '人': '亻',
+  '心': '忄',
+  '食': '飠',
+  '金': '钅',
+};
+
+// Hand-authored semantic components for characters whose halves each carry meaning.
+// Order matters: the X-Ray overlay flashes parts in this order.
+const CHAR_PARTS = {
+  '兄': [
+    { glyph: '口', icon: '👄', name: 'Mouth', meaning: 'mouth / speaking', position: 'top' },
+    { glyph: '儿', icon: '🧒', name: 'Person / Legs', meaning: 'person / legs', position: 'bottom' },
+  ],
+  '祖': [
+    { glyph: '礻', icon: '⛩️', name: 'Altar (示)', meaning: 'sacred / ritual', position: 'left' },
+    { glyph: '且', icon: '🪦', name: 'Tablet', meaning: 'ancestral tablet', position: 'right' },
+  ],
+  '休': [
+    { glyph: '亻', icon: '🧍', name: 'Person (人)', meaning: 'person', position: 'left' },
+    { glyph: '木', icon: '🌳', name: 'Tree', meaning: 'tree / rest', position: 'right' },
+  ],
+  '海': [
+    { glyph: '氵', icon: '💧', name: 'Water (水)', meaning: 'water', position: 'left' },
+    { glyph: '毎', icon: '🌊', name: 'Every', meaning: 'vast / every', position: 'right' },
+  ],
+  '湯': [
+    { glyph: '氵', icon: '💧', name: 'Water (水)', meaning: 'water', position: 'left' },
+    { glyph: '昜', icon: '☀️', name: 'Sun / Heat', meaning: 'heat / warmth', position: 'right' },
+  ],
+  '思': [
+    { glyph: '田', icon: '🧠', name: 'Brain / Field', meaning: 'head / field', position: 'top' },
+    { glyph: '心', icon: '❤️', name: 'Heart / Mind', meaning: 'heart / mind', position: 'bottom' },
+  ],
+  '熱': [
+    { glyph: '埶', icon: '🌡️', name: 'Heat', meaning: 'warmth', position: 'top' },
+    { glyph: '灬', icon: '🔥', name: 'Fire (火)', meaning: 'fire / flames', position: 'bottom' },
+  ],
+  '校': [
+    { glyph: '木', icon: '🌳', name: 'Wood', meaning: 'wood / building', position: 'left' },
+    { glyph: '交', icon: '🤝', name: 'Cross', meaning: 'exchange / learn', position: 'right' },
+  ],
+  '話': [
+    { glyph: '言', icon: '💬', name: 'Speech', meaning: 'words / speech', position: 'left' },
+    { glyph: '舌', icon: '👅', name: 'Tongue', meaning: 'tongue / speak', position: 'right' },
+  ],
+  '姉': [
+    { glyph: '女', icon: '👩', name: 'Woman', meaning: 'woman', position: 'left' },
+    { glyph: '市', icon: '🏪', name: 'Market', meaning: 'market / town', position: 'right' },
+  ],
+  '妹': [
+    { glyph: '女', icon: '👩', name: 'Woman', meaning: 'woman', position: 'left' },
+    { glyph: '未', icon: '🌱', name: 'Not Yet', meaning: 'not yet / young', position: 'right' },
+  ],
+  '娘': [
+    { glyph: '女', icon: '👩', name: 'Woman', meaning: 'woman', position: 'left' },
+    { glyph: '良', icon: '✨', name: 'Good', meaning: 'good / fine', position: 'right' },
+  ],
+  '好': [
+    { glyph: '女', icon: '👩', name: 'Woman', meaning: 'woman / mother', position: 'left' },
+    { glyph: '子', icon: '👶', name: 'Child', meaning: 'child', position: 'right' },
+  ],
+  '明': [
+    { glyph: '日', icon: '☀️', name: 'Sun', meaning: 'sun', position: 'left' },
+    { glyph: '月', icon: '🌙', name: 'Moon', meaning: 'moon', position: 'right' },
+  ],
+};
+
+// Only real components become parts: a hand-authored CHAR_PARTS split, or the
+// single known radical. Never a synthetic pill that repeats the whole character.
 function getRadicalInfo(kanji) {
+  const allParts = [];
   for (let i = 0; i < kanji.length; i++) {
     const ch = kanji[i];
+    if (CHAR_PARTS[ch]) {
+      for (const p of CHAR_PARTS[ch]) allParts.push({ charIndex: i, ...p });
+      continue;
+    }
     const hit = CHAR_TO_RADICAL.get(ch);
     if (hit) {
-      return {
+      const alt = LEFT_FORM[hit.glyph];
+      const displayGlyph = alt && !ch.includes(hit.glyph) ? `${alt}/${hit.glyph}` : hit.glyph;
+      allParts.push({
         charIndex: i,
-        glyph: hit.glyph,
+        glyph: displayGlyph,
         icon: hit.icon,
         name: hit.name,
-        position: hit.position,
-        breakdown: `${ch} contains ${hit.glyph} (${hit.name})`,
-      };
+        meaning: hit.name.toLowerCase(),
+        // A character that *is* its radical (車, 父, 子) lights up whole, not half.
+        position: ch === hit.glyph ? 'whole' : hit.position,
+      });
     }
   }
-  const first = kanji[0] || '';
+  if (allParts.length === 0) {
+    const first = kanji[0] || '';
+    return {
+      charIndex: 0,
+      glyph: first,
+      icon: '\u{1F50D}',
+      name: 'Root Form',
+      position: 'whole',
+      breakdown: `${first} carries the core character meaning`,
+    };
+  }
+  const primary = allParts[0];
   return {
-    charIndex: 0,
-    glyph: first,
-    icon: '🔍',
-    name: 'Root Form',
-    position: 'whole',
-    breakdown: `${first} carries the core character meaning`,
+    charIndex: primary.charIndex,
+    glyph: primary.glyph,
+    icon: primary.icon,
+    name: primary.name,
+    position: primary.position,
+    breakdown: allParts.map((p) => `${p.glyph} (${p.meaning})`).join(' + '),
+    parts: allParts,
   };
 }
-
 let missing = 0;
 wordPool.forEach((w) => {
   const pair = ALL_SENTENCES[w.id];
@@ -115,7 +207,9 @@ wordPool.forEach((w) => {
   w.radical = getRadicalInfo(w.kanji);
 });
 
-const out = `export type PoolRelation = "true_friend" | "false_friend" | "half_friend";
+const out = `import type { RadicalInfo } from "./game/content";
+
+export type PoolRelation = "true_friend" | "false_friend" | "half_friend";
 
 export interface PoolWord {
   id: number;
@@ -126,7 +220,7 @@ export interface PoolWord {
   relation: PoolRelation;
   fun_fact: string;
   clues: [string, string];
-  radical?: { charIndex: number; glyph: string; icon: string; name: string; position: "left" | "top" | "whole"; breakdown: string; };
+  radical?: RadicalInfo;
 }
 
 export const wordPool: PoolWord[] = ${JSON.stringify(wordPool, null, 2)};

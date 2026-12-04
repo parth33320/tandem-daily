@@ -1,3 +1,4 @@
+import type { RadicalInfo } from "./game/content";
 export type Direction = "zh2ja" | "ja2zh" | "en";
 
 export type OptionSet = {
@@ -22,14 +23,7 @@ export interface Word {
   by?: string;
   trap?: boolean;
   clues?: [string, string];
-  radical?: {
-    charIndex: number;
-    glyph: string;
-    icon: string;
-    name: string;
-    position: "left" | "top" | "whole";
-    breakdown: string;
-  };
+  radical?: RadicalInfo;
 }
 
 export type RoundContent = OptionSet & {

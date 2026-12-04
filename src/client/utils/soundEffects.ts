@@ -53,25 +53,7 @@ function tone(
   o.stop(t + dur + 0.02);
 }
 
-export function playSwoosh(): void {
-  const a = audio();
-  if (!a || muted) return;
-  const len = Math.floor(a.sampleRate * 0.35);
-  const buf = a.createBuffer(1, len, a.sampleRate);
-  const d = buf.getChannelData(0);
-  for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / len);
-  const src = a.createBufferSource();
-  src.buffer = buf;
-  const f = a.createBiquadFilter();
-  f.type = "bandpass";
-  f.Q.value = 1.2;
-  f.frequency.setValueAtTime(3000, a.currentTime);
-  f.frequency.exponentialRampToValueAtTime(400, a.currentTime + 0.35);
-  const g = a.createGain();
-  g.gain.value = 0.35;
-  src.connect(f).connect(g).connect(a.destination);
-  src.start();
-}
+export function playSwoosh(): void {}
 
 export function playTick(): void {
   tone(1500, 0, 0.05, { type: "square", gain: 0.08 });

@@ -3,7 +3,6 @@ import { KanjiRadicalDisplay } from "./KanjiRadicalDisplay";
 import { TargetLanguagePrompt } from "./TargetLanguagePrompt";
 import { TrapBadge } from "./TrapBadge";
 import { CluesDisplay } from "./CluesDisplay";
-import { CommunityStatsDisplay } from "./CommunityStatsDisplay";
 import { LifelineBar } from "./LifelineBar";
 
 interface CardViewProps {
@@ -22,8 +21,11 @@ interface CardViewProps {
   canAskSubreddit: boolean;
   showRadicalOverlay: boolean;
   showClues: string[];
+  showCommunityStats: boolean;
   communityStats: { [choice: string]: number } | undefined;
   directionMode: "zh2ja" | "ja2zh" | "en";
+  /** Points banked so far this game. */
+  score: number;
 }
 
 export function CardView({
@@ -42,23 +44,32 @@ export function CardView({
   canAskSubreddit,
   showRadicalOverlay,
   showClues,
-  communityStats,
   directionMode,
+  score,
 }: CardViewProps) {
   const displayDir = direction === "en" ? "zh2ja" : direction;
   const targetWord = displayDir === "zh2ja" ? card.word.form : card.word.zhForm;
-  const totalVotes = communityStats ? Object.values(communityStats).reduce((a, b) => a + b, 0) : 0;
 
   const isEnMode = directionMode === "en";
   const isFalseFriend = card.word.relation === "false";
   const radical = card.word.radical;
 
+  // Mirrors useDailyGame's LIFELINE_COSTS: what a correct answer on this card is still worth.
+  const currentWorth = Math.max(
+    0,
+    100 -
+      (!canFiftyFifty ? 20 : 0) -
+      (!canXRay && showRadicalOverlay ? 20 : 0) -
+      (!canTwentyQuestions ? 15 : 0) -
+      (!canAskSubreddit ? 20 : 0)
+  );
+
   return (
     <div className="flex flex-col items-center gap-2 w-full max-w-md">
-      {/* Timer readout + Android toggle switch with hover tooltip */}
-      <div className="flex items-center justify-center gap-2.5 mb-1">
+      {/* Top HUD: Timer + Toggle + Dynamic Card Worth + Cumulative Score */}
+      <div className="flex flex-wrap items-center justify-center gap-2 mb-1">
         <span
-          className={`text-xs sm:text-sm font-bold px-3 py-1 rounded-full bg-black/45 border border-white/15 ${
+          className={`text-xs font-bold px-2.5 py-1 rounded-full bg-black/45 border border-white/15 ${
             timerEnabled && timer <= 5 && timer > 0 ? "text-red-400 animate-pulse" : "text-white"
           }`}
         >
@@ -90,16 +101,32 @@ export function CardView({
             {timerEnabled ? "Timer enabled — click to turn off" : "Timer disabled — click to turn on"}
           </div>
         </div>
+
+        <span
+          data-testid="card-worth-pill"
+          className="text-xs font-bold px-2.5 py-1 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-200"
+        >
+          +{currentWorth} pts
+        </span>
+
+        <span
+          data-testid="cumulative-score-pill"
+          className="text-xs font-bold px-2.5 py-1 rounded-full bg-black/45 border border-white/15 text-white"
+        >
+          Score: {score}/500
+        </span>
       </div>
 
       <div className="w-full paper-card rounded-2xl p-3.5 sm:p-5 relative" data-testid="question-card">
-        <TargetLanguagePrompt direction={direction} directionMode={directionMode} />
+        {/* `direction` is already resolved to zh2ja/ja2zh, so en mode shows the card's real target language. */}
+        <TargetLanguagePrompt direction={direction} directionMode={direction} />
 
         <div className="flex items-center justify-center mb-3 relative">
           <KanjiRadicalDisplay
             word={radical ? { form: targetWord, radical } : { form: targetWord }}
             {...(radical ? { radical } : {})}
             showOverlay={showRadicalOverlay}
+            visualOnlyPreview={directionMode === "en"}
             className="font-[Noto_Serif_JP] text-4xl sm:text-5xl"
           />
         </div>
@@ -107,12 +134,6 @@ export function CardView({
         <TrapBadge isEnMode={isEnMode} isFalseFriend={isFalseFriend} />
 
         <CluesDisplay clues={showClues} />
-
-        <CommunityStatsDisplay
-          options={card.options}
-          stats={communityStats}
-          totalVotes={totalVotes}
-        />
 
         <LifelineBar
           canFiftyFifty={canFiftyFifty}
