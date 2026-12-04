@@ -25,11 +25,11 @@ describe("analyzeWordRadicals", () => {
   });
 
   it("shows the variant form next to the base radical", () => {
-    // A wrapper radical now also emits its inner body as a second pulse.
-    expect(glyphsAt("池", 0)).toEqual(["氵/水", "池"]);
-    expect(glyphsAt("神", 0)).toEqual(["礻/示", "神"]);
-    // A radical with no variant form keeps the base glyph alone (plus inner body).
-    expect(glyphsAt("森", 0)).toEqual(["木", "森"]);
+    expect(glyphsAt("池", 0)).toEqual(["氵/水"]);
+    // 神 has an explicit split (礻 + 申) rather than the variant-form pill.
+    expect(glyphsAt("神", 0)).toEqual(["礻", "申"]);
+    // A radical with no variant form keeps the base glyph alone.
+    expect(glyphsAt("森", 0)).toEqual(["木"]);
   });
 
   it("lights a character that is its own radical as a whole glyph", () => {
@@ -51,7 +51,7 @@ describe("analyzeWordRadicals", () => {
     const info = analyzeWordRadicals("電話");
     expect(new Set(info.parts.map((p) => p.charIndex))).toEqual(new Set([0, 1]));
     expect(info.charIndex).toBe(0);
-    expect(info.breakdown).toBe("雨 (rain / weather) + 電 (character body) + 言 (words / speech) + 舌 (tongue / speak)");
+    expect(info.breakdown).toBe("雨 (rain / weather) + 言 (words / speech) + 舌 (tongue / speak)");
   });
 
   it("is deterministic and handles the empty string", () => {

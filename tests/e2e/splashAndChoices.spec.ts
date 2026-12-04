@@ -176,36 +176,4 @@ test.describe('Tandem Daily - Splash & Choice Layout', () => {
     expect(errors).toEqual([]);
   });
 
-  test('Poll lifeline shows % pills on the answer buttons with a fallback distribution', async ({ page }) => {
-    const errors: string[] = [];
-    page.on('pageerror', (err) => errors.push(err.message));
-
-    await page.addInitScript(() => {
-      (window as unknown as Record<string, unknown>).__DEVIT_WEB_CLIENT__ = {
-        requestExpandedMode: () => {},
-        navigateTo: () => {},
-        showToast: () => {},
-        showForm: () => {},
-      };
-      (window as unknown as Record<string, unknown>).__TEST_PAUSE_TIMER__ = true;
-    });
-
-    await page.goto('/game.html', { waitUntil: 'domcontentloaded' });
-    await page.locator('[data-testid="start-button"]').waitFor({ state: 'visible', timeout: 15000 });
-    await page.locator('[data-testid="start-button"]').click();
-    await expect(page.locator('[data-testid="question-card"]')).toBeVisible({ timeout: 10000 });
-
-    const poll = page.locator('[data-testid="lifeline-poll"]');
-    if (await poll.isEnabled()) {
-      const options = page.locator('[data-testid^="answer-option-"]');
-      await expect(options.filter({ hasText: /\d+%/ })).toHaveCount(0);
-      await poll.click();
-      // With no votes yet the fallback is 54/26/12/8, one pill per option.
-      await expect(options.filter({ hasText: /\d+%/ })).toHaveCount(4, { timeout: 10000 });
-      await expect(options.filter({ hasText: '54%' })).toHaveCount(1);
-      await expect(page.getByText('Community Picks')).toHaveCount(0);
-    }
-
-    expect(errors).toEqual([]);
-  });
 });

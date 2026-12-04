@@ -115,8 +115,6 @@ export function GameScreen() {
           puzzleNumber={game.daily.puzzleNumber}
           onStart={handleStart}
           alreadyPlayed={game.daily.alreadyPlayed}
-          onCreateRoom={(dir) => void roomGame.createRoom(dir)}
-          onJoinRoom={(code, dir) => void roomGame.joinRoom(code, dir)}
         />
       )}
       {game.phase === "playing" && currentCard && !game.revealed && (

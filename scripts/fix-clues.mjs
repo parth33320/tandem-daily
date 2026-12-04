@@ -25,6 +25,26 @@ wordPool.forEach((w) => {
   // clues[1] = Chinese meaning fill-in-the-blank sentence
   w.clues = [pair[0], pair[1]];
   w.radical = analyzeWordRadicals(w.kanji);
+
+  // Validation gate: refuse to write wordPool.ts with any broken radical.
+  const chars = Array.from(w.kanji);
+  const parts = w.radical?.parts ?? [];
+  chars.forEach((ch, idx) => {
+    const charParts = parts.filter((p) => p.charIndex === idx);
+    if (charParts.length === 0) {
+      throw new Error(`Word ${w.id} (${w.kanji}) char ${ch} has no radical parts`);
+    }
+    if (charParts.length === 1 && charParts[0].position !== 'whole') {
+      throw new Error(
+        `Word ${w.id} (${w.kanji}) char ${ch} has partial position "${charParts[0].position}" without a second half`
+      );
+    }
+    for (const p of charParts) {
+      if (['character body', 'ideograph', 'mark / handle'].includes(p.meaning)) {
+        throw new Error(`Word ${w.id} (${w.kanji}) char ${ch} uses banned placeholder "${p.meaning}"`);
+      }
+    }
+  });
 });
 
 const out = `import type { RadicalInfo } from "./game/content";

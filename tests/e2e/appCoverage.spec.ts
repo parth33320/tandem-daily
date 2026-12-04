@@ -81,7 +81,7 @@ test.describe('Tandem Daily - full app coverage', () => {
       await startGame(page, dir);
       await expect(page.getByText(PROMPTS[dir])).toBeVisible();
       await expect(page.getByTestId('question-card')).toBeInViewport();
-      for (const id of ['lifeline-5050', 'lifeline-xray', 'lifeline-20q', 'lifeline-poll']) {
+      for (const id of ['lifeline-5050', 'lifeline-xray', 'lifeline-20q']) {
         await expect(page.getByTestId(id)).toBeInViewport();
       }
       await expectAnswersInViewport(page);
@@ -99,18 +99,6 @@ test.describe('Tandem Daily - full app coverage', () => {
     await fifty.click();
     await expect(page.locator('[data-testid^="answer-option-"][disabled]')).toHaveCount(2);
     await expect(fifty).toBeDisabled();
-    await expectAnswersInViewport(page);
-  });
-
-  test('Poll adds % pills to the answers only after it is used', async ({ page }) => {
-    await openGame(page);
-    await startGame(page);
-    const options = page.locator('[data-testid^="answer-option-"]');
-    await expect(options.filter({ hasText: /\d+%/ })).toHaveCount(0);
-    await page.getByTestId('lifeline-poll').click();
-    await expect(options.filter({ hasText: /\d+%/ })).toHaveCount(4);
-    await expect(page.getByText('Community Picks')).toHaveCount(0);
-    await expect(page.getByTestId('lifeline-poll')).toBeDisabled();
     await expectAnswersInViewport(page);
   });
 
@@ -194,7 +182,7 @@ test.describe('Tandem Daily - full app coverage', () => {
     await expect(page.getByText(/Practice Mode/)).toHaveCount(0);
     // ☰ Menu, Start, and the live-room Create/Join pair; the inline How to Play box is gone.
     const buttons = await page.getByRole('button').evaluateAll((els) => els.map((e) => e.getAttribute('data-testid')));
-    expect(buttons).toEqual(['menu-button', 'start-button', 'create-room-button', 'join-room-button']);
+    expect(buttons).toEqual(['menu-button', 'start-button']);
     await expect(page.getByTestId('how-to-play')).toHaveCount(0);
     await startGame(page, 'en');
     await expect(page.getByText(PROMPTS.en)).toBeVisible();

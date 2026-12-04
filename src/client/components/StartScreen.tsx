@@ -184,9 +184,6 @@ export function StartScreen({
               <p>
                 <strong className="text-gold">4. I Speak Neither Mode:</strong> Radical emojis and red pulses show for free on every card; clicking 🔬 Observe Writing unlocks the English radical meanings.
               </p>
-              <p>
-                <strong className="text-gold">5. Live Multiplayer Rooms:</strong> Create a room to get a 5-letter code for unlimited friends, complete with live table chat and spectator mode.
-              </p>
             </div>
 
             <button

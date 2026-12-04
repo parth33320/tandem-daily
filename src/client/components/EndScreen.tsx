@@ -104,41 +104,44 @@ export function EndScreen({ score, streak, answers, daily, onShare, onPlayAgain,
           </div>
         </motion.div>
 
-        {/* Gold Share Button */}
-        <button
-          type="button"
-          onClick={handleShare}
-          disabled={shareStatus !== "idle"}
-          className="w-full cursor-pointer bg-primary text-primary-foreground font-sans font-semibold py-3 rounded-full text-sm sm:text-base shadow-[0_4px_20px_-4px_oklch(0.78_0.13_80/0.5)] hover:brightness-110 transition-all"
-        >
-          {shareStatus === "loading" && "Posting..."}
-          {shareStatus === "success" && "✅ Shared to Comments!"}
-          {shareStatus === "error" && "❌ Failed — Tap to Retry"}
-          {shareStatus === "idle" && "Share Score to Comments"}
-        </button>
-
-        {shareStatus === "error" && <p className="text-xs text-rose-400 text-center">{shareError}</p>}
-
-        {/* Gold Play Again Button */}
-        <button
-          type="button"
-          onClick={onPlayAgain}
-          data-testid="play-again-button"
-          className="w-full cursor-pointer border-2 border-primary text-primary font-sans font-semibold py-2.5 rounded-full text-sm sm:text-base hover:bg-primary/15 transition-colors"
-        >
-          Play Again
-        </button>
-
-        {onMainMenu && (
+        <div className="flex flex-col gap-2.5 pt-1">
+          {/* Share Button */}
           <button
             type="button"
-            onClick={onMainMenu}
-            data-testid="main-menu-button"
-            className="w-full cursor-pointer text-xs sm:text-sm font-semibold text-white/75 hover:text-white underline py-1 transition-colors"
+            onClick={handleShare}
+            disabled={shareStatus !== "idle"}
+            className="w-full cursor-pointer bg-primary text-primary-foreground font-sans font-semibold py-3 rounded-full text-sm sm:text-base shadow-[0_4px_20px_-4px_oklch(0.78_0.13_80/0.5)] hover:brightness-110 transition-all disabled:opacity-60"
           >
-            ← Change Mode / Main Menu
+            {shareStatus === "loading" && "Posting..."}
+            {shareStatus === "success" && "✅ Shared to Comments!"}
+            {shareStatus === "error" && "❌ Failed — Tap to Retry"}
+            {shareStatus === "idle" && "Share Score to Comments"}
           </button>
-        )}
+
+          {shareStatus === "error" && <p className="text-xs text-rose-400 text-center">{shareError}</p>}
+
+          {/* Play Again Button */}
+          <button
+            type="button"
+            onClick={onPlayAgain}
+            data-testid="play-again-button"
+            className="w-full cursor-pointer bg-primary text-primary-foreground font-sans font-semibold py-3 rounded-full text-sm sm:text-base shadow-[0_4px_20px_-4px_oklch(0.78_0.13_80/0.5)] hover:brightness-110 transition-all"
+          >
+            Play Again
+          </button>
+
+          {/* Main Menu Button */}
+          {onMainMenu && (
+            <button
+              type="button"
+              onClick={onMainMenu}
+              data-testid="main-menu-button"
+              className="w-full cursor-pointer bg-primary text-primary-foreground font-sans font-semibold py-3 rounded-full text-sm sm:text-base shadow-[0_4px_20px_-4px_oklch(0.78_0.13_80/0.5)] hover:brightness-110 transition-all"
+            >
+              ← Change Mode / Main Menu
+            </button>
+          )}
+        </div>
       </div>
     </div>
   );

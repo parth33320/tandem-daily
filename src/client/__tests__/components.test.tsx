@@ -62,7 +62,7 @@ describe("TargetLanguagePrompt", () => {
 });
 
 describe("LifelineBar", () => {
-  it("renders four named lifelines and invokes the matching handler", async () => {
+  it("renders three named lifelines and invokes the matching handler", async () => {
     const user = userEvent.setup();
     const handlers = {
       onFiftyFifty: vi.fn(),
@@ -84,7 +84,6 @@ describe("LifelineBar", () => {
     expect(screen.getByRole("button", { name: "50/50" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Observe Writing" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Hint" })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Poll" })).toBeInTheDocument();
 
     await user.click(screen.getByRole("button", { name: "Hint" }));
     expect(handlers.onTwentyQuestions).toHaveBeenCalledTimes(1);
@@ -260,14 +259,12 @@ describe("CardView", () => {
     expect(screen.getByTestId("question-card")).toBeInTheDocument();
   });
 
-  it("shows the Chinese form in ja2zh and the false-friend trap only in en mode", () => {
+  it("shows the Chinese form in ja2zh and the Japanese form in en mode", () => {
     const falseCard: RoundContent = { ...card, word: { ...word, form: "手紙", zhForm: "手纸", relation: "false" } };
     const { rerender } = render(<CardView {...baseCardProps} card={falseCard} direction="ja2zh" directionMode="ja2zh" />);
     expect(screen.getByText("纸")).toBeInTheDocument();
-    expect(screen.queryByText(/False Friend Trap/)).not.toBeInTheDocument();
     rerender(<CardView {...baseCardProps} card={falseCard} direction="en" directionMode="en" />);
     expect(screen.getByText("紙")).toBeInTheDocument();
-    expect(screen.getByText(/False Friend Trap/)).toBeInTheDocument();
   });
 
   it("renders the timer readout and the 20-Q clue pill", () => {
@@ -284,11 +281,11 @@ describe("CardView", () => {
     expect(screen.getByTestId("card-worth-pill")).toHaveTextContent("+100 pts");
     expect(screen.getByTestId("cumulative-score-pill")).toHaveTextContent("Score: 240/500");
 
-    // 50/50 (-20) + Hint (-15) + Poll (-20) used.
+    // 50/50 (-20) + Hint (-15) used.
     rerender(
-      <CardView {...baseCardProps} canFiftyFifty={false} canTwentyQuestions={false} canAskSubreddit={false} score={240} />
+      <CardView {...baseCardProps} canFiftyFifty={false} canTwentyQuestions={false} score={240} />
     );
-    expect(screen.getByTestId("card-worth-pill")).toHaveTextContent("+45 pts");
+    expect(screen.getByTestId("card-worth-pill")).toHaveTextContent("+65 pts");
   });
 
   it("only charges X-Ray in the worth pill once the overlay is actually shown", () => {

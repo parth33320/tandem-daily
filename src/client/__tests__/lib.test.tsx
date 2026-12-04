@@ -204,11 +204,9 @@ describe("wordPool radical parts", () => {
   it("never adds a synthetic pill that repeats the whole character", () => {
     for (const w of wordPool) {
       for (const p of w.radical?.parts ?? []) {
-        expect(p.meaning).not.toBe("core component");
-        // A part may only equal its own character when it lights up the whole glyph (車, 父),
-        // or when it is the synthetic inner-body pulse (meaning "character body").
-        if (p.glyph === Array.from(w.kanji)[p.charIndex] && p.meaning !== "character body")
-          expect(p.position).toBe("whole");
+        expect(p.meaning).not.toBe("character body");
+        // A part may only equal its own character when it lights up the whole glyph (車, 父).
+        if (p.glyph === Array.from(w.kanji)[p.charIndex]) expect(p.position).toBe("whole");
       }
     }
   });
@@ -223,7 +221,8 @@ describe("wordPool radical parts", () => {
     expect(partsAt("姉妹", "妹")).toEqual(["女", "未"]);
     const single = wordPool.flatMap((w) => w.radical?.parts ?? []).filter((p) => p.glyph === "女");
     expect(single.length).toBeGreaterThan(0);
-    for (const p of single) expect(p.position).toBe("left");
+    // 女 is a left radical in split words and a whole highlight on its own.
+    for (const p of single) expect(["left", "whole"]).toContain(p.position);
   });
 
   it("gives every character with a known radical its own part", () => {

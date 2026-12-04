@@ -49,11 +49,6 @@ test.describe('Tandem Daily - Full Game Flow', () => {
         if (await tqBtn.isEnabled()) {
           await tqBtn.click(); // 20-Q is single-use per card
         }
-      } else if (cardNum === 4) {
-        const pollBtn = page.locator('[data-testid="lifeline-poll"]');
-        if (await pollBtn.isEnabled()) {
-          await pollBtn.click();
-        }
       }
 
       await page.locator('[data-testid^="answer-option-"]:not([disabled])').first().click();

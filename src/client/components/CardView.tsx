@@ -1,7 +1,6 @@
 import type { RoundContent } from "@/lib/content";
 import { KanjiRadicalDisplay } from "./KanjiRadicalDisplay";
 import { TargetLanguagePrompt } from "./TargetLanguagePrompt";
-import { TrapBadge } from "./TrapBadge";
 import { CluesDisplay } from "./CluesDisplay";
 import { LifelineBar } from "./LifelineBar";
 
@@ -50,8 +49,6 @@ export function CardView({
   const displayDir = direction === "en" ? "zh2ja" : direction;
   const targetWord = displayDir === "zh2ja" ? card.word.form : card.word.zhForm;
 
-  const isEnMode = directionMode === "en";
-  const isFalseFriend = card.word.relation === "false";
   const radical = card.word.radical;
 
   // Mirrors useDailyGame's LIFELINE_COSTS: what a correct answer on this card is still worth.
@@ -60,8 +57,7 @@ export function CardView({
     100 -
       (!canFiftyFifty ? 20 : 0) -
       (!canXRay && showRadicalOverlay ? 20 : 0) -
-      (!canTwentyQuestions ? 15 : 0) -
-      (!canAskSubreddit ? 20 : 0)
+      (!canTwentyQuestions ? 15 : 0)
   );
 
   return (
@@ -130,8 +126,6 @@ export function CardView({
             className="font-[Noto_Serif_JP] text-4xl sm:text-5xl"
           />
         </div>
-
-        <TrapBadge isEnMode={isEnMode} isFalseFriend={isFalseFriend} />
 
         <CluesDisplay clues={showClues} />
 

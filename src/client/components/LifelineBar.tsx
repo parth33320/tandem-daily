@@ -17,11 +17,9 @@ export function LifelineBar({
   canFiftyFifty,
   canXRay,
   canTwentyQuestions,
-  canAskSubreddit,
   onFiftyFifty,
   onXRay,
   onTwentyQuestions,
-  onAskSubreddit,
 }: LifelineBarProps) {
   const items = [
     {
@@ -47,14 +45,6 @@ export function LifelineBar({
       cost: "-15",
       enabled: canTwentyQuestions,
       onClick: onTwentyQuestions,
-    },
-    {
-      id: "lifeline-poll",
-      icon: "📊",
-      name: "Poll",
-      cost: "-20",
-      enabled: canAskSubreddit,
-      onClick: onAskSubreddit,
     },
   ];
 

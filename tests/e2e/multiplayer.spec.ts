@@ -1,6 +1,12 @@
 import { test, expect, type Browser, type Page, type TestInfo } from '@playwright/test';
 import type { RoomPlayer, RoomState } from '../../src/shared/room';
 
+// Multiplayer UI is hidden for the Kiroween submission; skip these E2E tests
+// (the file is kept intact for post-hackathon re-enablement).
+test.beforeEach(() => {
+  test.skip(true, 'Multiplayer UI hidden for Kiroween submission');
+});
+
 // In-memory stand-in for /api/rooms, shared by every browser context in a test.
 // Each context is a different Reddit user; the "server" derives identity from the
 // context, never from the request body, exactly like src/server/routes/rooms.ts.
