@@ -1,6 +1,6 @@
 # Devpost submission text: Tandem Daily
 
-Copy each section into the matching Devpost field. Replace the three `<…>` links before submitting.
+Copy each section into the matching Devpost field. Replace the `<YouTube URL>` link before submitting.
 
 ---
 
@@ -40,7 +40,7 @@ Every game deals five fresh words from a 308-word bilingual deck. Every characte
   - a full verification run after every task.
 
   Details: [`docs/KIRO.md`](KIRO.md).
-- **Testing:** about 200 Vitest tests, including **property-based tests with fast-check**, plus Playwright scenarios run on both a phone (375×667) and a desktop (1280×800).
+- **Testing:** 210 Vitest tests, including **property-based tests with fast-check**, plus Playwright scenarios run on both a phone (375×667) and a desktop (1280×800).
 
 ## Challenges we ran into
 
@@ -75,13 +75,18 @@ React, TypeScript, Tailwind CSS, Framer Motion, Hono, Reddit Devvit Web, Devvit 
 
 ## Links
 
-- **App (Reddit post):** `<URL>`
+- **App (Reddit post):** https://www.reddit.com/r/TandemDailyGame/comments/1ycu4qe/tandemdaily/
+- **Subreddit:** https://www.reddit.com/r/TandemDailyGame/
 - **GitHub:** https://github.com/parth33320/tandem-daily
 - **Demo video:** `<YouTube URL>`
 
 ## Testing instructions for judges (private field)
 
-1. Open the Reddit post above while logged in to Reddit, and tap it to open the full game.
-2. Pick a direction (try **I speak neither** to see the radical pulses) and press **Start Game**.
-3. Use the lifelines on a card, answer, and read the reveal. After five cards you reach the end screen.
-4. To run it locally without Reddit: `npm install && npm run dev:local`, then open `http://127.0.0.1:5173/game.html`.
+**No login is needed to play.** Log in to Reddit only if you want to save a streak or try Share.
+
+1. Open https://www.reddit.com/r/TandemDailyGame/comments/1ycu4qe/tandemdaily/ on a **desktop browser** or in the **Reddit mobile app**. (Reddit's mobile *website* may show "This community has not been reviewed" because the subreddit is new. That screen comes from Reddit, not the app.)
+2. Click **Play Today's 5 Cards** to open the full game.
+3. Pick a direction (try **I speak neither** to see the radical pulses) and press **Start Game**.
+4. Use the lifelines on a card, answer, and read the reveal. After five cards you reach the end screen.
+5. Logged in, **Share Score to Comments** posts your result as you (e.g. `180/500 🟩🟩🟩🟥🟩`). Logged out, it explains that sharing needs a login.
+6. To run it locally without Reddit: `npm install && npm run dev:local`, then open `http://127.0.0.1:5173/game.html`.

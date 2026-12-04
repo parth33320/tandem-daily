@@ -81,7 +81,13 @@ Radical analysis has its own spec: [`../radical-analyzer/`](../radical-analyzer/
 
 1. `GET /api/daily` SHALL return the day's puzzle number, cards, the user's streak, whether today was already played, and per-card community answer counts.
 2. `POST /api/score` SHALL reject a second submission for the same day, extend the streak when yesterday was played (otherwise reset it to 1), record each answer for community stats, and set user flair (Tandem Player, Week Streak, Month Streak, Perfect Day, Tandem Master).
-3. `POST /api/share` SHALL comment the result on the post as the user, falling back to the app account, and report failure without crashing.
+3. `POST /api/share` SHALL:
+   - require a logged-in Reddit user (401 otherwise, with the message "Log in to Reddit to share your score");
+   - accept only an integer score from 0 to 500 and a result row of at most five 🟩/🟥 (400 otherwise);
+   - take the puzzle number and streak from the server, never from the client;
+   - comment `Tandem Daily #N · S/500 🟩… · 🔥 K-day streak` as the user, or as the app prefixed with `u/<name>:` if the user hasn't granted comment permission.
+4. WHEN a share fails, THE SYSTEM SHALL show the server's reason, and the player SHALL be able to retry; after a successful share the button SHALL lock.
+5. Sharing SHALL wait for the end-of-game score submission, so the streak in the comment is current.
 
 ## Non-functional requirements
 

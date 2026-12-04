@@ -4,8 +4,6 @@ import type {
   DailyResponse,
   ScoreRequest,
   ScoreResponse,
-  ShareRequest,
-  ShareResponse,
   ErrorResponse,
   RoundContent,
   Word,
@@ -16,16 +14,12 @@ import type {
 } from "../../shared/api";
 import { wordPool, type PoolWord } from "../../shared/wordPool";
 import { analyzeWordRadicals } from "../../shared/game/radicals";
+import { getPuzzleNumber } from "../core/puzzle";
+import { share } from "./share";
 
 export const api = new Hono();
+api.route("/share", share);
 // Live rooms (./rooms.ts) are parked: tested, but not mounted until they are play-tested.
-
-const EPOCH_START = new Date("2025-01-01T00:00:00Z");
-
-function getPuzzleNumber(date: Date = new Date()): number {
-  const diff = date.getTime() - EPOCH_START.getTime();
-  return Math.floor(diff / (1000 * 60 * 60 * 24)) + 1;
-}
 
 function getDailySeed(date: Date = new Date()): string {
   return date.toISOString().split("T")[0]!;
@@ -298,40 +292,6 @@ api.post("/score", async (c) => {
       errorMessage = `Score submission failed: ${error.message}`;
     }
     return c.json<ErrorResponse>({ status: "error", message: errorMessage }, 400);
-  }
-});
-
-api.post("/share", async (c) => {
-  const { postId } = context;
-  const postIdStr = String(postId ?? "");
-  if (!postIdStr) {
-    return c.json<ErrorResponse>({ status: "error", message: "postId is required" }, 400);
-  }
-
-  try {
-    const body = await c.req.json<ShareRequest>();
-    const text = `Tandem Daily #${body.puzzleNumber} · ${body.score}/${body.maxScore} ${body.emoji} · 🔥 ${body.streak}-day streak`;
-    
-    // Ensure postId has t3_ prefix
-    const fullPostId = postIdStr.startsWith("t3_") ? postIdStr : `t3_${postIdStr}`;
-    
-    let comment;
-    try {
-      // Try posting as the user first
-      comment = await reddit.submitComment({ id: fullPostId as `t3_${string}`, text, runAs: "USER" });
-    } catch {
-      // Fallback to posting as the app
-      comment = await reddit.submitComment({ id: fullPostId as `t3_${string}`, text });
-    }
-    
-    return c.json<ShareResponse>({ type: "share", commentId: comment.id, ok: true });
-  } catch (error) {
-    console.error("API Share Error:", error);
-    let errorMessage = "Unknown error during share";
-    if (error instanceof Error) {
-      errorMessage = `Share failed: ${error.message}`;
-    }
-    return c.json<ShareResponse>({ type: "share", commentId: "", ok: false, error: errorMessage });
   }
 });
 

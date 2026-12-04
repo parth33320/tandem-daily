@@ -13,6 +13,8 @@ export function GameScreen() {
   const game = useDailyGame(direction);
   const sound = useSound();
   const submittedRef = useRef(false);
+  // The end-of-game score submission; sharing waits for it so the server-side streak is current.
+  const submissionRef = useRef<Promise<void>>(Promise.resolve());
 
   useEffect(() => {
     if (game.revealed) {
@@ -34,7 +36,7 @@ export function GameScreen() {
     }
     if (game.phase === "ended" && !game.practiceMode && !submittedRef.current) {
       submittedRef.current = true;
-      void game.submitScore();
+      submissionRef.current = game.submitScore();
     }
   }, [game.phase, game.practiceMode, game.submitScore]);
 
@@ -57,8 +59,8 @@ export function GameScreen() {
   };
 
   const handleShare = (onStatus: (status: "loading" | "success" | "error", error?: string) => void) => {
-    void game.submitScore();
-    void game.shareScore(onStatus);
+    // Submitting again here used to race the end-of-game submission (and could double the streak).
+    void submissionRef.current.then(() => game.shareScore(onStatus));
   };
 
   if (game.loading) {

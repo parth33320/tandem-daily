@@ -61,7 +61,7 @@ GameScreen                          renders from game.phase (no timers)
 |---|---|---|
 | `GET /api/daily` | daily puzzle number (days since 2025-01-01), deterministic cards, streak, played flag, per-card stats | `streak:{user}`, `played:{user}:{puzzle}`, `stats:{puzzle}:{card}` (hash) |
 | `POST /api/score` | rejects repeat submissions; extends or resets the streak; `hIncrBy` per answer; sets flair | same |
-| `POST /api/share` | `submitComment` as the user, falling back to the app; returns `{ ok, error }` | none |
+| `POST /api/share` (`routes/share.ts`) | login required; validates score (0–500) and 🟩/🟥 row; builds the text from the server's puzzle number and `streak:{user}`; comments as the user, else as the app with `u/<name>:` | reads `streak:{user}` |
 
 ## Visual design
 

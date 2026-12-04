@@ -423,7 +423,22 @@ describe("useDailyGame - server calls", () => {
     });
     expect(onStatus.mock.calls).toEqual([["loading"], ["success"]]);
     const call = mockFetch.mock.calls.find(([url]) => url === "/api/share");
-    expect(JSON.parse(String(call?.[1]?.body))).toMatchObject({ puzzleNumber: 7, maxScore: 5, streak: 2 });
+    // Only the result is sent; the server supplies puzzle number, streak and the /500.
+    expect(JSON.parse(String(call?.[1]?.body))).toEqual({ score: 0, emoji: "" });
+  });
+
+  it("shows the server's reason when sharing is refused", async () => {
+    const { result } = await startedHook("zh2ja");
+    mockFetch.mockResolvedValueOnce({
+      ok: false,
+      status: 401,
+      json: () => Promise.resolve({ type: "share", commentId: "", ok: false, error: "Log in to Reddit to share your score" }),
+    });
+    const onStatus = vi.fn();
+    await act(async () => {
+      await result.current.shareScore(onStatus);
+    });
+    expect(onStatus).toHaveBeenLastCalledWith("error", "Log in to Reddit to share your score");
   });
 
   it("reports the server's share error message", async () => {

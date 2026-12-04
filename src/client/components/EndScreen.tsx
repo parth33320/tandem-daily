@@ -109,7 +109,7 @@ export function EndScreen({ score, streak, answers, daily, onShare, onPlayAgain,
           <button
             type="button"
             onClick={handleShare}
-            disabled={shareStatus !== "idle"}
+            disabled={shareStatus === "loading" || shareStatus === "success"}
             className="w-full cursor-pointer bg-primary text-primary-foreground font-sans font-semibold py-3 rounded-full text-sm sm:text-base shadow-[0_4px_20px_-4px_oklch(0.78_0.13_80/0.5)] hover:brightness-110 transition-all disabled:opacity-60"
           >
             {shareStatus === "loading" && "Posting..."}

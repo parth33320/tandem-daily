@@ -4,7 +4,11 @@ const devvit = vi.hoisted(() => {
   const store = new Map<string, string>();
   return {
     store,
-    context: { postId: "t3_post1" as string | undefined, subredditName: "tandemdaily" as string | undefined },
+    context: {
+      postId: "t3_post1" as string | undefined,
+      subredditName: "tandemdaily" as string | undefined,
+      userId: "t2_alice" as string | undefined,
+    },
     redis: {
       get: vi.fn(async (k: string) => store.get(k)),
       set: vi.fn(async (k: string, v: string) => {
@@ -43,6 +47,7 @@ beforeEach(() => {
   devvit.store.clear();
   devvit.context.postId = "t3_post1";
   devvit.context.subredditName = "tandemdaily";
+  devvit.context.userId = "t2_alice";
   vi.clearAllMocks();
   vi.spyOn(console, "error").mockImplementation(() => {});
   vi.spyOn(console, "warn").mockImplementation(() => {});
@@ -165,9 +170,10 @@ describe("POST /score", () => {
 });
 
 describe("POST /share", () => {
-  const body = { puzzleNumber: 10, score: 400, maxScore: 500, streak: 3, emoji: "🟩🟩🟥🟩🟩" };
+  const body = { score: 400, emoji: "🟩🟩🟥🟩🟩" };
 
-  it("comments as the user with the score summary", async () => {
+  it("comments as the user out of 500, with the server's puzzle number and streak", async () => {
+    devvit.store.set("streak:alice", "3");
     const data = await (await post("/share", body)).json();
     expect(data).toEqual({ type: "share", commentId: "t1_c1", ok: true });
     expect(devvit.reddit.submitComment).toHaveBeenCalledWith({
@@ -177,13 +183,42 @@ describe("POST /share", () => {
     });
   });
 
-  it("adds the t3_ prefix and falls back to the app account", async () => {
+  it("ignores a client-claimed puzzle number, max score and streak", async () => {
+    devvit.store.set("streak:alice", "1");
+    await post("/share", { ...body, puzzleNumber: 999, maxScore: 5, streak: 365 });
+    const text = devvit.reddit.submitComment.mock.calls[0]?.[0].text;
+    expect(text).toBe("Tandem Daily #10 · 400/500 🟩🟩🟥🟩🟩 · 🔥 1-day streak");
+  });
+
+  it("refuses logged-out visitors instead of commenting as the app", async () => {
+    devvit.context.userId = undefined;
+    const res = await post("/share", body);
+    expect(res.status).toBe(401);
+    expect(await res.json()).toMatchObject({ ok: false, error: "Log in to Reddit to share your score" });
+    expect(devvit.reddit.submitComment).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    [{ score: 501, emoji: "🟩" }, "Invalid score"],
+    [{ score: -20, emoji: "🟩" }, "Invalid score"],
+    [{ score: 12.5, emoji: "🟩" }, "Invalid score"],
+    [{ score: "100", emoji: "🟩" }, "Invalid score"],
+    [{ score: 100, emoji: "visit spam.example" }, "Invalid result row"],
+    [{ score: 100, emoji: "🟩🟩🟩🟩🟩🟩" }, "Invalid result row"],
+  ])("rejects injected or out-of-range input %j", async (payload, error) => {
+    const res = await post("/share", payload);
+    expect(res.status).toBe(400);
+    expect(await res.json()).toMatchObject({ ok: false, error });
+    expect(devvit.reddit.submitComment).not.toHaveBeenCalled();
+  });
+
+  it("adds the t3_ prefix and names the user when falling back to the app account", async () => {
     devvit.context.postId = "post2";
     devvit.reddit.submitComment.mockRejectedValueOnce(new Error("user scope missing"));
     const data = await (await post("/share", body)).json();
     expect(data.ok).toBe(true);
     const calls = devvit.reddit.submitComment.mock.calls;
-    expect(calls[1]?.[0]).toEqual({ id: "t3_post2", text: expect.any(String) });
+    expect(calls[1]?.[0]).toEqual({ id: "t3_post2", text: expect.stringMatching(/^u\/alice: Tandem Daily #10 · 400\/500/) });
   });
 
   it("returns ok:false with the error when both attempts fail", async () => {

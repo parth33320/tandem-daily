@@ -75,11 +75,10 @@ export type ScoreResponse = {
   flair?: string;
 };
 
+/** Puzzle number and streak are read on the server; the client only reports its result. */
 export type ShareRequest = {
-  puzzleNumber: number;
   score: number;
-  maxScore: number;
-  streak: number;
+  /** Up to five 🟩/🟥, one per card. */
   emoji: string;
 };
 

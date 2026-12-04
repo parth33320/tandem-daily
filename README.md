@@ -6,8 +6,10 @@ Chinese and Japanese share thousands of written characters, but a shared word do
 
 Built with [Kiro](https://kiro.dev) for **Kiroween 2026, Frankenstein category**.
 
-> **Play it:** `<add your Reddit post URL here>`
+> **Play it:** <https://www.reddit.com/r/TandemDailyGame/comments/1ycu4qe/tandemdaily/> (no login needed to play; log in to save your streak and share)
 > **Demo video:** `<add your YouTube URL here>`
+>
+> On a phone, Reddit's *mobile website* may show "This community has not been reviewed" because the subreddit is new. That screen is Reddit's; the desktop site or the Reddit app opens the game directly.
 
 ---
 
@@ -47,7 +49,8 @@ Each game deals five fresh random words from a 308-word bilingual deck. The firs
 - Component highlights use CSS `clip-path` masks for left/right, top/bottom and enclosure shapes.
 
 **Reddit integration**
-- Daily streaks and scores in Redis; user flair for streaks and perfect days; results posted as a comment.
+- Daily streaks and scores in Redis; user flair for streaks and perfect days.
+- **Share Score to Comments** posts your result as you (e.g. `Tandem Daily #703 · 180/500 🟩🟩🟩🟥🟩 · 🔥 2-day streak`). Sharing needs a Reddit login. The server builds the comment itself from your validated score and its own puzzle number and streak, so the app account can't be made to post arbitrary text.
 - Inline feed splash (`splash.html`) and a full-screen game (`game.html`).
 
 ## The Frankenstein stack
@@ -100,7 +103,8 @@ src/
 │   ├── hooks/              useDailyGame (game state machine), useSound
 │   ├── lib/                daily.ts (dealing), content.ts (option sets), words.ts, hints.ts
 │   └── __tests__/          Vitest suites, including properties.test.tsx
-├── server/routes/api.ts    /api/daily, /api/score, /api/share (Hono on Devvit)
+├── server/routes/api.ts    /api/daily, /api/score (Hono on Devvit)
+├── server/routes/share.ts  /api/share (login required, server-built comment)
 └── shared/                 code shared by client, server and scripts
     ├── wordPool.ts         308 words with clues and radicals (generated)
     └── game/radicals.ts    Kangxi radical + component analyzer

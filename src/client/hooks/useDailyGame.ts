@@ -410,8 +410,8 @@ export function useDailyGame(direction: Direction) {
 
   const shareScore = useCallback(
     async (onStatus?: (status: "loading" | "success" | "error", error?: string) => void) => {
+      // Puzzle number and streak are read on the server; only score + result row are sent.
       const { daily, score, answers } = stateRef.current;
-      const streak = daily?.streak ?? 0;
       if (!daily) return;
 
       onStatus?.("loading");
@@ -420,11 +420,11 @@ export function useDailyGame(direction: Direction) {
         const res = await fetch("/api/share", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ puzzleNumber: daily.puzzleNumber, score, maxScore: 5, streak, emoji }),
+          body: JSON.stringify({ score, emoji }),
         });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const data: ShareResponse = await res.json();
-        if (data.ok) {
+        const data: Partial<ShareResponse> = await res.json().catch(() => ({ error: `HTTP ${res.status}` }));
+        if (!res.ok && !data.error) throw new Error(`HTTP ${res.status}`);
+        if (res.ok && data.ok) {
           onStatus?.("success");
         } else {
           onStatus?.("error", data.error || "Share failed");

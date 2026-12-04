@@ -41,7 +41,8 @@ Each task ends with `npm run verify` passing (steering §4). Requirement numbers
 ## 7. Submission
 - [x] 7.1 BSD-3-Clause `LICENSE` (keeps the Devvit template's notice); README rewritten.
 - [x] 7.2 `npm run verify` passes on the final tree.
-- [ ] 7.3 `npx devvit upload`, install on a public subreddit, link the post in the README.
+- [x] 7.3 `npx devvit upload`, install on r/TandemDailyGame, link the post in the README.
+- [x] 7.3a Fix from the live test: the shared comment read "180/5", and logged-out visitors could make the app account comment. `/api/share` moved to `routes/share.ts`: login required, validated input, server-side puzzle number and streak; client waits for score submission; end-screen retry works (Req 8.3–8.5).
 - [ ] 7.4 Record the demo video (< 3 min) and link it.
 
 ## Later (not in this submission)

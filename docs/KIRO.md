@@ -62,11 +62,16 @@ There are two specs in [`.kiro/specs/`](../.kiro/specs), each with requirements 
 
 ## 5. Verification-first: Kiro checks its own work
 
-Every task ended with `npm run verify`. The suite grew to 200 Vitest tests and 27 Playwright scenarios, each run on a phone and a desktop. This loop caught real defects that a "looks right" review would have missed:
+Every task ended with `npm run verify`. The suite grew to 210 Vitest tests and 27 Playwright scenarios, each run on a phone and a desktop. This loop caught real defects that a "looks right" review would have missed:
 
 - **A broken randomizer.** The formula first used to pick each card's direction in "I speak neither" could only produce two patterns for a whole game: alternating, or its mirror. A test asserting "many different patterns" failed. Kiro traced it to the bit being plain parity and fixed it with a murmur3 mixing step.
 - **Words repeating between games.** Choosing a non-default direction refetched the server's daily hand and overwrote the freshly dealt cards. A test now proves that switching direction makes one request and keeps the new hand.
 - **A stuck RNG.** xorshift32 stays at zero forever when seeded with 0. The dealer now maps seed 0 to 1, and a test covers it.
+- **A live-test bug: "180/5" and comments from a logged-out visitor.** Playing the deployed post in an incognito window, I shared a result and got a comment reading "180/5", posted by the app's own account. Kiro traced both:
+  - the client sent the card count (5) as the maximum score;
+  - when the server couldn't post as the logged-out visitor, it silently posted as the app, pasting in whatever the browser sent.
+
+  That second part meant anyone could make the app account comment arbitrary text. Kiro moved `/api/share` into its own sub-router with a login check, input validation and a server-built comment, and added tests for each injection case.
 - **Radical coverage.** Measuring coverage showed 178 characters without a real radical. We expanded the table to 37, then to 0. The generator now refuses to build the deck if any character falls back to a placeholder.
 
 ## 6. Property-based testing (fast-check)

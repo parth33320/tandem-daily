@@ -205,6 +205,24 @@ describe("EndScreen", () => {
     expect(screen.getByText(/Failed — Tap to Retry/)).toBeInTheDocument();
     expect(screen.getByText("Share failed: 403")).toBeInTheDocument();
   });
+
+  it("lets the player actually retry after a failed share", async () => {
+    const user = userEvent.setup();
+    const results: ("error" | "success")[] = ["error", "success"];
+    const onShare = vi.fn((cb: (s: "loading" | "success" | "error", e?: string) => void) => {
+      const next = results.shift() ?? "success";
+      cb(next, next === "error" ? "Log in to Reddit to share your score" : undefined);
+    });
+    render(<EndScreen score={0} streak={0} answers={[]} daily={daily} onShare={onShare} onPlayAgain={vi.fn()} />);
+    await user.click(screen.getByRole("button", { name: "Share Score to Comments" }));
+    const retry = screen.getByRole("button", { name: /Failed — Tap to Retry/ });
+    expect(retry).toBeEnabled();
+    expect(screen.getByText("Log in to Reddit to share your score")).toBeInTheDocument();
+    await user.click(retry);
+    expect(onShare).toHaveBeenCalledTimes(2);
+    // Once shared, the button locks so the comment isn't posted twice.
+    expect(screen.getByRole("button", { name: /Shared to Comments/ })).toBeDisabled();
+  });
 });
 
 describe("small presentational pieces", () => {
