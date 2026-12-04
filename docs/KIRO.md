@@ -97,4 +97,17 @@ Even parked, that review shaped how I think about building on a serverless platf
 ## 8. What I didn't use
 
 - **MCP servers:** none configured for this project. Kiro's built-in web fetch was enough to read the Devvit docs and config schema.
-- **Kiro Powers, Kiro Crew, custom agents:** not used. Everything was built in Kiro IDE with the default agent.
+- **Kiro Powers:** not used.
+- **Kiro Crew:** not used to build the game. Tandem Daily was built in Kiro IDE with the default agent. After the game was finished, I built a separate companion **Kiro Crew app**, [tandem-daily-crew](https://github.com/parth33320/tandem-daily-crew) (see §9).
+
+## 9. Kiro Crew companion app
+
+[**Tandem Daily Ops**](https://github.com/parth33320/tandem-daily-crew) is a Kiro Crew app (`app.json` manifest) that looks after the project unattended:
+
+- **`tandem-qa` agent:** a custom Crew agent that runs the scripts below and reports in plain language. It never edits, deploys or posts.
+- **`tandem-verify` skill:** runs this repo's full gate, or a 30-second quick check, and explains failures: the step, the test and the likely cause.
+- **`radical-explain` skill:** breaks any word into its components using this repo's own `radicals.ts`, so answers match the game.
+- **`false-friend-post` skill:** drafts a "false friend of the day" post for r/TandemDailyGame, for a human to publish.
+- **`nightly-verify` cron:** runs the full suite at 02:00 and sends a Crew notification if the build breaks.
+
+The skills call small Node scripts covered by `node:test`, so the agent reports real results instead of guessing.

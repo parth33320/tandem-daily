@@ -117,6 +117,8 @@ The repo also contains a live multiplayer rooms feature (`src/server/routes/room
 
 Specs, steering and hooks live in [`.kiro/`](.kiro). The full write-up is in [`docs/KIRO.md`](docs/KIRO.md).
 
+**Kiro Crew companion app:** [tandem-daily-crew](https://github.com/parth33320/tandem-daily-crew) adds a QA agent to Kiro Crew. It runs this repo's verification suite nightly and explains failures. It also explains any word's radicals with this repo's analyzer, and drafts the daily r/TandemDailyGame post.
+
 ## Attribution
 
 - **Starter template:** generated from Reddit's official Devvit Web React starter template (`@devvit/web`, React, Hono, Tailwind CSS), which is BSD-3-Clause licensed; Reddit's notice is kept in [`LICENSE`](LICENSE) as that license requires. The game, word deck, radical engine, UI and tests were written for this project.
