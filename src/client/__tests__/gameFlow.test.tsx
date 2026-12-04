@@ -264,35 +264,26 @@ describe('Game Flow Integration Tests', () => {
       
       // Play through all 5 cards
       for (let i = 0; i < 5; i++) {
-        await waitFor(() => {
-          const choiceButtons = screen.getAllByRole('button', { name: /.+/ }).filter(b => b.getAttribute('data-testid')?.startsWith('answer-option-'));
-          const choiceButton = choiceButtons.find(b => 
-            !b.textContent?.includes('✂️') && 
-            !b.textContent?.includes('🔍') && 
-            !b.textContent?.includes('🎭') && 
-            !b.textContent?.includes('📊') && 
-            !b.textContent?.includes('⏱️')
-          );
-          if (choiceButton) {
-            return choiceButton;
-          }
-        });
-        
-        const choiceButton = screen.getAllByRole('button', { name: /.+/ }).filter(b => b.getAttribute('data-testid')?.startsWith('answer-option-')).find(b => 
-          !b.textContent?.includes('✂️') && 
-          !b.textContent?.includes('🔍') && 
-          !b.textContent?.includes('🎭') && 
-          !b.textContent?.includes('📊') && 
-          !b.textContent?.includes('⏱️')
+        // Wait until this card's answers are actually on screen and clickable. (This used to
+        // return without asserting, so under load it could click nothing and never reveal.)
+        const choiceButton = await waitFor(
+          () => {
+            const btn = screen.queryByTestId('answer-option-0');
+            if (!btn) throw new Error('answer-option-0 not rendered yet');
+            expect(btn).toBeEnabled();
+            return btn;
+          },
+          { timeout: 5000 }
         );
-        if (choiceButton) {
-          await userEvent.setup().click(choiceButton);
-        }
-        
+        await userEvent.setup().click(choiceButton);
+
         // Wait for reveal
-        await waitFor(() => {
-          expect(screen.getByText(/Correct!|Wrong/i)).toBeInTheDocument();
-        });
+        await waitFor(
+          () => {
+            expect(screen.getByText(/Correct!|Wrong/i)).toBeInTheDocument();
+          },
+          { timeout: 5000 }
+        );
         
         // Click Next Card / See Final Score to advance
         await waitFor(async () => {
